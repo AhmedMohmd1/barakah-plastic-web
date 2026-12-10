@@ -1,41 +1,20 @@
 
 import React from 'react';
-import { Star } from 'lucide-react';
 
 interface ProductInfoProps {
   title: string;
   description: string;
-  rating: number;
-  reviewCount: string;
 }
 
-const ProductInfo: React.FC<ProductInfoProps> = ({
-  title,
-  description,
-  rating,
-  reviewCount,
-}) => {
+const ProductInfo: React.FC<ProductInfoProps> = ({ title, description }) => {
   return (
     <>
       <div>
-        <h1 className="text-3xl font-bold mb-4">{title}</h1>
-        {/* <div className="flex items-center gap-2">
-          <div className="flex items-center">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <Star
-                key={star}
-                fill={star <= Math.floor(rating) ? "currentColor" : "none"}
-                className={`h-5 w-5 ${star <= Math.floor(rating) ? 'text-amber-500' : 'text-gray-300'}`}
-              />
-            ))}
-          </div>
-          <span className="font-semibold">{rating}</span>
-          <span className="text-sm text-muted-foreground">{reviewCount}</span>
-        </div> */}
+        <h1 className="font-cairo text-3xl font-bold mb-4 text-foreground">{title}</h1>
       </div>
 
-      <div className="p-6 rounded-xl bg-gray-50">
-        <h3 className="text-lg font-semibold mb-2">وصف المنتج</h3>
+      <div className="p-6 rounded-xl bg-muted/50">
+        <h2 className="text-lg font-semibold mb-2">وصف المنتج</h2>
         <p className="text-muted-foreground">{description}</p>
       </div>
     </>

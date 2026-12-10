@@ -4,16 +4,17 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import RequestQuoteModal from './RequestQuoteModal';
 import { useThrottle } from '@/hooks/useDebounce';
+import { useSectionNav } from '@/hooks/useSectionNav';
 
 const NAV_ITEMS = [
-  { label: 'الرئيسية', href: '#' },
-  { label: 'منتجاتنا', href: '#products' },
-  { label: 'كيف نعمل', href: '#how-it-works' },
-  { label: 'مميزاتنا', href: '#features' },
-  { label: 'من نحن', href: '#about' },
-  { label: 'مصنعنا', href: '#factory' },
-  { label: 'الأسئلة المتكررة', href: '#faq' },
-  { label: 'تواصل معنا', href: '#contact' },
+  { label: 'الرئيسية', id: 'top' },
+  { label: 'منتجاتنا', id: 'products' },
+  { label: 'كيف نعمل', id: 'how-it-works' },
+  { label: 'مميزاتنا', id: 'features' },
+  { label: 'من نحن', id: 'about' },
+  { label: 'مصنعنا', id: 'factory' },
+  { label: 'الأسئلة المتكررة', id: 'faq' },
+  { label: 'تواصل معنا', id: 'contact' },
 ] as const;
 
 const focusRing =
@@ -23,6 +24,15 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [showQuoteModal, setShowQuoteModal] = useState(false);
+  const { goToSection, sectionHref } = useSectionNav();
+
+  // Plain anchors work on the home page; elsewhere route home first, then scroll.
+  const onNavClick = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    setIsOpen(false);
+    goToSection(id);
+  };
 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -78,17 +88,18 @@ const Navbar = () => {
           scrolled && "shadow-md"
         )}>
           <div className="flex items-center gap-6 md:gap-10">
-            <a href="#" className={cn("flex items-center rounded-lg shrink-0", focusRing)}>
-              <img src="/logo.png" alt="البركة بلاست" className="h-10 md:h-12" />
+            <a href="/" onClick={onNavClick('top')} className={cn("flex min-h-11 items-center rounded-lg shrink-0", focusRing)}>
+              <img src="/logo.png" alt="البركة بلاست — الصفحة الرئيسية" className="h-10 md:h-12" />
             </a>
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-5">
               {NAV_ITEMS.map((item) => (
                 <a
-                  key={item.href}
-                  href={item.href}
-                  className={cn("font-semibold text-sm text-primary-light hover:text-secondary-ink transition-colors", focusRing)}
+                  key={item.id}
+                  href={sectionHref(item.id)}
+                  onClick={onNavClick(item.id)}
+                  className={cn("inline-flex min-h-11 items-center font-semibold text-sm text-primary-light hover:text-secondary-ink transition-colors rounded", focusRing)}
                 >
                   {item.label}
                 </a>
@@ -109,7 +120,7 @@ const Navbar = () => {
           <button
             ref={menuButtonRef}
             type="button"
-            className={cn("lg:hidden text-primary p-2 rounded-lg hover:bg-primary/5 transition-colors", focusRing)}
+            className={cn("lg:hidden text-primary p-2.5 rounded-lg hover:bg-primary/5 transition-colors", focusRing)}
             onClick={toggleMenu}
             aria-label={isOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
             aria-expanded={isOpen}
@@ -142,10 +153,10 @@ const Navbar = () => {
         <div className="py-4 px-6 flex flex-col space-y-1">
           {NAV_ITEMS.map((item) => (
             <a
-              key={item.href}
-              href={item.href}
+              key={item.id}
+              href={sectionHref(item.id)}
               className={cn("font-medium text-foreground/80 hover:text-primary py-3 px-4 rounded-xl hover:bg-primary/5 transition-colors", focusRing)}
-              onClick={closeMenu}
+              onClick={onNavClick(item.id)}
             >
               {item.label}
             </a>

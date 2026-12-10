@@ -8,14 +8,16 @@ import HowItWorks from '@/components/HowItWorks';
 import Features from '@/components/Features';
 import About from '@/components/About';
 import FactoryProof from '@/components/FactoryProof';
-import Testimonials from '@/components/Testimonials';
 import Faq from '@/components/Faq';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import FloatingButtons from '@/components/FloatingButtons';
 import MobileDock from '@/components/MobileDock';
+import { useScrollToSectionOnArrival } from '@/hooks/useSectionNav';
 
 const Index = () => {
+  useScrollToSectionOnArrival();
+
   return (
     <div className="min-h-screen font-tajawal bg-background pb-20 md:pb-0">
       <Helmet>
@@ -46,7 +48,6 @@ const Index = () => {
         </section>
 
         <FactoryProof />
-        <Testimonials />
         <Faq />
         <Contact />
       </main>

@@ -13,7 +13,7 @@ interface ProductSpecificationsProps {
 const ProductSpecifications: React.FC<ProductSpecificationsProps> = ({ specs }) => {
   return (
     <div>
-      <h3 className="text-xl font-semibold mb-4">المواصفات</h3>
+      <h2 className="text-xl font-semibold mb-4">المواصفات</h2>
       <div className="space-y-3">
         {specs.map((spec, i) => (
           <div key={i} className="flex items-center gap-3 p-3 rounded-lg bg-gray-50">

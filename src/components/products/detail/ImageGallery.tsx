@@ -48,7 +48,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
             <Button
               variant="ghost"
               size="icon"
-              className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 hover:bg-white md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
               onClick={goToPrevious}
               aria-label="الصورة السابقة"
             >
@@ -57,7 +57,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
             <Button
               variant="ghost"
               size="icon"
-              className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 hover:bg-white md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
               onClick={goToNext}
               aria-label="الصورة التالية"
             >
@@ -91,7 +91,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
                 className={`flex-shrink-0 w-20 h-20 rounded-md overflow-hidden border-2 transition-all ${
                   selectedImage === index
                     ? 'border-primary ring-2 ring-primary/20'
-                    : 'border-gray-200 hover:border-gray-300'
+                    : 'border-border hover:border-primary/40'
                 }`}
               >
                 <img

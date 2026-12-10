@@ -41,7 +41,7 @@ const HowItWorks = () => {
         <div className="text-center mb-14 scroll-animate">
           <span className="eyebrow">خطوة بخطوة</span>
           <h2 className="heading-2 text-foreground mb-4">كيف نعمل</h2>
-          <p className="text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+          <p className="text-muted-foreground max-w-[65ch] mx-auto leading-relaxed text-balance">
             من أول تواصل معنا إلى استلام طلبك — إليك رحلة الطلب في خمس خطوات واضحة
           </p>
         </div>

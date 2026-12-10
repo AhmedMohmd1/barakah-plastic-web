@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import ViewToggle from "./products/ViewToggle";
 import ProductGrid from "./products/ProductGrid";
 import RequestQuoteModal from "./RequestQuoteModal";
-import { ProductGridSkeleton } from "./ui/skeleton-card";
 import ErrorBoundary from "./ErrorBoundary";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useProductQuote } from "@/hooks/useProductQuote";
@@ -17,16 +16,15 @@ const Products = () => {
   const ref = useScrollAnimation();
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [hoveredProduct, setHoveredProduct] = useState<number | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
   
   const { isModalOpen, selectedProduct, openQuoteModal, closeQuoteModal } = useProductQuote();
 
   useEffect(() => { if (isMobile) setViewMode("list"); }, [isMobile]);
-  useEffect(() => { const t = setTimeout(() => setIsLoading(false), 500); return () => clearTimeout(t); }, []);
 
-  // Allow global triggers (e.g. mobile dock) to open a generic quote modal
+  // Allow global triggers (e.g. mobile dock) to open a generic quote modal:
+  // no product preselected, so the modal shows the product picker.
   useEffect(() => {
-    const handler = () => openQuoteModal('طلب عرض سعر عام', '');
+    const handler = () => openQuoteModal('', '');
     window.addEventListener('open-quote-modal', handler as EventListener);
     return () => window.removeEventListener('open-quote-modal', handler as EventListener);
   }, [openQuoteModal]);
@@ -41,7 +39,7 @@ const Products = () => {
           <div className="text-center mb-14 scroll-animate">
             <span className="eyebrow">ما نقدمه</span>
             <h2 className="heading-2 text-foreground mb-4">منتجاتنا</h2>
-            <p className="text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            <p className="text-muted-foreground max-w-[65ch] mx-auto leading-relaxed text-balance">
               نقدم مجموعة متنوعة من الأكياس البلاستيكية عالية الجودة التي تناسب مختلف الاحتياجات
             </p>
           </div>
@@ -54,18 +52,14 @@ const Products = () => {
           )}
 
           <div className="scroll-animate" style={{ transitionDelay: '150ms' }}>
-            {isLoading ? (
-              <ProductGridSkeleton />
-            ) : (
-              <ProductGrid
-                products={PRODUCTS}
-                viewMode={viewMode}
-                hoveredProduct={hoveredProduct}
-                onHover={setHoveredProduct}
-                onViewDetails={openProductDetail}
-                onQuoteRequest={openQuoteModal}
-              />
-            )}
+            <ProductGrid
+              products={PRODUCTS}
+              viewMode={viewMode}
+              hoveredProduct={hoveredProduct}
+              onHover={setHoveredProduct}
+              onViewDetails={openProductDetail}
+              onQuoteRequest={openQuoteModal}
+            />
           </div>
         </div>
 

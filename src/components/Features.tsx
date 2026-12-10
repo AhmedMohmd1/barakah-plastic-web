@@ -1,21 +1,21 @@
 
 import React from 'react';
-import { Ruler, Shield, Truck, Palette, Zap, MapPin, ThumbsUp, Factory } from 'lucide-react';
+import { Ruler, Shield, CalendarCheck, Palette, Factory, BadgePercent } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
+// Only claims the factory can stand behind (see PRODUCT.md): no invented speed,
+// capacity, or material-science promises.
 const DIFFERENTIATORS = [
-  { icon: Ruler, title: 'أحجام مخصصة', description: 'تخصيص كامل للأبعاد والسماكة بما يتناسب مع مواصفات منتجاتكم التقنية الدقيقة.' },
-  { icon: Shield, title: 'متانة عالية', description: 'استخدام بوليمرات عالية الكثافة تضمن مقاومة فائقة للتمزق والظروف البيئية القاسية.' },
-  { icon: Truck, title: 'تسليم سريع', description: 'نظام لوجستي متطور يضمن معالجة الطلبات الكبيرة وشحنها في جداول زمنية قياسية.' },
+  { icon: Ruler, title: 'مقاسات حسب طلبك', description: 'نصنع المقاس والسماكة حسب مواصفات طلبك، بدل أن تختار من مقاسات جاهزة لا تناسبك.' },
+  { icon: Shield, title: 'خامة تناسب الاستخدام', description: 'نختار الخامة والسماكة حسب ما سيحمله الكيس، من مشتريات السوبر ماركت إلى شنط محلات الملابس.' },
+  { icon: CalendarCheck, title: 'موعد تسليم واضح', description: 'نحدد موعد التسليم معك عند تأكيد الطلب، ونوصل طلبك إلى أي محافظة في مصر.' },
 ] as const;
 
 const CAPABILITIES = [
-  { icon: Palette, title: 'طباعة شعارك', description: 'نطبع شعار علامتك التجارية على الأكياس بألوان متعددة وجودة طباعة عالية' },
-  { icon: Zap, title: 'تقنيات حديثة', description: 'نعتمد على أحدث التقنيات والآلات في صناعة الأكياس البلاستيكية' },
-  { icon: MapPin, title: 'تغطية لكل المحافظات', description: 'نوصل طلباتك إلى مختلف محافظات الجمهورية' },
-  { icon: ThumbsUp, title: 'أسعار تنافسية', description: 'نقدم أسعار مناسبة وتنافسية مع الحفاظ على مستوى الجودة' },
-  { icon: Factory, title: 'طاقة إنتاجية كبيرة', description: 'لدينا القدرة على تلبية الطلبات الكبيرة في وقت قياسي' },
+  { icon: Palette, title: 'طباعة شعارك', description: 'نطبع شعار علامتك التجارية على الأكياس بألوان متعددة، على وجه واحد أو وجهين.' },
+  { icon: Factory, title: '5+ خطوط إنتاج', description: 'نصنع ونطبع داخل مصنعنا في قليوب، فلا يمر طلبك على وسيط أو موزع.' },
+  { icon: BadgePercent, title: 'سعر الجملة من المصنع', description: 'تتعامل مباشرة مع المصنع، ويُحسب السعر حسب المنتج والكمية والمواصفات.' },
 ] as const;
 
 const Features = () => {
@@ -27,7 +27,7 @@ const Features = () => {
         <div className="text-center mb-14 scroll-animate">
           <span className="eyebrow">لماذا نحن</span>
           <h2 className="heading-2 text-foreground mb-4">مميزاتنا</h2>
-          <p className="text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+          <p className="text-muted-foreground max-w-[65ch] mx-auto leading-relaxed text-balance">
             ما يميزنا عن غيرنا هو التزامنا بالجودة والتطوير المستمر لمنتجاتنا لتلبية احتياجات عملائنا
           </p>
         </div>
@@ -72,13 +72,13 @@ const Features = () => {
           <div className="dot-pattern-overlay opacity-[0.04]"></div>
           <div className="relative z-10">
             <h3 className="heading-3 mb-4">هل تبحث عن أكياس بلاستيكية بجودة عالية؟</h3>
-            <p className="text-white/80 mb-8 max-w-3xl mx-auto text-lg leading-relaxed">
+            <p className="text-white/80 mb-8 max-w-[60ch] mx-auto text-lg leading-relaxed">
               نحن في البركة بلاست نسعى دائمًا لتقديم أفضل المنتجات التي تلبي احتياجاتكم.
               تواصل معنا الآن للحصول على عرض سعر خاص!
             </p>
             <a
               href="#contact"
-              className="inline-block bg-secondary text-white font-bold py-3.5 px-10 rounded-xl hover:bg-secondary-dark active:bg-secondary-dark transition-all duration-300 shadow-lg shadow-secondary/30 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+              className="inline-flex min-h-11 items-center bg-secondary text-white font-bold py-3.5 px-10 rounded-xl hover:bg-secondary-dark active:bg-secondary-dark transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
             >
               تواصل معنا الآن
             </a>

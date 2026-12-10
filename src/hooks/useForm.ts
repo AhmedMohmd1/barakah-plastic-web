@@ -1,11 +1,17 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { ValidationError, validateField } from '@/utils/validation';
-import { FormData, submitForm, FormSubmissionOptions } from '@/utils/formUtils';
+import { ValidationError, validateField, FieldRule } from '@/utils/validation';
+import { FormData, submitForm } from '@/utils/formUtils';
 
 interface UseFormOptions {
   initialData: FormData;
-  validationSchema?: Record<string, 'required' | 'phone' | 'email' | 'number' | 'optional'>;
+  validationSchema?: Record<string, FieldRule>;
+  /** Arabic label per field, used in "يرجى إدخال <label>" messages. Never leak code keys to users. */
+  fieldLabels?: Record<string, string>;
+  /** Full custom message when a required field is empty (e.g. "يرجى اختيار المنتج"). */
+  requiredMessages?: Record<string, string>;
+  /** DOM id prefix of the form's fields, so the first invalid field can receive focus. */
+  idPrefix?: string;
   endpoint?: string;
   successMessage?: string;
   errorMessage?: string;
@@ -17,6 +23,9 @@ export const useForm = (options: UseFormOptions) => {
   const {
     initialData,
     validationSchema = {},
+    fieldLabels = {},
+    requiredMessages = {},
+    idPrefix = '',
     endpoint,
     successMessage = 'تم إرسال البيانات بنجاح',
     errorMessage = 'حدث خطأ أثناء إرسال البيانات',
@@ -34,13 +43,23 @@ export const useForm = (options: UseFormOptions) => {
 
     Object.entries(validationSchema).forEach(([fieldName, fieldType]) => {
       const value = formData[fieldName] || '';
-      const error = validateField(value, fieldType, fieldName);
+      const error =
+        fieldType === 'required' && !value.trim() && requiredMessages[fieldName]
+          ? requiredMessages[fieldName]
+          : validateField(value, fieldType, fieldLabels[fieldName]);
       if (error) {
         newErrors[fieldName] = error;
       }
     });
 
     setErrors(newErrors);
+
+    // Move focus to the first invalid field (in schema order) once errors render.
+    const firstInvalid = Object.keys(validationSchema).find((key) => newErrors[key]);
+    if (firstInvalid && typeof document !== 'undefined') {
+      setTimeout(() => document.getElementById(`${idPrefix}${firstInvalid}`)?.focus(), 0);
+    }
+
     return Object.keys(newErrors).length === 0;
   };
 
@@ -75,7 +94,7 @@ export const useForm = (options: UseFormOptions) => {
   };
 
   // Submit form
-  const handleSubmit = async (e: React.FormEvent, customData?: Record<string, any>) => {
+  const handleSubmit = async (e: React.FormEvent, customData?: Record<string, unknown>) => {
     e.preventDefault();
 
     if (!validateForm()) {

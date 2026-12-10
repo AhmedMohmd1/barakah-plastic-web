@@ -1,14 +1,16 @@
 
 import React, { useState, useEffect } from 'react';
+import { MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ImageGallery from './detail/ImageGallery';
 import ProductInfo from './detail/ProductInfo';
 import ProductSpecifications from './detail/ProductSpecifications';
 import RequestQuoteModal from '@/components/RequestQuoteModal';
-import { ProductDetailSkeleton } from '@/components/ui/skeleton-card';
+import MobileDock from '@/components/MobileDock';
+import { WHATSAPP_URL } from '@/constants/company';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { useProductQuote } from '@/hooks/useProductQuote';
-import { getProductById, getProductImages, getProductSpecs, getProductRating } from '@/utils/productUtils';
+import { getProductById, getProductImages, getProductSpecs } from '@/utils/productUtils';
 import { PRODUCTS } from '@/constants/products';
 
 interface ProductDetailContentProps {
@@ -18,7 +20,6 @@ interface ProductDetailContentProps {
 const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }) => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [zoomedImage, setZoomedImage] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
   
   const {
     isModalOpen,
@@ -27,13 +28,19 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
     closeQuoteModal,
   } = useProductQuote();
 
+  // Reset the gallery when moving between products.
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 800);
-
-    return () => clearTimeout(timer);
+    setSelectedImage(0);
+    setZoomedImage(null);
   }, [productId]);
+
+  // Close the zoomed image with Escape.
+  useEffect(() => {
+    if (!zoomedImage) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setZoomedImage(null); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [zoomedImage]);
 
   const product = getProductById(PRODUCTS, productId);
 
@@ -46,13 +53,8 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
     );
   }
 
-  if (isLoading) {
-    return <ProductDetailSkeleton />;
-  }
-
   const images = getProductImages(product);
   const specs = getProductSpecs(product);
-  const { rating, reviewCount } = getProductRating(product);
 
   const handleZoom = (image: string) => {
     setZoomedImage(image);
@@ -79,27 +81,37 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
           <ProductInfo
             title={product.name}
             description={product.description}
-            rating={rating}
-            reviewCount={reviewCount}
           />
 
           {specs.length > 0 && <ProductSpecifications specs={specs} />}
 
           <div className="space-y-3">
-            <Button 
-              size="lg" 
-              className="w-full"
+            <Button
+              size="lg"
+              className="w-full bg-secondary hover:bg-secondary-dark text-secondary-foreground rounded-xl text-base font-bold"
               onClick={handleQuoteRequest}
             >
-              طلب عرض سعر
+              اطلب عرض سعر لهذا المنتج
             </Button>
+            <a
+              href={`${WHATSAPP_URL}?text=${encodeURIComponent(`مرحبًا، أريد عرض سعر لـ ${product.name}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-border font-semibold text-secondary-ink hover:bg-muted transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+            >
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              اسأل عن هذا المنتج على واتساب
+            </a>
           </div>
         </div>
       </div>
 
       {zoomedImage && (
-        <div 
-          className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+        <div
+          className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4 cursor-zoom-out"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${product.name} — صورة مكبرة`}
           onClick={() => setZoomedImage(null)}
         >
           <img
@@ -109,6 +121,9 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
           />
         </div>
       )}
+
+      {/* Mobile dock on this page requests a quote for THIS product instead of leaving the page. */}
+      <MobileDock onQuote={handleQuoteRequest} />
 
       <RequestQuoteModal
         isOpen={isModalOpen}
