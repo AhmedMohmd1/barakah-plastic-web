@@ -38,8 +38,8 @@ const FloatingButtons = () => {
         target="_blank"
         rel="noopener noreferrer"
         className="bg-[#25D366] text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
-        aria-label="تواصل عبر الواتساب — رد سريع خلال دقائق"
-        title="رد سريع خلال دقائق"
+        aria-label="تواصل معنا عبر واتساب"
+        title="تواصل معنا عبر واتساب"
       >
         <svg 
           xmlns="http://www.w3.org/2000/svg" 

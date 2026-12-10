@@ -20,7 +20,15 @@ const Index = () => {
 
   return (
     <div className="min-h-screen font-tajawal bg-background pb-20 md:pb-0">
+      {/* Set explicitly so in-app navigation back from a product page resets the head tags. */}
       <Helmet>
+        <title>البركة بلاست - مصنع أكياس البلاستيك والشنط في مصر</title>
+        <meta name="description" content="البركة بلاست: مصنع متخصص في إنتاج أكياس البلاستيك، الشنط السوفت، أكياس السلوفان، وأكياس الزيبلوك بجودة عالية منذ عام 2011. اطلب عرض سعر الآن." />
+        <meta property="og:title" content="البركة بلاست - مصنع أكياس البلاستيك والشنط في مصر" />
+        <meta property="og:description" content="مصنع متخصص في إنتاج أكياس البلاستيك بأنواعها بجودة عالية منذ عام 2011." />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:title" content="البركة بلاست - مصنع أكياس البلاستيك والشنط في مصر" />
+        <meta name="twitter:description" content="مصنع متخصص في إنتاج أكياس البلاستيك بأنواعها بجودة عالية منذ عام 2011." />
         <link rel="canonical" href="https://barakah-plastic-web.lovable.app/" />
         <meta property="og:url" content="https://barakah-plastic-web.lovable.app/" />
       </Helmet>

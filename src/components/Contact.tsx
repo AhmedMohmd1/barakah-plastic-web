@@ -6,12 +6,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from 'sonner';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { LEAD_FORM_ENDPOINT } from '@/constants/contact';
-import { PRODUCTS } from '@/constants/products';
+import { PRODUCTS, PRODUCT_OTHER_OPTION } from '@/constants/products';
 import { COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL, COMPANY_EMAIL, WHATSAPP_URL } from '@/constants/company';
-import { validatePhone, validateEmail } from '@/utils/validation';
+import { validatePhone, validateEmail, normalizePhone } from '@/utils/validation';
 
 // Same names as the catalog, so leads in the sheet match the product pages.
-const PRODUCT_OPTIONS = [...PRODUCTS.map((p) => p.name), 'أخرى / أكثر من منتج'];
+const PRODUCT_OPTIONS = [...PRODUCTS.map((p) => p.name), PRODUCT_OTHER_OPTION];
 
 const FIELD_ORDER = ['name', 'phone', 'email', 'message'] as const;
 
@@ -64,7 +64,7 @@ const Contact = () => {
         body: JSON.stringify({
           "الأسم": formData.name,
           "اسم الشركة": formData.company || '',
-          "رقم التليفون": formData.phone,
+          "رقم التليفون": normalizePhone(formData.phone),
           "البريد الالكتروني": formData.email || '',
           "الموضوع": formData.product || '',
           "الكمية المطلوبة": formData.quantity || '',
@@ -93,7 +93,7 @@ const Contact = () => {
           <h2 className="heading-2 text-foreground mb-4">تواصل معنا بسهولة</h2>
           <p className="text-muted-foreground max-w-[65ch] mx-auto leading-relaxed text-balance">
             للطلبات التفصيلية واستفسارات التسعير، املأ النموذج أدناه وسنعود إليك بعرض متكامل.
-            وإذا كنت تريد رداً سريعاً خلال دقائق، راسلنا مباشرة على واتساب.
+            وإذا كنت تفضّل المحادثة المباشرة، راسلنا على واتساب.
           </p>
         </div>
 
@@ -134,7 +134,7 @@ const Contact = () => {
               className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 font-bold text-[#0b3d1f] hover:bg-[#20bd5a] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
-              راسلنا على واتساب — رد سريع
+              تواصل معنا مباشرة على واتساب
             </a>
 
             <div className="pt-4">
@@ -155,7 +155,7 @@ const Contact = () => {
                 <div className="space-y-2">
                   <label htmlFor="name" className="block font-medium text-foreground text-sm">الاسم الكامل *</label>
                   <Input id="name" name="name" autoComplete="name" value={formData.name} onChange={handleChange} placeholder="أدخل اسمك الكامل" className={`modern-input ${errors.name ? 'border-destructive' : ''}`} required aria-invalid={errors.name ? true : undefined} aria-describedby={errors.name ? 'name-error' : undefined} />
-                  {errors.name && <p id="name-error" className="text-sm text-destructive">{errors.name}</p>}
+                  {errors.name && <p id="name-error" role="alert" className="text-sm text-destructive">{errors.name}</p>}
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="company" className="block font-medium text-foreground text-sm">اسم الشركة</label>
@@ -167,12 +167,12 @@ const Contact = () => {
                 <div className="space-y-2">
                   <label htmlFor="phone" className="block font-medium text-foreground text-sm">رقم الهاتف *</label>
                   <Input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" value={formData.phone} onChange={handleChange} placeholder="01012345678" className={`modern-input text-left ${errors.phone ? 'border-destructive' : ''}`} required aria-invalid={errors.phone ? true : undefined} aria-describedby={errors.phone ? 'phone-error' : undefined} />
-                  {errors.phone && <p id="phone-error" className="text-sm text-destructive">{errors.phone}</p>}
+                  {errors.phone && <p id="phone-error" role="alert" className="text-sm text-destructive">{errors.phone}</p>}
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="email" className="block font-medium text-foreground text-sm">البريد الإلكتروني</label>
                   <Input id="email" name="email" type="email" autoComplete="email" value={formData.email} onChange={handleChange} placeholder="أدخل بريدك الإلكتروني" className={`modern-input ${errors.email ? 'border-destructive' : ''}`} aria-invalid={errors.email ? true : undefined} aria-describedby={errors.email ? 'email-error' : undefined} />
-                  {errors.email && <p id="email-error" className="text-sm text-destructive">{errors.email}</p>}
+                  {errors.email && <p id="email-error" role="alert" className="text-sm text-destructive">{errors.email}</p>}
                 </div>
               </div>
 
@@ -206,7 +206,7 @@ const Contact = () => {
               <div className="space-y-2">
                 <label htmlFor="message" className="block font-medium text-foreground text-sm">الرسالة *</label>
                 <Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="اكتب رسالتك أو تفاصيل طلبك هنا..." rows={4} className={`modern-input resize-none ${errors.message ? 'border-destructive' : ''}`} required aria-invalid={errors.message ? true : undefined} aria-describedby={errors.message ? 'message-error' : undefined} />
-                {errors.message && <p id="message-error" className="text-sm text-destructive">{errors.message}</p>}
+                {errors.message && <p id="message-error" role="alert" className="text-sm text-destructive">{errors.message}</p>}
               </div>
 
               <Button type="submit" className="bg-secondary hover:bg-secondary-dark w-full rounded-xl text-base font-semibold py-5 shadow-md shadow-secondary/20" disabled={isSubmitting}>

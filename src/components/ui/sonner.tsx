@@ -6,6 +6,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
       theme="light"
+      containerAriaLabel="الإشعارات"
+      dir="rtl"
       className="toaster group"
       toastOptions={{
         classNames: {

@@ -23,6 +23,12 @@ import { PRODUCTS } from '@/constants/products';
 /** Shared chrome so the product page is never a dead end: header, footer, contact shortcuts. */
 const PageShell = ({ children, dock = true }: { children: React.ReactNode; dock?: boolean }) => (
   <div className="min-h-screen font-tajawal bg-background">
+    <a
+      href="#main-content"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-secondary"
+    >
+      تخطَّ إلى المحتوى
+    </a>
     <Navbar />
     <main id="main-content" className="container-custom py-8 pb-24 md:pb-12">
       {children}
@@ -40,7 +46,7 @@ const NotFoundState = ({ title, text }: { title: string; text: string }) => (
       <p className="text-muted-foreground mb-6">{text}</p>
       <div className="flex flex-wrap justify-center gap-3">
         <Button asChild>
-          <Link to="/" state={{ scrollTo: 'products' }}>تصفح منتجاتنا</Link>
+          <Link to="/#products">تصفح منتجاتنا</Link>
         </Button>
         <Button asChild variant="outline">
           <Link to="/">العودة للرئيسية</Link>
@@ -107,7 +113,7 @@ const ProductDetails = () => {
             <BreadcrumbSeparator />
             <BreadcrumbItem>
               <BreadcrumbLink asChild className="inline-flex min-h-11 items-center hover:text-primary transition-colors">
-                <Link to="/" state={{ scrollTo: 'products' }}>المنتجات</Link>
+                <Link to="/#products">المنتجات</Link>
               </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
