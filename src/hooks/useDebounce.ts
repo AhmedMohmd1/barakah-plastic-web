@@ -1,13 +1,13 @@
 import { useCallback, useRef } from 'react';
 
-export function useDebounce<T extends (...args: any[]) => any>(
-  callback: T,
+export function useDebounce<Args extends unknown[]>(
+  callback: (...args: Args) => void,
   delay: number
-): T {
+): (...args: Args) => void {
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
 
   return useCallback(
-    ((...args: Parameters<T>) => {
+    (...args: Args) => {
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
       }
@@ -15,20 +15,20 @@ export function useDebounce<T extends (...args: any[]) => any>(
       timeoutRef.current = setTimeout(() => {
         callback(...args);
       }, delay);
-    }) as T,
+    },
     [callback, delay]
   );
 }
 
-export function useThrottle<T extends (...args: any[]) => any>(
-  callback: T,
+export function useThrottle<Args extends unknown[]>(
+  callback: (...args: Args) => void,
   delay: number
-): T {
+): (...args: Args) => void {
   const lastCall = useRef(0);
   const lastCallTimer = useRef<ReturnType<typeof setTimeout>>();
 
   return useCallback(
-    ((...args: Parameters<T>) => {
+    (...args: Args) => {
       const now = Date.now();
 
       if (now - lastCall.current >= delay) {
@@ -44,7 +44,7 @@ export function useThrottle<T extends (...args: any[]) => any>(
           lastCall.current = Date.now();
         }, delay - (now - lastCall.current));
       }
-    }) as T,
+    },
     [callback, delay]
   );
-} 
+}
