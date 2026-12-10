@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, MessageCircle, Phone, X } from 'lucide-react';
-import RequestQuoteModal from '@/components/RequestQuoteModal';
+import RequestQuoteModal from '@/components/LazyRequestQuoteModal';
 import Contact from '@/components/Contact';
 import { PRODUCTS } from '@/constants/products';
 import { cn } from '@/lib/utils';

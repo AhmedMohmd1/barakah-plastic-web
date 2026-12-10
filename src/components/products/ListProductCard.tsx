@@ -46,7 +46,6 @@ const ListProductCard: React.FC<ListProductCardProps> = ({
           />
           <ProductBadge badge={product.badge} />
           <ProductImageOverlay
-            isVisible={false}
             onViewDetails={onViewDetails}
             className="hover:opacity-100"
           />

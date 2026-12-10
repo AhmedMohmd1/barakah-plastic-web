@@ -5,8 +5,6 @@ import { Product } from '@/types/product';
 interface ProductGridProps {
   products: Product[];
   viewMode: 'grid' | 'list';
-  hoveredProduct: number | null;
-  onHover: (id: number | null) => void;
   onViewDetails: (id: number) => void;
   onQuoteRequest: (productName: string, productImage: string) => void;
 }
@@ -18,8 +16,6 @@ interface ProductGridProps {
 const ProductGrid: React.FC<ProductGridProps> = ({
   products,
   viewMode,
-  hoveredProduct,
-  onHover,
   onViewDetails,
   onQuoteRequest,
 }) => {
@@ -34,8 +30,6 @@ const ProductGrid: React.FC<ProductGridProps> = ({
           key={product.id}
           product={product}
           viewMode={viewMode}
-          hoveredProduct={hoveredProduct}
-          onHover={onHover}
           onViewDetails={onViewDetails}
           onQuoteRequest={onQuoteRequest}
         />

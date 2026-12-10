@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import RequestQuoteModal from './RequestQuoteModal';
+import RequestQuoteModal from './LazyRequestQuoteModal';
 import { useThrottle } from '@/hooks/useDebounce';
 import { useSectionNav } from '@/hooks/useSectionNav';
 
@@ -43,7 +43,7 @@ const Navbar = () => {
   const throttledHandleScroll = useThrottle(handleScroll, 16);
 
   useEffect(() => {
-    window.addEventListener('scroll', throttledHandleScroll);
+    window.addEventListener('scroll', throttledHandleScroll, { passive: true });
     return () => window.removeEventListener('scroll', throttledHandleScroll);
   }, [throttledHandleScroll]);
 

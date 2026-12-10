@@ -1,13 +1,7 @@
-
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/sonner";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
-import ProductDetails from "./pages/ProductDetails";
 import { lazy, Suspense, useEffect } from "react";
 import { preloadCriticalResources } from "@/utils/preloader";
 
@@ -15,16 +9,11 @@ const loadLandingV2 = () => import("./v2/LandingV2");
 if (typeof window !== "undefined" && window.location.pathname.startsWith("/v2")) loadLandingV2();
 const LandingV2 = lazy(loadLandingV2);
 const LandingV3 = lazy(() => import("./v3/LandingV3"));
+// Index is the landing page and stays in the main bundle; the other routes load on demand.
+const ProductDetails = lazy(() => import("./pages/ProductDetails"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      retry: 3,
-      retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
-      staleTime: 5 * 60 * 1000,
-    },
-  },
-});
+const pageFallback = <div className="min-h-screen bg-background" />;
 
 const App = () => {
   useEffect(() => {
@@ -62,35 +51,23 @@ const App = () => {
 
   return (
     <ErrorBoundary>
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route
-                path="/v2"
-                element={
-                  <Suspense fallback={<div className="min-h-screen bg-[#0f1b3d]" />}>
-                    <LandingV2 />
-                  </Suspense>
-                }
-              />
-              <Route
-                path="/v3"
-                element={
-                  <Suspense fallback={<div className="min-h-screen bg-background" />}>
-                    <LandingV3 />
-                  </Suspense>
-                }
-              />
-              <Route path="/products/:productId" element={<ProductDetails />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </BrowserRouter>
-        </TooltipProvider>
-      </QueryClientProvider>
+      <Toaster />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route
+            path="/v2"
+            element={
+              <Suspense fallback={<div className="min-h-screen bg-[#0f1b3d]" />}>
+                <LandingV2 />
+              </Suspense>
+            }
+          />
+          <Route path="/v3" element={<Suspense fallback={pageFallback}><LandingV3 /></Suspense>} />
+          <Route path="/products/:productId" element={<Suspense fallback={pageFallback}><ProductDetails /></Suspense>} />
+          <Route path="*" element={<Suspense fallback={pageFallback}><NotFound /></Suspense>} />
+        </Routes>
+      </BrowserRouter>
     </ErrorBoundary>
   );
 };
