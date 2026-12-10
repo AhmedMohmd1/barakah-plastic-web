@@ -1,50 +1,75 @@
 import React from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Home, Package, FileText, Phone, MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useSectionNav } from '@/hooks/useSectionNav';
+import { COMPANY_PHONE_TEL, WHATSAPP_URL } from '@/constants/company';
+
+interface MobileDockProps {
+  /** Page-specific quote action (e.g. the product page quotes its own product).
+   *  Without it, the dock opens the generic quote modal on the home page. */
+  onQuote?: () => void;
+}
+
+type DockItem =
+  | { key: string; label: string; icon: typeof Home; onClick: () => void; href?: undefined; external?: undefined }
+  | { key: string; label: string; icon: typeof Home; href: string; external?: boolean; onClick?: undefined };
 
 /**
  * Mobile-only bottom dock for one-thumb navigation.
  * Visible under md breakpoint. Central "Request Quote" action is elevated.
  */
-const MobileDock: React.FC = () => {
+const MobileDock: React.FC<MobileDockProps> = ({ onQuote }) => {
   const navigate = useNavigate();
-  const location = useLocation();
-
-  const goToSection = (id: string) => {
-    if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-      }, 120);
-    } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const goHome = () => {
-    if (location.pathname !== '/') navigate('/');
-    else window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const { goToSection, isHome } = useSectionNav();
 
   const openQuote = () => {
-    // Ensure Products section (and its modal) is mounted before dispatching
-    if (location.pathname !== '/') {
+    if (onQuote) {
+      onQuote();
+      return;
+    }
+    // The generic quote modal lives in the Products section on the home page.
+    if (!isHome) {
       navigate('/');
-      setTimeout(() => {
-        window.dispatchEvent(new CustomEvent('open-quote-modal'));
-      }, 150);
+      setTimeout(() => window.dispatchEvent(new CustomEvent('open-quote-modal')), 150);
     } else {
       window.dispatchEvent(new CustomEvent('open-quote-modal'));
     }
   };
 
-  const items = [
-    { key: 'home', label: 'الرئيسية', icon: Home, onClick: goHome },
+  const items: DockItem[] = [
+    { key: 'home', label: 'الرئيسية', icon: Home, onClick: () => goToSection('top') },
     { key: 'products', label: 'المنتجات', icon: Package, onClick: () => goToSection('products') },
-    { key: 'whatsapp', label: 'واتساب', icon: MessageCircle, onClick: () => window.open('https://wa.me/+201009923040', '_blank', 'noopener,noreferrer') },
-    { key: 'call', label: 'اتصل', icon: Phone, onClick: () => { window.location.href = 'tel:+201009923040'; } },
+    { key: 'whatsapp', label: 'واتساب', icon: MessageCircle, href: WHATSAPP_URL, external: true },
+    { key: 'call', label: 'اتصل', icon: Phone, href: COMPANY_PHONE_TEL },
   ];
+
+  const itemClass =
+    "flex-1 min-h-11 flex flex-col items-center justify-center gap-1 text-primary/80 hover:text-primary active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-lg";
+
+  const renderItem = (item: DockItem) => {
+    const Icon = item.icon;
+    const content = (
+      <>
+        <Icon className="w-5 h-5" aria-hidden="true" />
+        <span className="text-xs font-semibold">{item.label}</span>
+      </>
+    );
+    return item.href ? (
+      <a
+        key={item.key}
+        href={item.href}
+        className={itemClass}
+        {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
+        {content}
+      </a>
+    ) : (
+      <button key={item.key} type="button" onClick={item.onClick} className={itemClass}>
+        {content}
+      </button>
+    );
+  };
 
   return (
     <nav
@@ -55,24 +80,12 @@ const MobileDock: React.FC = () => {
     >
       <div className="relative flex items-stretch justify-around h-16 px-2 font-tajawal">
         {/* First two items */}
-        {items.slice(0, 2).map((item) => {
-          const Icon = item.icon;
-          return (
-            <button
-              key={item.key}
-              onClick={item.onClick}
-              aria-label={item.label}
-              className="flex-1 min-h-11 flex flex-col items-center justify-center gap-1 text-primary/80 hover:text-primary active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-lg"
-            >
-              <Icon className="w-5 h-5" />
-              <span className="text-[11px] font-semibold">{item.label}</span>
-            </button>
-          );
-        })}
+        {items.slice(0, 2).map(renderItem)}
 
         {/* Elevated central CTA: طلب عرض سعر */}
         <div className="flex-1 flex items-start justify-center">
           <button
+            type="button"
             onClick={openQuote}
             aria-label="طلب عرض سعر"
             className={cn(
@@ -83,29 +96,16 @@ const MobileDock: React.FC = () => {
               "focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
             )}
           >
-            <FileText className="w-5 h-5" />
+            <FileText className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Last two items */}
-        {items.slice(2).map((item) => {
-          const Icon = item.icon;
-          return (
-            <button
-              key={item.key}
-              onClick={item.onClick}
-              aria-label={item.label}
-              className="flex-1 min-h-11 flex flex-col items-center justify-center gap-1 text-primary/80 hover:text-primary active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-lg"
-            >
-              <Icon className="w-5 h-5" />
-              <span className="text-[11px] font-semibold">{item.label}</span>
-            </button>
-          );
-        })}
+        {items.slice(2).map(renderItem)}
       </div>
       {/* Label under elevated CTA */}
       <div className="absolute left-1/2 -translate-x-1/2 bottom-1 pointer-events-none">
-        <span className="text-[10px] font-semibold text-primary" style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>عرض سعر</span>
+        <span className="text-xs font-semibold text-primary" aria-hidden="true" style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>عرض سعر</span>
       </div>
     </nav>
   );

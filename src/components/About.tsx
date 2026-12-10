@@ -2,6 +2,7 @@ import React from 'react';
 import { CheckCircle, Award, Clock } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { FOUNDED_YEAR, yearsInBusiness } from '@/constants/company';
 
 const About = () => {
   const ref = useScrollAnimation();
@@ -12,7 +13,7 @@ const About = () => {
         <div className="text-center mb-14 scroll-animate">
           <span className="eyebrow">تعرّف علينا</span>
           <h2 className="heading-2 text-foreground mb-4">من نحن</h2>
-          <p className="text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+          <p className="text-muted-foreground max-w-[65ch] mx-auto leading-relaxed text-balance">
             من الأكياس المطبوعة بشعارك إلى أكياس القماش والسلوفان والزيبلوك — نصنع هذه
             الفئات الخمس منذ عام 2011 بجودة تلبي احتياجات عملائنا.
           </p>
@@ -34,7 +35,7 @@ const About = () => {
 
           <div className="grid grid-cols-1 gap-6">
             {[
-              { icon: CheckCircle, title: 'خبرة أكثر من 12 عام', desc: 'نمتلك خبرة طويلة في صناعة الأكياس البلاستيكية بمختلف أنواعها وأحجامها منذ عام 2011.' },
+              { icon: CheckCircle, title: `${yearsInBusiness()} عامًا في صناعة الأكياس`, desc: `نصنع الأكياس البلاستيكية بمختلف أنواعها وأحجامها منذ عام ${FOUNDED_YEAR}.` },
               { icon: Award, title: 'التزام بالجودة', desc: 'نستخدم مواد خام موثوقة ونراجع كل دفعة إنتاج قبل التسليم.' },
               { icon: Clock, title: 'شراكة طويلة الأمد', desc: 'نبني علاقات ثقة مع عملائنا عبر الالتزام والمصداقية ومتابعة ما بعد التسليم.' },
             ].map((item, i) => (

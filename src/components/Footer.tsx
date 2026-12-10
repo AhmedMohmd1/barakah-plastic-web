@@ -2,27 +2,21 @@
 import React from "react";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { PRODUCTS } from "@/constants/products";
+import { FOUNDED_YEAR, COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL, COMPANY_EMAIL } from "@/constants/company";
+import { useSectionNav } from "@/hooks/useSectionNav";
+
+// inline-flex + min-h-11 gives every footer link a 44px tap target without changing the visual rhythm.
+const linkClass =
+  "inline-flex min-h-11 items-center text-white/70 hover:text-secondary-light transition-colors text-sm rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-light";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const navigate = useNavigate();
-
-  const scrollToSection = (sectionId: string) => {
-    const section = document.getElementById(sectionId);
-    if (section) section.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const products = [
-    { name: "شُنط سوفت للمحلات الملابس", id: "2" },
-    { name: "أكياس سلوفان بشريط لاصق", id: "4" },
-    { name: "شنط قماش", id: "3" },
-    { name: "أكياس مطبوعة", id: "1" },
-    { name: "أكياس ذات غالق - Ziplock Bags", id: "5" },
-  ];
+  const { goToSection, sectionHref } = useSectionNav();
 
   const quickLinks = [
-    { label: 'الرئيسية', id: 'hero' },
+    { label: 'الرئيسية', id: 'top' },
     { label: 'من نحن', id: 'about' },
     { label: 'منتجاتنا', id: 'products' },
     { label: 'مميزاتنا', id: 'features' },
@@ -36,52 +30,60 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-10">
           <div className="md:col-span-1">
             <img src="/logo.png" alt="البركة بلاست" className="h-14 mb-4 brightness-200" />
-            <p className="text-white/60 mb-6 leading-relaxed text-sm">
-              نحن متخصصون في صناعة الأكياس البلاستيكية بجودة عالية منذ عام 2011.
+            <p className="text-white/70 mb-6 leading-relaxed text-sm">
+              مصنع أكياس في قليوب منذ عام {FOUNDED_YEAR}: أكياس مطبوعة بالشعار، سوفت، قماش، سلوفان، وزيبلوك.
             </p>
             {/* TODO: أضِف روابط صفحات التواصل الاجتماعي الحقيقية هنا عند توفرها */}
           </div>
 
           <div>
-            <h4 className="font-bold text-base mb-5">روابط سريعة</h4>
-            <ul className="space-y-2.5">
+            <h2 className="font-cairo font-bold text-base mb-3">روابط سريعة</h2>
+            <ul>
               {quickLinks.map((link) => (
                 <li key={link.id}>
-                  <button onClick={() => scrollToSection(link.id)} className="text-white/60 hover:text-secondary-light transition-colors text-sm">
+                  <a
+                    href={sectionHref(link.id)}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                      e.preventDefault();
+                      goToSection(link.id);
+                    }}
+                    className={linkClass}
+                  >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="font-bold text-base mb-5">منتجاتنا</h4>
-            <ul className="space-y-2.5">
-              {products.map((product) => (
+            <h2 className="font-cairo font-bold text-base mb-3">منتجاتنا</h2>
+            <ul>
+              {PRODUCTS.map((product) => (
                 <li key={product.id}>
-                  <button onClick={() => navigate(`/products/${product.id}`)} className="text-white/60 hover:text-secondary-light transition-colors text-sm">
+                  <Link to={`/products/${product.id}`} className={linkClass}>
                     {product.name}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="font-bold text-base mb-5">تواصل معنا</h4>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-3">
-                <MapPin className="h-4 w-4 text-secondary mt-1 shrink-0" />
-                <span className="text-white/60 text-sm">قليوب - طريق مصر اسكندريه الزراعي، المنطقة الصناعية الأولي</span>
+            <h2 className="font-cairo font-bold text-base mb-3">تواصل معنا</h2>
+            <ul className="space-y-1">
+              <li className="flex items-start gap-3 py-2">
+                <MapPin className="h-4 w-4 text-secondary-light mt-1 shrink-0" aria-hidden="true" />
+                <span className="text-white/70 text-sm">قليوب - طريق مصر اسكندريه الزراعي، المنطقة الصناعية الأولي</span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="h-4 w-4 text-secondary shrink-0" />
-                <span className="text-white/60 dir-ltr text-sm">01009923040</span>
+                <Phone className="h-4 w-4 text-secondary-light shrink-0" aria-hidden="true" />
+                <a href={COMPANY_PHONE_TEL} dir="ltr" className={linkClass}>{COMPANY_PHONE_DISPLAY}</a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="h-4 w-4 text-secondary shrink-0" />
-                <span className="text-white/60 text-sm">info@elbarkaplast.com</span>
+                <Mail className="h-4 w-4 text-secondary-light shrink-0" aria-hidden="true" />
+                <a href={`mailto:${COMPANY_EMAIL}`} className={linkClass}>{COMPANY_EMAIL}</a>
               </li>
             </ul>
 
@@ -96,7 +98,7 @@ const Footer = () => {
         </div>
 
         <div className={cn("border-t border-white/10 mt-12 pt-6", "flex flex-col md:flex-row justify-between items-center")}>
-          <p className="text-white/60 text-sm">&copy; {currentYear} البركة بلاست. جميع الحقوق محفوظة</p>
+          <p className="text-white/70 text-sm">&copy; {currentYear} البركة بلاست. جميع الحقوق محفوظة</p>
         </div>
       </div>
     </footer>

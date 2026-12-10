@@ -23,7 +23,7 @@ const ProductActionButtons: React.FC<ProductActionButtonsProps> = ({
       <Button
         variant="outline"
         className={cn(
-          "border-secondary text-secondary-ink rounded-xl transition-all duration-300",
+          "min-h-11 border-secondary text-secondary-ink rounded-xl transition-all duration-300",
           "hover:bg-secondary hover:text-white group",
           detailsClassName,
         )}
@@ -34,7 +34,7 @@ const ProductActionButtons: React.FC<ProductActionButtonsProps> = ({
       </Button>
       <Button
         className={cn(
-          "bg-secondary hover:bg-secondary-dark rounded-xl font-semibold",
+          "min-h-11 bg-secondary hover:bg-secondary-dark rounded-xl font-semibold",
           "shadow-sm shadow-secondary/20 hover:shadow-md hover:shadow-secondary/30 transition-all duration-300",
           quoteClassName,
         )}

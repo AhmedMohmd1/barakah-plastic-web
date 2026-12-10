@@ -27,7 +27,8 @@ const ViewToggle: React.FC<ViewToggleProps> = ({ viewMode, onViewChange }) => {
           size="icon" 
           onClick={() => onViewChange('grid')}
           className="rounded-md"
-          aria-label="Grid view"
+          aria-label="عرض شبكي"
+          aria-pressed={viewMode === 'grid'}
         >
           <LayoutGrid size={18} />
         </Button>
@@ -36,7 +37,8 @@ const ViewToggle: React.FC<ViewToggleProps> = ({ viewMode, onViewChange }) => {
           size="icon" 
           onClick={() => onViewChange('list')}
           className="rounded-md"
-          aria-label="List view"
+          aria-label="عرض قائمة"
+          aria-pressed={viewMode === 'list'}
         >
           <List size={18} />
         </Button>

@@ -1,6 +1,9 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import RequestQuoteModal from './RequestQuoteModal';
+import { FOUNDED_YEAR, yearsInBusiness } from '@/constants/company';
+
+const YEARS = yearsInBusiness();
 
 // Small/medium variants exist as <name>-480.webp and <name>-800.webp in public/images.
 const HERO_IMAGES = ["hero", "canvas", "plasticbag", "softBag1", "ziplockBag"] as const;
@@ -84,8 +87,8 @@ const Hero = () => {
             <div className="absolute top-0 left-0 w-32 h-32 border-l-2 border-t-2 border-secondary/30 m-8 pointer-events-none" />
 
             <div className="relative z-10">
-              <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-lg bg-secondary/10 border-r-4 border-secondary text-white/90 text-xs md:text-sm font-bold mb-8 tracking-wide font-tajawal">
-                منذ 2011 — متخصصون في أكياس الجملة
+              <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-secondary/15 ring-1 ring-secondary/40 text-white/90 text-xs md:text-sm font-bold mb-8 tracking-wide font-tajawal">
+                منذ {FOUNDED_YEAR} — متخصصون في أكياس الجملة
               </div>
 
               <h1 className="font-cairo font-extrabold text-white leading-[1.2] text-4xl md:text-5xl lg:text-6xl mb-6">
@@ -98,13 +101,13 @@ const Hero = () => {
               </h1>
 
               <p className="text-base md:text-lg text-white/70 max-w-2xl mb-5 leading-relaxed font-tajawal">
-                مصنع بخبرة أكثر من 12 عامًا و5+ خطوط إنتاج — نلبي طلبات الجملة والكميات
+                مصنع بخبرة {YEARS} عامًا و5+ خطوط إنتاج — نلبي طلبات الجملة والكميات
                 الكبيرة، مع تسليم لكل محافظات مصر.
               </p>
 
               {/* TODO: استبدل الحد الأدنى للطلب بالقيمة الحقيقية عند توفرها */}
               <div className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-lg bg-white/5 text-white/90 text-sm font-medium font-tajawal">
-                <span className="h-1.5 w-1.5 rounded-full bg-secondary shrink-0" />
+                <span className="h-1.5 w-1.5 rounded-full bg-secondary shrink-0" aria-hidden="true" />
                 <span>للكميات الكبيرة؟ تواصل معنا لمعرفة الحد الأدنى للطلب</span>
               </div>
 
@@ -152,7 +155,7 @@ const Hero = () => {
                     }`}
                     loading={index === 0 ? 'eager' : 'lazy'}
                     decoding={index === 0 ? 'sync' : 'async'}
-                    fetchPriority={index === 0 ? 'high' : 'low'}
+                    {...{ fetchpriority: index === 0 ? 'high' : 'low' }}
                   />
                 ) : null
               )}
@@ -163,7 +166,7 @@ const Hero = () => {
                   <div className="stamp-ripple absolute inset-0 rounded-2xl border-2 border-secondary" />
                   <div className="stamp-press rounded-2xl border-[3px] border-dashed border-primary-foreground/90 bg-primary/60 px-6 py-4 text-center">
                     <div className="font-cairo font-extrabold text-primary-foreground text-2xl leading-none">شعارك هنا</div>
-                    <div className="mt-2 text-[11px] tracking-widest text-primary-foreground/80 font-tajawal">طباعة داخل المصنع</div>
+                    <div className="mt-2 text-xs text-primary-foreground/85 font-tajawal">طباعة داخل المصنع</div>
                   </div>
                 </div>
               </div>
@@ -178,7 +181,7 @@ const Hero = () => {
 
               {/* Slide controls — let users jump to / pause on any slide */}
               <div
-                className="absolute top-5 left-5 z-20 flex items-center gap-2"
+                className="absolute top-2 left-3 z-20 flex items-center"
                 role="group"
                 aria-label="التنقل بين صور المصنع"
               >
@@ -189,17 +192,22 @@ const Hero = () => {
                     onClick={() => { setCanRotate(true); setCurrentSlide(index); }}
                     aria-label={`عرض الصورة ${index + 1} من ${HERO_IMAGES.length}`}
                     aria-current={index === currentSlide}
-                    className={`h-2.5 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary ${
-                      index === currentSlide ? 'w-6 bg-secondary' : 'w-2.5 bg-white/50 hover:bg-white/80'
-                    }`}
-                  />
+                    className="group/dot flex h-11 w-9 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`block h-2.5 rounded-full transition-all duration-300 ${
+                        index === currentSlide ? 'w-6 bg-secondary' : 'w-2.5 bg-white/50 group-hover/dot:bg-white/80'
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-card rounded-2xl p-5 border border-primary/5 shadow-sm flex flex-col items-center justify-center text-center">
-                <div className="font-sora font-extrabold text-3xl text-secondary">12+</div>
+                <div className="font-sora font-extrabold text-3xl text-secondary">{YEARS}</div>
                 <div className="text-primary-light font-bold text-xs mt-1 font-tajawal">سنة خبرة</div>
               </div>
               <div className="bg-card rounded-2xl p-5 border border-primary/5 shadow-sm flex flex-col items-center justify-center text-center">

@@ -17,6 +17,11 @@ interface FormFieldProps {
   rows?: number;
   dir?: 'rtl' | 'ltr';
   disabled?: boolean;
+  /** Prefix for the DOM id. Required whenever two forms with the same field
+   *  names can be on the page at once (e.g. the quote modal over the Contact form). */
+  idPrefix?: string;
+  autoComplete?: string;
+  inputMode?: React.HTMLAttributes<HTMLInputElement>['inputMode'];
 }
 
 export const FormField: React.FC<FormFieldProps> = ({
@@ -32,22 +37,27 @@ export const FormField: React.FC<FormFieldProps> = ({
   rows = 3,
   dir = 'rtl',
   disabled = false,
+  idPrefix = '',
+  autoComplete,
+  inputMode,
 }) => {
-  const hasError = errors && errors[name];
-  const errorMessage = hasError ? errors[name] : '';
-  const errorId = `${name}-error`;
+  const hasError = Boolean(errors && errors[name]);
+  const errorMessage = hasError && errors ? errors[name] : '';
+  const id = `${idPrefix}${name}`;
+  const errorId = `${id}-error`;
 
-  const baseClassName = `modern-input ${hasError ? 'border-red-500' : ''} ${className}`;
+  const baseClassName = `modern-input ${hasError ? 'border-destructive' : ''} ${className}`;
 
   return (
     <div className="space-y-2">
-      <Label htmlFor={name} className="block font-medium">
-        {label} {required && '*'}
+      <Label htmlFor={id} className="block font-medium">
+        {label}
+        {required && <span className="text-destructive" aria-hidden="true"> *</span>}
       </Label>
 
       {type === 'textarea' ? (
         <Textarea
-          id={name}
+          id={id}
           name={name}
           value={value}
           onChange={onChange}
@@ -56,12 +66,13 @@ export const FormField: React.FC<FormFieldProps> = ({
           className={`${baseClassName} resize-none`}
           dir={dir}
           disabled={disabled}
+          required={required}
           aria-invalid={hasError ? true : undefined}
           aria-describedby={hasError ? errorId : undefined}
         />
       ) : (
         <Input
-          id={name}
+          id={id}
           name={name}
           type={type}
           value={value}
@@ -71,13 +82,15 @@ export const FormField: React.FC<FormFieldProps> = ({
           dir={dir}
           disabled={disabled}
           required={required}
+          autoComplete={autoComplete}
+          inputMode={inputMode}
           aria-invalid={hasError ? true : undefined}
           aria-describedby={hasError ? errorId : undefined}
         />
       )}
 
       {errorMessage && (
-        <p id={errorId} className="text-sm text-red-500">{errorMessage}</p>
+        <p id={errorId} className="text-sm text-destructive" role="alert">{errorMessage}</p>
       )}
     </div>
   );

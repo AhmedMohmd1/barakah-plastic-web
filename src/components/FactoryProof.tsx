@@ -16,15 +16,6 @@ const FactoryProof = () => {
   const ref = useScrollAnimation();
   return (
     <section id="factory" className="section-padding bg-primary text-primary-foreground relative overflow-hidden" ref={ref}>
-      <div
-        className="absolute inset-0 opacity-10 pointer-events-none"
-        style={{
-          backgroundImage:
-            'linear-gradient(hsl(var(--secondary)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--secondary)) 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
-        }}
-        aria-hidden="true"
-      />
       <div className="container-custom relative">
         <div className="max-w-2xl mb-12 scroll-animate">
           <span className="eyebrow !text-primary-foreground/70">مصنع واحد · خمس فئات</span>

@@ -1,20 +1,19 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { Phone, Mail, MapPin, Send, Loader2 } from "lucide-react";
+import { Phone, Mail, MapPin, Send, Loader2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from 'sonner';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { LEAD_FORM_ENDPOINT } from '@/constants/contact';
+import { PRODUCTS } from '@/constants/products';
+import { COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL, COMPANY_EMAIL, WHATSAPP_URL } from '@/constants/company';
+import { validatePhone, validateEmail } from '@/utils/validation';
 
-const PRODUCT_OPTIONS = [
-  'شُنط مطبوعة بشعارك',
-  'شنط سوفت للمحلات الملابس',
-  'شنط قماش',
-  'اكياس سلوفان بشريطه',
-  'اكياس ذات غالق - Ziplock Bags',
-  'أخرى',
-];
+// Same names as the catalog, so leads in the sheet match the product pages.
+const PRODUCT_OPTIONS = [...PRODUCTS.map((p) => p.name), 'أخرى / أكثر من منتج'];
+
+const FIELD_ORDER = ['name', 'phone', 'email', 'message'] as const;
 
 const Contact = () => {
   const ref = useScrollAnimation();
@@ -42,18 +41,15 @@ const Contact = () => {
   const validateForm = () => {
     const newErrors: { [key: string]: string } = {};
     if (!formData.name.trim()) newErrors.name = 'يرجى إدخال الاسم الكامل';
-    if (!formData.phone.trim()) {
-      newErrors.phone = 'يرجى إدخال رقم الهاتف';
-    } else {
-      const cleanPhone = formData.phone.replace(/\D/g, '');
-      const validPrefixes = ['011', '012', '015', '010'];
-      const phonePrefix = cleanPhone.substring(0, 3);
-      if (cleanPhone.length !== 11) newErrors.phone = 'يجب أن يكون رقم الهاتف 11 رقم';
-      else if (!validPrefixes.includes(phonePrefix)) newErrors.phone = 'يجب أن يبدأ رقم الهاتف بـ 011 أو 012 أو 015 أو 010';
-    }
-    if (!formData.message.trim()) newErrors.message = 'يرجى إدخال الرسالة';
-    if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = 'يرجى إدخال بريد إلكتروني صحيح';
+    const phoneError = validatePhone(formData.phone);
+    if (phoneError) newErrors.phone = phoneError;
+    const emailError = validateEmail(formData.email);
+    if (emailError) newErrors.email = emailError;
+    if (!formData.message.trim()) newErrors.message = 'يرجى كتابة تفاصيل طلبك';
     setErrors(newErrors);
+    // Focus the first invalid field so keyboard and screen-reader users land on the problem.
+    const firstInvalid = FIELD_ORDER.find((key) => newErrors[key]);
+    if (firstInvalid) setTimeout(() => document.getElementById(firstInvalid)?.focus(), 0);
     return Object.keys(newErrors).length === 0;
   };
 
@@ -83,7 +79,7 @@ const Contact = () => {
       setErrors({});
     } catch (error) {
       console.error('Error submitting contact form:', error);
-      toast.error('حدث خطأ أثناء إرسال الرسالة. حاول مرة أخرى.');
+      toast.error('تعذّر إرسال الرسالة. تحقق من الاتصال وحاول مرة أخرى، أو راسلنا على واتساب.');
     } finally {
       setIsSubmitting(false);
     }
@@ -95,7 +91,7 @@ const Contact = () => {
         <div className="text-center mb-14 scroll-animate">
           <span className="eyebrow">نحن هنا لمساعدتك</span>
           <h2 className="heading-2 text-foreground mb-4">تواصل معنا بسهولة</h2>
-          <p className="text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+          <p className="text-muted-foreground max-w-[65ch] mx-auto leading-relaxed text-balance">
             للطلبات التفصيلية واستفسارات التسعير، املأ النموذج أدناه وسنعود إليك بعرض متكامل.
             وإذا كنت تريد رداً سريعاً خلال دقائق، راسلنا مباشرة على واتساب.
           </p>
@@ -106,22 +102,40 @@ const Contact = () => {
             <h3 className="heading-3 text-foreground mb-6">معلومات التواصل</h3>
 
             {[
-              { icon: Phone, label: 'رقم الهاتف', value: '01009923040', extra: 'dir-ltr text-right' },
-              { icon: Mail, label: 'البريد الإلكتروني', value: 'info@elbarkaplast.com' },
+              { icon: Phone, label: 'رقم الهاتف', value: COMPANY_PHONE_DISPLAY, href: COMPANY_PHONE_TEL, dir: 'ltr' as const },
+              { icon: Mail, label: 'البريد الإلكتروني', value: COMPANY_EMAIL, href: `mailto:${COMPANY_EMAIL}` },
               { icon: MapPin, label: 'العنوان', value: 'قليوب - طريق مصر اسكندريه الزراعي\nالمنطقة الصناعية الأولي' },
-            ].map((item, i) => (
-              <div key={i} className="flex items-start gap-4">
+            ].map((item) => (
+              <div key={item.label} className="flex items-start gap-4">
                 <div className="bg-secondary/10 p-3 rounded-xl shrink-0">
-                  <item.icon className="h-5 w-5 text-secondary" />
+                  <item.icon className="h-5 w-5 text-secondary" aria-hidden="true" />
                 </div>
                 <div>
                   <h4 className="font-bold mb-1 text-foreground">{item.label}</h4>
-                  <p className={`text-muted-foreground whitespace-pre-line ${item.extra || ''}`}>
-                    {item.value}
-                  </p>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      dir={item.dir}
+                      className="inline-flex min-h-11 items-center text-muted-foreground hover:text-secondary-ink underline-offset-4 hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    <p className="text-muted-foreground whitespace-pre-line">{item.value}</p>
+                  )}
                 </div>
               </div>
             ))}
+
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 font-bold text-[#0b3d1f] hover:bg-[#20bd5a] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+            >
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              راسلنا على واتساب — رد سريع
+            </a>
 
             <div className="pt-4">
               <h4 className="font-bold mb-3 text-foreground">ساعات العمل</h4>
@@ -136,28 +150,28 @@ const Contact = () => {
             <h3 className="heading-3 text-foreground mb-2">أرسل استفسارك</h3>
             <p className="text-muted-foreground text-sm mb-6">لطلبات التسعير التفصيلية — سنرد عليك في أقرب وقت</p>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div className="grid md:grid-cols-2 gap-5">
                 <div className="space-y-2">
                   <label htmlFor="name" className="block font-medium text-foreground text-sm">الاسم الكامل *</label>
-                  <Input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="أدخل اسمك الكامل" className={`modern-input ${errors.name ? 'border-destructive' : ''}`} required aria-invalid={errors.name ? true : undefined} aria-describedby={errors.name ? 'name-error' : undefined} />
+                  <Input id="name" name="name" autoComplete="name" value={formData.name} onChange={handleChange} placeholder="أدخل اسمك الكامل" className={`modern-input ${errors.name ? 'border-destructive' : ''}`} required aria-invalid={errors.name ? true : undefined} aria-describedby={errors.name ? 'name-error' : undefined} />
                   {errors.name && <p id="name-error" className="text-sm text-destructive">{errors.name}</p>}
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="company" className="block font-medium text-foreground text-sm">اسم الشركة</label>
-                  <Input id="company" name="company" value={formData.company} onChange={handleChange} placeholder="اسم شركتك (اختياري)" className="modern-input" />
+                  <Input id="company" name="company" autoComplete="organization" value={formData.company} onChange={handleChange} placeholder="اسم شركتك (اختياري)" className="modern-input" />
                 </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-5">
                 <div className="space-y-2">
                   <label htmlFor="phone" className="block font-medium text-foreground text-sm">رقم الهاتف *</label>
-                  <Input id="phone" name="phone" value={formData.phone} onChange={handleChange} placeholder="أدخل رقم الهاتف" className={`modern-input ${errors.phone ? 'border-destructive' : ''}`} required aria-invalid={errors.phone ? true : undefined} aria-describedby={errors.phone ? 'phone-error' : undefined} />
+                  <Input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" value={formData.phone} onChange={handleChange} placeholder="01012345678" className={`modern-input text-left ${errors.phone ? 'border-destructive' : ''}`} required aria-invalid={errors.phone ? true : undefined} aria-describedby={errors.phone ? 'phone-error' : undefined} />
                   {errors.phone && <p id="phone-error" className="text-sm text-destructive">{errors.phone}</p>}
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="email" className="block font-medium text-foreground text-sm">البريد الإلكتروني</label>
-                  <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="أدخل بريدك الإلكتروني" className={`modern-input ${errors.email ? 'border-destructive' : ''}`} aria-invalid={errors.email ? true : undefined} aria-describedby={errors.email ? 'email-error' : undefined} />
+                  <Input id="email" name="email" type="email" autoComplete="email" value={formData.email} onChange={handleChange} placeholder="أدخل بريدك الإلكتروني" className={`modern-input ${errors.email ? 'border-destructive' : ''}`} aria-invalid={errors.email ? true : undefined} aria-describedby={errors.email ? 'email-error' : undefined} />
                   {errors.email && <p id="email-error" className="text-sm text-destructive">{errors.email}</p>}
                 </div>
               </div>
@@ -169,7 +183,7 @@ const Contact = () => {
                   name="product"
                   value={formData.product}
                   onChange={handleChange}
-                  className="modern-input appearance-none cursor-pointer"
+                  className="modern-input min-h-11 appearance-none cursor-pointer"
                 >
                   <option value="">اختر المنتج المطلوب</option>
                   {PRODUCT_OPTIONS.map((opt) => (

@@ -59,7 +59,7 @@ const Faq = () => {
         <div className="text-center mb-14 scroll-animate">
           <span className="eyebrow">هل لديك سؤال؟</span>
           <h2 className="heading-2 text-foreground mb-4">الأسئلة المتكررة</h2>
-          <p className="text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+          <p className="text-muted-foreground max-w-[65ch] mx-auto leading-relaxed text-balance">
             نجيب على أكثر الأسئلة شيوعاً لمساعدتك في الحصول على المعلومات التي تحتاجها
           </p>
         </div>

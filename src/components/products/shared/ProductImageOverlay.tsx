@@ -14,8 +14,10 @@ const ProductImageOverlay: React.FC<ProductImageOverlayProps> = ({
   onViewDetails,
   className,
 }) => {
+  // Mouse shortcut only: it duplicates the visible "المزيد من التفاصيل" button,
+  // so it stays out of the tab order and the accessibility tree.
   return (
-    <div className={cn(
+    <div aria-hidden="true" className={cn(
       "absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 transition-opacity duration-300",
       isVisible && "opacity-100",
       className,
@@ -25,6 +27,7 @@ const ProductImageOverlay: React.FC<ProductImageOverlayProps> = ({
         size="icon"
         className="rounded-full bg-white/20 backdrop-blur-sm text-white hover:bg-white/40 hover:scale-110 transition-all"
         onClick={onViewDetails}
+        tabIndex={-1}
       >
         <Eye className="h-5 w-5" />
       </Button>
