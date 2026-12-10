@@ -38,6 +38,7 @@ export const useSectionNav = () => {
 /** Home page side: honour `state.scrollTo` (in-app navigation) or a `#hash` (direct link). */
 export const useScrollToSectionOnArrival = () => {
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const state = location.state as SectionNavState;
@@ -47,6 +48,11 @@ export const useScrollToSectionOnArrival = () => {
     const raf = requestAnimationFrame(() => {
       if (target === 'top') window.scrollTo({ top: 0 });
       else document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
+      // Consume the one-shot scroll request so back/forward and reloads restore the
+      // user's own scroll position instead of jumping to the section again.
+      if (state?.scrollTo) {
+        navigate(`${location.pathname}${location.search}${location.hash}`, { replace: true, state: null });
+      }
     });
     return () => cancelAnimationFrame(raf);
   }, [location.key]); // eslint-disable-line react-hooks/exhaustive-deps

@@ -1,13 +1,14 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { X, Loader2, MessageCircle } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { FormField } from '@/components/ui/form-field';
 import { useForm } from '@/hooks/useForm';
-import { PRODUCTS, PRODUCT_IMAGE_FALLBACK } from "@/constants/products";
+import { PRODUCTS, PRODUCT_IMAGE_FALLBACK, PRODUCT_OTHER_OPTION } from "@/constants/products";
 import { LEAD_FORM_ENDPOINT } from "@/constants/contact";
 import { WHATSAPP_URL } from "@/constants/company";
+import { normalizePhone } from "@/utils/validation";
 
 interface RequestQuoteModalProps {
   isOpen: boolean;
@@ -30,6 +31,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
     handleSelectChange,
     handleSubmit,
     updateFormData,
+    setErrors,
   } = useForm({
     initialData: {
       product: '',
@@ -56,18 +58,31 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
     onSuccess: onClose
   });
 
-  // Preselect the product when the modal is opened for a specific one.
-  useEffect(() => {
-    if (isOpen && productName) {
-      updateFormData({ product: productName });
+  // Remember what opened the modal so focus can return there on close
+  // (the modal is controlled, so Radix has no DialogTrigger to restore focus to).
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+
+  // Capture the opener in a layout effect: it runs before Radix's (passive) focus-scope
+  // effect moves focus into the dialog, so activeElement is still the trigger here.
+  useLayoutEffect(() => {
+    if (isOpen) {
+      returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     }
+  }, [isOpen]);
+
+  // On every open: scope the product to this modal's context (a product, or none for
+  // the generic picker) and clear errors left over from a previous attempt.
+  useEffect(() => {
+    if (!isOpen) return;
+    updateFormData({ product: productName || '' });
+    setErrors({});
   }, [isOpen, productName]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const onSubmit = (e: React.FormEvent) => {
     handleSubmit(e, {
       "الأسم": formData.name,
       "اسم الشركة": formData.company || '',
-      "رقم التليفون": formData.phone,
+      "رقم التليفون": normalizePhone(formData.phone),
       "البريد الالكتروني": formData.email || '',
       "الموضوع": formData.product,
       "الكمية المطلوبة": formData.quantity || '',
@@ -76,14 +91,22 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
     });
   };
 
+  const namedProduct = formData.product && formData.product !== PRODUCT_OTHER_OPTION ? formData.product : '';
   const whatsappHref = `${WHATSAPP_URL}?text=${encodeURIComponent(
-    `مرحبًا، أريد عرض سعر${formData.product ? ` لـ ${formData.product}` : ''}`
+    `مرحبًا، أريد عرض سعر${namedProduct ? ` لـ ${namedProduct}` : ''}`
   )}`;
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
       <DialogContent
         dir="rtl"
+        onCloseAutoFocus={(e) => {
+          const target = returnFocusRef.current;
+          if (target && document.contains(target)) {
+            e.preventDefault();
+            target.focus();
+          }
+        }}
         className="w-[calc(100%-1.5rem)] sm:max-w-lg rounded-2xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain p-5 sm:p-6"
       >
         <DialogHeader className="text-right sm:text-right space-y-1 pl-10">
@@ -98,7 +121,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
           size="icon"
           onClick={onClose}
           aria-label="إغلاق"
-          className="absolute left-3 top-3 h-10 w-10 rounded-full"
+          className="absolute left-3 top-3 h-11 w-11 rounded-full"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </Button>
@@ -142,7 +165,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
                       {product.name}
                     </SelectItem>
                   ))}
-                  <SelectItem value="أخرى" className="text-right">أخرى / أكثر من منتج</SelectItem>
+                  <SelectItem value={PRODUCT_OTHER_OPTION} className="text-right">{PRODUCT_OTHER_OPTION}</SelectItem>
                 </SelectContent>
               </Select>
               {errors.product && (
@@ -262,7 +285,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
               className="flex min-h-11 items-center justify-center gap-2 rounded-xl text-sm font-semibold text-secondary-ink hover:bg-muted transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              تفضّل الرد السريع؟ راسلنا على واتساب
+              أو تواصل معنا مباشرة على واتساب
             </a>
           </div>
         </form>

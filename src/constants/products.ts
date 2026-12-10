@@ -111,3 +111,6 @@ export const PRODUCTS = [
 ];
 
 export type ProductType = typeof PRODUCTS[number];
+
+/** Picker value for "other / several products", shared by the quote modal and the Contact form. */
+export const PRODUCT_OTHER_OPTION = "أخرى / أكثر من منتج";
