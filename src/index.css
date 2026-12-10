@@ -51,6 +51,10 @@
     --accent-dark: 213 52% 25%;
     --accent-foreground: 0 0% 100%;
 
+    /* Logo orange #f47a00 — primary call-to-action only; pair with navy text (white fails AA) */
+    --cta: 30 100% 48%;
+    --cta-hover: 29 100% 56%;
+
     --success: 142 72% 36%;
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 50%;

@@ -14,6 +14,7 @@ import { preloadCriticalResources } from "@/utils/preloader";
 const loadLandingV2 = () => import("./v2/LandingV2");
 if (typeof window !== "undefined" && window.location.pathname.startsWith("/v2")) loadLandingV2();
 const LandingV2 = lazy(loadLandingV2);
+const LandingV3 = lazy(() => import("./v3/LandingV3"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -73,6 +74,14 @@ const App = () => {
                 element={
                   <Suspense fallback={<div className="min-h-screen bg-[#0f1b3d]" />}>
                     <LandingV2 />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/v3"
+                element={
+                  <Suspense fallback={<div className="min-h-screen bg-background" />}>
+                    <LandingV3 />
                   </Suspense>
                 }
               />

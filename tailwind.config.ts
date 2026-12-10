@@ -60,6 +60,10 @@ export default {
 					dark: 'hsl(var(--accent-dark))',
 					foreground: 'hsl(var(--accent-foreground))'
 				},
+				cta: {
+					DEFAULT: 'hsl(var(--cta))',
+					hover: 'hsl(var(--cta-hover))'
+				},
 				success: {
 					DEFAULT: 'hsl(var(--success))',
 					foreground: 'hsl(var(--success-foreground))'
