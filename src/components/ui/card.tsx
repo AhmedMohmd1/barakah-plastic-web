@@ -1,21 +1,8 @@
 import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
+import { type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
-
-const cardVariants = cva("border bg-card text-card-foreground", {
-  variants: {
-    variant: {
-      default: "rounded-lg shadow-sm",
-      elevated: "rounded-2xl border-border/50 shadow-sm",
-      interactive:
-        "rounded-2xl border-border/50 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300",
-    },
-  },
-  defaultVariants: {
-    variant: "default",
-  },
-})
+import { cardVariants } from "./card-variants"
 
 export interface CardProps
   extends React.HTMLAttributes<HTMLDivElement>,
@@ -91,4 +78,4 @@ const CardFooter = React.forwardRef<
 ))
 CardFooter.displayName = "CardFooter"
 
-export { Card, cardVariants, CardHeader, CardFooter, CardTitle, CardDescription, CardContent }
+export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent }
