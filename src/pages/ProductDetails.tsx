@@ -6,7 +6,6 @@ import Footer from '@/components/Footer';
 import FloatingButtons from '@/components/FloatingButtons';
 import MobileDock from '@/components/MobileDock';
 
-const SITE_URL = 'https://barakah-plastic-web.lovable.app';
 import ProductDetailContent from '@/components/products/ProductDetailContent';
 import {
   Breadcrumb,
@@ -19,6 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { getProductById } from '@/utils/productUtils';
 import { PRODUCTS } from '@/constants/products';
+import { SITE_URL } from '@/constants/company';
 
 /** Shared chrome so the product page is never a dead end: header, footer, contact shortcuts. */
 const PageShell = ({ children, dock = true }: { children: React.ReactNode; dock?: boolean }) => (

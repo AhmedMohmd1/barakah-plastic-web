@@ -34,15 +34,3 @@ export const getProductImages = (product: Product): string[] => {
 export const getProductSpecs = (product: Product) => {
   return product.specifications || [];
 };
-
-/**
- * Gets product rating information with defaults
- * @param product Product object containing rating data
- * @returns Object containing rating and review count
- */
-export const getProductRating = (product: Product) => {
-  return {
-    rating: product.rating || 0,
-    reviewCount: product.reviewCount || '0 تقييم'
-  };
-};

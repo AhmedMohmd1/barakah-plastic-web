@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://barakah-plastic-web.lovable.app/sitemap.xml
+Sitemap: https://barakah-plastic-web.vercel.app/sitemap.xml

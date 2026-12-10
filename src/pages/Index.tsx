@@ -14,6 +14,7 @@ import Footer from '@/components/Footer';
 import FloatingButtons from '@/components/FloatingButtons';
 import MobileDock from '@/components/MobileDock';
 import { useScrollToSectionOnArrival } from '@/hooks/useSectionNav';
+import { SITE_URL } from '@/constants/company';
 
 const Index = () => {
   useScrollToSectionOnArrival();
@@ -29,8 +30,8 @@ const Index = () => {
         <meta property="og:type" content="website" />
         <meta name="twitter:title" content="البركة بلاست - مصنع أكياس البلاستيك والشنط في مصر" />
         <meta name="twitter:description" content="مصنع متخصص في إنتاج أكياس البلاستيك بأنواعها بجودة عالية منذ عام 2011." />
-        <link rel="canonical" href="https://barakah-plastic-web.lovable.app/" />
-        <meta property="og:url" content="https://barakah-plastic-web.lovable.app/" />
+        <link rel="canonical" href={`${SITE_URL}/`} />
+        <meta property="og:url" content={`${SITE_URL}/`} />
       </Helmet>
       <a
         href="#main-content"
