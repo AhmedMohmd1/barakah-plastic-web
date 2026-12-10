@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import ImageGallery from './detail/ImageGallery';
 import ProductInfo from './detail/ProductInfo';
 import ProductSpecifications from './detail/ProductSpecifications';
-import RequestQuoteModal from '@/components/RequestQuoteModal';
+import RequestQuoteModal from '@/components/LazyRequestQuoteModal';
 import MobileDock from '@/components/MobileDock';
 import { WHATSAPP_URL } from '@/constants/company';
 import ErrorBoundary from '@/components/ErrorBoundary';
@@ -27,12 +27,6 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
     openQuoteModal,
     closeQuoteModal,
   } = useProductQuote();
-
-  // Reset the gallery when moving between products.
-  useEffect(() => {
-    setSelectedImage(0);
-    setZoomedImage(null);
-  }, [productId]);
 
   // Close the zoomed image with Escape.
   useEffect(() => {

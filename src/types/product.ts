@@ -19,8 +19,6 @@ export interface Product {
 export interface ProductCardProps {
   product: Product;
   viewMode: 'grid' | 'list';
-  hoveredProduct: number | null;
-  onHover: (id: number | null) => void;
   onViewDetails: (id: number) => void;
 }
 

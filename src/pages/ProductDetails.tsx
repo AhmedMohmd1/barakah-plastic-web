@@ -123,7 +123,8 @@ const ProductDetails = () => {
           </BreadcrumbList>
         </Breadcrumb>
       </div>
-      <ProductDetailContent productId={product.id} />
+      {/* key resets the gallery/zoom state when moving between products. */}
+      <ProductDetailContent key={product.id} productId={product.id} />
     </PageShell>
   );
 };

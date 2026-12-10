@@ -18,18 +18,12 @@ import { PRODUCT_IMAGE_FALLBACK } from '@/constants/products';
 
 interface GridProductCardProps {
   product: Product;
-  hoveredProduct: number | null;
-  onMouseEnter: () => void;
-  onMouseLeave: () => void;
   onViewDetails: () => void;
   onQuoteRequest: () => void;
 }
 
 const GridProductCard: React.FC<GridProductCardProps> = ({
   product,
-  hoveredProduct,
-  onMouseEnter,
-  onMouseLeave,
   onViewDetails,
   onQuoteRequest,
 }) => {
@@ -37,8 +31,6 @@ const GridProductCard: React.FC<GridProductCardProps> = ({
     <Card
       variant="interactive"
       className="group overflow-hidden motion-reduce:hover:translate-y-0"
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
       data-name={product.name}
       data-img={product.image}
     >
@@ -56,10 +48,8 @@ const GridProductCard: React.FC<GridProductCardProps> = ({
           />
         </AspectRatio>
         <ProductBadge badge={product.badge} />
-        <ProductImageOverlay
-          isVisible={hoveredProduct === product.id}
-          onViewDetails={onViewDetails}
-        />
+        {/* CSS hover, not React state: hovering one card no longer re-renders every card. */}
+        <ProductImageOverlay onViewDetails={onViewDetails} className="group-hover:opacity-100" />
       </div>
       <CardHeader className="p-5 pb-0">
         <CardTitle className="font-bold text-lg text-foreground">{product.name}</CardTitle>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import RequestQuoteModal from './RequestQuoteModal';
+import RequestQuoteModal from './LazyRequestQuoteModal';
 import { FOUNDED_YEAR, yearsInBusiness } from '@/constants/company';
 
 const YEARS = yearsInBusiness();

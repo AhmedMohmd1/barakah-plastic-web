@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import ViewToggle from "./products/ViewToggle";
 import ProductGrid from "./products/ProductGrid";
-import RequestQuoteModal from "./RequestQuoteModal";
+import RequestQuoteModal from "./LazyRequestQuoteModal";
 import ErrorBoundary from "./ErrorBoundary";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useProductQuote } from "@/hooks/useProductQuote";
@@ -14,12 +14,11 @@ const Products = () => {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
   const ref = useScrollAnimation();
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
-  const [hoveredProduct, setHoveredProduct] = useState<number | null>(null);
+  const [preferredView, setPreferredView] = useState<"grid" | "list">("grid");
+  // Mobile always shows the list; derive it instead of syncing state in an effect.
+  const viewMode = isMobile ? "list" : preferredView;
   
   const { isModalOpen, selectedProduct, openQuoteModal, closeQuoteModal } = useProductQuote();
-
-  useEffect(() => { if (isMobile) setViewMode("list"); }, [isMobile]);
 
   // Allow global triggers (e.g. mobile dock) to open a generic quote modal:
   // no product preselected, so the modal shows the product picker.
@@ -29,7 +28,7 @@ const Products = () => {
     return () => window.removeEventListener('open-quote-modal', handler as EventListener);
   }, [openQuoteModal]);
 
-  const handleViewChange = (mode: "grid" | "list") => { if (!isMobile) setViewMode(mode); };
+  const handleViewChange = (mode: "grid" | "list") => setPreferredView(mode);
   const openProductDetail = (productId: number) => navigate(`/products/${productId}`);
 
   return (
@@ -55,8 +54,6 @@ const Products = () => {
             <ProductGrid
               products={PRODUCTS}
               viewMode={viewMode}
-              hoveredProduct={hoveredProduct}
-              onHover={setHoveredProduct}
               onViewDetails={openProductDetail}
               onQuoteRequest={openQuoteModal}
             />

@@ -29,7 +29,8 @@ export default defineConfig(({ mode }) => ({
         manualChunks: {
           vendor: ['react', 'react-dom'],
           router: ['react-router-dom'],
-          ui: ['@radix-ui/react-dialog', '@radix-ui/react-select', '@radix-ui/react-toast'],
+          // No manual 'ui' chunk: Radix Dialog/Select are only used by the lazy quote modal,
+          // and grouping them here dragged them (plus shared Radix deps) into the initial load.
           icons: ['lucide-react'],
           utils: ['clsx', 'class-variance-authority', 'tailwind-merge'],
         },

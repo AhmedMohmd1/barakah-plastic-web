@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
-import RequestQuoteModal from '@/components/RequestQuoteModal';
+import RequestQuoteModal from '@/components/LazyRequestQuoteModal';
 import logoClear from '@/assets/v2/logo-clear.png';
 import Hero from './Hero';
 import { Faq, Factory, HowToOrder, Manifesto, Products, TryName, Who } from './Sections';

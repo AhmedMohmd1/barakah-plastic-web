@@ -10,19 +10,9 @@ interface ExtendedProductCardProps extends ProductCardProps {
 const ProductCard: React.FC<ExtendedProductCardProps> = memo(({
   product,
   viewMode,
-  hoveredProduct,
-  onHover,
   onViewDetails,
   onQuoteRequest,
 }) => {
-  const handleMouseEnter = useCallback(() => {
-    onHover(product.id);
-  }, [onHover, product.id]);
-
-  const handleMouseLeave = useCallback(() => {
-    onHover(null);
-  }, [onHover]);
-
   const handleViewDetails = useCallback(() => {
     onViewDetails(product.id);
   }, [onViewDetails, product.id]);
@@ -44,9 +34,6 @@ const ProductCard: React.FC<ExtendedProductCardProps> = memo(({
   return (
     <GridProductCard
       product={product}
-      hoveredProduct={hoveredProduct}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
       onViewDetails={handleViewDetails}
       onQuoteRequest={handleQuoteRequest}
     />

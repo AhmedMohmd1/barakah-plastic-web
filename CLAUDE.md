@@ -25,7 +25,7 @@ There are no tests and no test runner configured.
 
 Vite + React 18 + TypeScript + Tailwind + shadcn/ui (Radix primitives in `src/components/ui/`). Path alias `@` → `src/`.
 
-**Routing** ([src/App.tsx](src/App.tsx)): three routes — `/` ([src/pages/Index.tsx](src/pages/Index.tsx)), `/products/:productId` ([src/pages/ProductDetails.tsx](src/pages/ProductDetails.tsx)), and `*` NotFound. App also wraps everything in ErrorBoundary + React Query provider, registers a service worker from `public/sw.js`, and calls `preloadCriticalResources()` on mount.
+**Routing** ([src/App.tsx](src/App.tsx)): three routes — `/` ([src/pages/Index.tsx](src/pages/Index.tsx)), `/products/:productId` ([src/pages/ProductDetails.tsx](src/pages/ProductDetails.tsx)), and `*` NotFound. Only `/` is in the main bundle; the other routes are `lazy()`-loaded. App wraps everything in ErrorBoundary + the sonner Toaster (no React Query / Tooltip providers — nothing used them), registers a service worker from `public/sw.js`, and calls `preloadCriticalResources()` on mount.
 
 **Landing page** is a composition of section components rendered in order in `Index.tsx`: Navbar, Hero, ValueProposition, About, Products, Features, Testimonials, Faq, Contact, Footer, FloatingButtons. Dark mode is a `dark` class on `<html>` persisted to `localStorage('theme')`, toggled in Index/Navbar (not next-themes).
 
@@ -36,6 +36,8 @@ Vite + React 18 + TypeScript + Tailwind + shadcn/ui (Radix primitives in `src/co
 - Product quote modal: `https://sheetdb.io/api/v1/8rd4nognbuv4g` in [src/components/products/QuoteRequestModal.tsx](src/components/products/QuoteRequestModal.tsx)
 
 WhatsApp contact goes through `wa.me/+201009923040` ([src/components/FloatingButtons.tsx](src/components/FloatingButtons.tsx)).
+
+**Quote modal is lazy**: import `LazyRequestQuoteModal`, not `RequestQuoteModal` directly — the wrapper keeps Radix Dialog/Select out of the initial bundle and prefetches the chunk on idle. Don't re-add a `manualChunks` entry for Radix packages in `vite.config.ts`; it pulls them back into the initial load.
 
 **Quote modal duplication**: several quote-modal components exist (`RequestQuoteModal`, `BilingualRequestQuoteModal`, `ProductDetailModal`, `products/QuoteRequestModal`). The live flow used by `Products.tsx` is `products/QuoteRequestModal` with modal state from [src/hooks/useProductQuote.ts](src/hooks/useProductQuote.ts) — note its `submitQuoteRequest` is a stub (console.log + alert); the real POST happens inside `QuoteRequestModal` itself.
 

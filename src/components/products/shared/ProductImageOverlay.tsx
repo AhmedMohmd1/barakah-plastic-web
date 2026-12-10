@@ -4,13 +4,12 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 interface ProductImageOverlayProps {
-  isVisible: boolean;
   onViewDetails: () => void;
+  /** Pass the hover classes that reveal it (e.g. group-hover:opacity-100); it starts hidden. */
   className?: string;
 }
 
 const ProductImageOverlay: React.FC<ProductImageOverlayProps> = ({
-  isVisible,
   onViewDetails,
   className,
 }) => {
@@ -19,7 +18,6 @@ const ProductImageOverlay: React.FC<ProductImageOverlayProps> = ({
   return (
     <div aria-hidden="true" className={cn(
       "absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 transition-opacity duration-300",
-      isVisible && "opacity-100",
       className,
     )}>
       <Button

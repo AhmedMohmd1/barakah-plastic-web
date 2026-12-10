@@ -19,7 +19,7 @@ const FloatingButtons = () => {
   const throttledToggleVisibility = useThrottle(toggleVisibility, 16);
 
   useEffect(() => {
-    window.addEventListener('scroll', throttledToggleVisibility);
+    window.addEventListener('scroll', throttledToggleVisibility, { passive: true });
     return () => window.removeEventListener('scroll', throttledToggleVisibility);
   }, [throttledToggleVisibility]);
 
