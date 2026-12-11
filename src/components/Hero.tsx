@@ -22,10 +22,10 @@ const Hero = () => {
     <section id="hero" className="bg-background pt-10 pb-20 md:pt-16 md:pb-28">
       <div className="container-custom grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="mount-fade-in-up">
-          <span className="eyebrow">مصنع أكياس وطباعة · قليوب</span>
+          <span className="eyebrow">مصنع شُنط وطباعة · قليوب</span>
 
           <h1 className="font-cairo font-extrabold text-primary leading-[1.25] text-balance text-4xl md:text-5xl lg:text-[2.5rem] xl:text-[3.15rem] mb-6">
-            كل كيس يخرج من محلك
+            كل شنطة بتخرج من محلك
             <br />
             <span className="relative inline-block">
               إعلان يحمل شعارك
@@ -37,8 +37,8 @@ const Hero = () => {
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground max-w-xl mb-9 leading-relaxed">
-            نصنع ونطبع الشُنط البلاستيك والقماش والسوفت بشعارك بالجملة، مباشرة من
-            مصنعنا. ابدأ من 50 كيلو فقط، واستلم طلبك في أي محافظة خلال 7 إلى 10
+            نصنع ونطبع الشُنط البلاستيك والقماش والسوفت بشعارك,  مباشرة من
+            مصنعنا. واستلم طلبك في أي محافظة خلال 7 إلى 10
             أيام من اعتماد التصميم.
           </p>
 
