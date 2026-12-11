@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 interface Specification {
@@ -10,24 +9,18 @@ interface ProductSpecificationsProps {
   specs: Specification[];
 }
 
-const ProductSpecifications: React.FC<ProductSpecificationsProps> = ({ specs }) => {
-  return (
-    <div>
-      <h2 className="text-xl font-semibold mb-4">المواصفات</h2>
-      <div className="space-y-3">
-        {specs.map((spec, i) => (
-          <div key={i} className="flex items-center gap-3 p-3 rounded-lg bg-gray-50">
-            <div className="w-3 h-3 rounded-full bg-secondary shrink-0"></div>
-            <div>
-              <span className="font-medium">{spec.name}</span>
-              <span className="mx-2">-</span>
-              <span className="text-gray-600">{spec.value}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
+const ProductSpecifications: React.FC<ProductSpecificationsProps> = ({ specs }) => (
+  <div>
+    <h2 className="tri-mark mb-2 font-cairo text-lg font-bold text-foreground">المواصفات</h2>
+    <dl className="border-t border-primary/15">
+      {specs.map((spec) => (
+        <div key={spec.name} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-primary/15 py-4 sm:grid-cols-[10rem_1fr]">
+          <dt className="font-bold text-foreground">{spec.name}</dt>
+          <dd className="leading-relaxed text-muted-foreground">{spec.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+);
 
 export default ProductSpecifications;

@@ -1,0 +1,44 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+import LazyImage from '@/components/ui/lazy-image';
+import { PRODUCT_IMAGE_FALLBACK } from '@/constants/products';
+import type { Product } from '@/types/product';
+
+interface ProductCardLinkProps {
+  product: Product;
+  /** Colour of the section behind the card, so the focus ring offset matches it. */
+  surface?: 'muted' | 'background';
+}
+
+/**
+ * The one product card: the whole card links to the product page.
+ * Photos are cropped from the bottom because the source images carry a
+ * printed title band at the top.
+ */
+const ProductCardLink = ({ product, surface = 'muted' }: ProductCardLinkProps) => (
+  <Link
+    to={`/products/${product.id}`}
+    className={`group block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 ${
+      surface === 'muted' ? 'focus-visible:ring-offset-muted' : 'focus-visible:ring-offset-background'
+    }`}
+  >
+    <div className={`overflow-hidden rounded-2xl aspect-[4/3] ${surface === 'muted' ? 'bg-white' : 'bg-muted'}`}>
+      <LazyImage
+        src={product.image}
+        alt={product.name}
+        fallbackSrc={PRODUCT_IMAGE_FALLBACK}
+        className="h-full w-full"
+        imgClassName="h-full w-full object-cover object-bottom transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+      />
+    </div>
+    <h3 className="mt-5 font-cairo text-xl font-bold text-foreground">{product.name}</h3>
+    <p className="mt-2 line-clamp-2 leading-relaxed text-muted-foreground">{product.description}</p>
+    <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-secondary-ink">
+      المواصفات والتفاصيل
+      <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+    </span>
+  </Link>
+);
+
+export default ProductCardLink;

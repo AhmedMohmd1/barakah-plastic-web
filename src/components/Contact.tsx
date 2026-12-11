@@ -7,7 +7,7 @@ import { toast } from 'sonner';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { LEAD_FORM_ENDPOINT } from '@/constants/contact';
 import { PRODUCTS, PRODUCT_OTHER_OPTION } from '@/constants/products';
-import { COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL, COMPANY_EMAIL, WHATSAPP_URL } from '@/constants/company';
+import { COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL, COMPANY_EMAIL, WHATSAPP_URL, COMPANY_ADDRESS, COMPANY_MAPS_URL, COMPANY_HOURS } from '@/constants/company';
 import { validatePhone, validateEmail, normalizePhone } from '@/utils/validation';
 
 // Same names as the catalog, so leads in the sheet match the product pages.
@@ -101,7 +101,7 @@ const Contact = () => {
             {[
               { icon: Phone, label: 'رقم الهاتف', value: COMPANY_PHONE_DISPLAY, href: COMPANY_PHONE_TEL, dir: 'ltr' as const },
               { icon: Mail, label: 'البريد الإلكتروني', value: COMPANY_EMAIL, href: `mailto:${COMPANY_EMAIL}` },
-              { icon: MapPin, label: 'العنوان', value: 'قليوب - طريق مصر اسكندريه الزراعي\nالمنطقة الصناعية الأولي' },
+              { icon: MapPin, label: 'العنوان', value: COMPANY_ADDRESS, href: COMPANY_MAPS_URL, external: true },
             ].map((item) => (
               <div key={item.label} className="flex items-start gap-4">
                 <div className="bg-secondary/10 p-3 rounded-xl shrink-0">
@@ -113,6 +113,7 @@ const Contact = () => {
                     <a
                       href={item.href}
                       dir={item.dir}
+                      {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       className="inline-flex min-h-11 items-center text-muted-foreground hover:text-secondary-ink underline-offset-4 hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                     >
                       {item.value}
@@ -137,8 +138,9 @@ const Contact = () => {
             <div className="pt-4">
               <h4 className="font-bold mb-3 text-foreground">ساعات العمل</h4>
               <div className="space-y-2">
-                <p className="flex justify-between"><span className="text-muted-foreground">السبت - الخميس:</span><span className="font-medium text-foreground">8:00 ص - 5:00 م</span></p>
-                <p className="flex justify-between"><span className="text-muted-foreground">الجمعة:</span><span className="font-medium text-foreground">مغلق</span></p>
+                {COMPANY_HOURS.map((h) => (
+                  <p key={h.days} className="flex justify-between gap-4"><span className="text-muted-foreground">{h.days}:</span><span className="font-medium text-foreground">{h.time}</span></p>
+                ))}
               </div>
             </div>
           </div>

@@ -109,9 +109,10 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
         }}
         className="w-[calc(100%-1.5rem)] sm:max-w-lg rounded-2xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain p-5 sm:p-6"
       >
-        <DialogHeader className="text-right sm:text-right space-y-1 pl-10">
-          <DialogTitle className="text-xl font-cairo">طلب عرض سعر</DialogTitle>
-          <DialogDescription className="text-right">
+        <DialogHeader className="text-right sm:text-right space-y-2 pl-10">
+          <span className="eyebrow !mb-0" aria-hidden="true">البركة بلاست</span>
+          <DialogTitle className="font-cairo text-2xl font-bold leading-snug text-foreground">طلب عرض سعر</DialogTitle>
+          <DialogDescription className="text-right text-base leading-relaxed">
             أخبرنا بالمنتج والكمية، وسنرسل لك عرض سعر مفصلًا.
           </DialogDescription>
         </DialogHeader>
@@ -128,7 +129,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
 
         <form onSubmit={onSubmit} noValidate className="space-y-4">
           {productName ? (
-            <div className="flex items-center gap-4 rounded-xl border border-border bg-muted/40 p-3">
+            <div className="flex items-center gap-4 rounded-xl bg-muted p-3">
               <img
                 src={productImage || PRODUCT_IMAGE_FALLBACK}
                 alt=""
@@ -174,6 +175,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
             </div>
           )}
 
+          {/* Required contact fields first, then the order details, then optional fields. */}
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField
               type="text"
@@ -186,20 +188,6 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
               idPrefix={ID_PREFIX}
               autoComplete="name"
             />
-            <FormField
-              type="text"
-              name="company"
-              label="اسم الشركة أو المحل"
-              value={formData.company}
-              onChange={handleChange}
-              errors={errors}
-              idPrefix={ID_PREFIX}
-              autoComplete="organization"
-              placeholder="اختياري"
-            />
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
             <FormField
               type="tel"
               name="phone"
@@ -214,17 +202,6 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
               placeholder="01012345678"
               className="text-left"
               dir="ltr"
-            />
-            <FormField
-              type="email"
-              name="email"
-              label="البريد الإلكتروني"
-              value={formData.email}
-              onChange={handleChange}
-              errors={errors}
-              idPrefix={ID_PREFIX}
-              autoComplete="email"
-              placeholder="اختياري"
             />
           </div>
 
@@ -251,6 +228,31 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
             />
           </div>
 
+          <div className="grid gap-4 sm:grid-cols-2">
+            <FormField
+              type="text"
+              name="company"
+              label="اسم الشركة أو المحل"
+              value={formData.company}
+              onChange={handleChange}
+              errors={errors}
+              idPrefix={ID_PREFIX}
+              autoComplete="organization"
+              placeholder="اختياري"
+            />
+            <FormField
+              type="email"
+              name="email"
+              label="البريد الإلكتروني"
+              value={formData.email}
+              onChange={handleChange}
+              errors={errors}
+              idPrefix={ID_PREFIX}
+              autoComplete="email"
+              placeholder="اختياري"
+            />
+          </div>
+
           <FormField
             type="textarea"
             name="note"
@@ -264,11 +266,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
           />
 
           <div className="pt-2 space-y-3">
-            <Button
-              type="submit"
-              className="w-full bg-cta hover:bg-cta-hover text-primary rounded-full text-base font-bold py-5"
-              disabled={isSubmitting}
-            >
+            <button type="submit" className="btn-cta w-full" disabled={isSubmitting}>
               {isSubmitting ? (
                 <span className="inline-flex items-center gap-2">
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -277,15 +275,15 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
               ) : (
                 'أرسل طلب التسعير'
               )}
-            </Button>
+            </button>
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-11 items-center justify-center gap-2 rounded-xl text-sm font-semibold text-secondary-ink hover:bg-muted transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+              className="btn-outline w-full"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              أو تواصل معنا مباشرة على واتساب
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              أو أرسل طلبك على واتساب
             </a>
           </div>
         </form>

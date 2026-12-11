@@ -1,10 +1,11 @@
 
 import React, { useState, useEffect } from 'react';
 import { MessageCircle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import ImageGallery from './detail/ImageGallery';
 import ProductInfo from './detail/ProductInfo';
 import ProductSpecifications from './detail/ProductSpecifications';
+import ProductCardLink from './ProductCardLink';
+import SectionHeader from '@/components/SectionHeader';
 import RequestQuoteModal from '@/components/LazyRequestQuoteModal';
 import MobileDock from '@/components/MobileDock';
 import { WHATSAPP_URL } from '@/constants/company';
@@ -12,6 +13,9 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 import { useProductQuote } from '@/hooks/useProductQuote';
 import { getProductById, getProductImages, getProductSpecs } from '@/utils/productUtils';
 import { PRODUCTS } from '@/constants/products';
+
+// Claims already made elsewhere on the site; never add numbers the owner hasn't confirmed.
+const TRUST_POINTS = ['طباعة شعارك داخل المصنع', 'مقاس وسماكة حسب طلبك', 'توصيل لكل المحافظات'] as const;
 
 interface ProductDetailContentProps {
   productId: number;
@@ -48,6 +52,7 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
   }
 
   const images = getProductImages(product);
+  const related = PRODUCTS.filter((p) => p.id !== product.id);
   const specs = getProductSpecs(product);
 
   const handleZoom = (image: string) => {
@@ -60,8 +65,8 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
 
   return (
     <ErrorBoundary>
-      <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
-        <div className="space-y-4">
+      <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
+        <div className="space-y-4 lg:sticky lg:top-28 lg:self-start">
           <ImageGallery
             images={images}
             productName={product.name}
@@ -71,7 +76,7 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
           />
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-10">
           <ProductInfo
             title={product.name}
             description={product.description}
@@ -79,26 +84,42 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
 
           {specs.length > 0 && <ProductSpecifications specs={specs} />}
 
-          <div className="space-y-3">
-            <Button
-              size="lg"
-              className="w-full bg-cta hover:bg-cta-hover text-primary rounded-full text-base font-bold"
-              onClick={handleQuoteRequest}
-            >
-              اطلب عرض سعر لهذا المنتج
-            </Button>
-            <a
-              href={`${WHATSAPP_URL}?text=${encodeURIComponent(`مرحبًا، أريد عرض سعر لـ ${product.name}`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-border font-semibold text-secondary-ink hover:bg-muted transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
-            >
-              <MessageCircle className="h-5 w-5" aria-hidden="true" />
-              اسأل عن هذا المنتج على واتساب
-            </a>
+          <div>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <button type="button" onClick={handleQuoteRequest} className="btn-cta sm:flex-1">
+                اطلب عرض سعر لهذا المنتج
+              </button>
+              <a
+                href={`${WHATSAPP_URL}?text=${encodeURIComponent(`مرحبًا، أريد عرض سعر لـ ${product.name}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline sm:flex-1"
+              >
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                اسأل على واتساب
+              </a>
+            </div>
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-primary-light">
+              {TRUST_POINTS.map((point) => (
+                <li key={point} className="tri-mark">{point}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
+
+      {related.length > 0 && (
+        <section aria-labelledby="related-heading" className="mt-24 border-t border-border pt-16">
+          <SectionHeader eyebrow="منتجات أخرى" title={<span id="related-heading">من نفس المصنع</span>} className="!mb-10" animate={false} />
+          <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((p) => (
+              <li key={p.id}>
+                <ProductCardLink product={p} surface="background" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {zoomedImage && (
         <div

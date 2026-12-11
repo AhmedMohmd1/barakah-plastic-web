@@ -34,7 +34,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
   return (
     <div className="relative group">
       {/* Main Image */}
-      <div className="relative overflow-hidden rounded-lg bg-gray-100 aspect-square">
+      <div className="relative overflow-hidden rounded-2xl bg-muted aspect-square">
         <img
           src={images[selectedImage]}
           alt={`${productName} — صورة ${selectedImage + 1}`}
@@ -88,7 +88,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
                 onClick={() => onImageSelect(index)}
                 aria-label={`عرض الصورة ${index + 1}`}
                 aria-current={selectedImage === index}
-                className={`flex-shrink-0 w-20 h-20 rounded-md overflow-hidden border-2 transition-all ${
+                className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
                   selectedImage === index
                     ? 'border-primary ring-2 ring-primary/20'
                     : 'border-border hover:border-primary/40'

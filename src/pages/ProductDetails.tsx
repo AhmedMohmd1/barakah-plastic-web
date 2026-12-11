@@ -30,7 +30,7 @@ const PageShell = ({ children, dock = true }: { children: React.ReactNode; dock?
       تخطَّ إلى المحتوى
     </a>
     <Navbar />
-    <main id="main-content" className="container-custom py-8 pb-24 md:pb-12">
+    <main id="main-content" className="container-custom pt-6 pb-28 md:pt-8 md:pb-24">
       {children}
     </main>
     <Footer />
