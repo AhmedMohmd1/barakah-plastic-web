@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T21:56:41.191Z",
+  "title": "Design System: البركة بلاست (Baraka Plast)",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Navy Ink",
+        "canonical": "hsl(224 61% 15%)",
+        "tonalRamp": [
+          "hsl(224 61% 15%)",
+          "hsl(224 61% 25%)",
+          "hsl(224 61% 35%)",
+          "hsl(224 61% 45%)",
+          "hsl(224 61% 55%)",
+          "hsl(224 61% 65%)",
+          "hsl(224 61% 80%)",
+          "hsl(224 61% 95%)"
+        ]
+      },
+      "primary-light": {
+        "role": "primary",
+        "displayName": "Harbour Navy",
+        "canonical": "hsl(213 52% 25%)",
+        "tonalRamp": [
+          "hsl(213 52% 15%)",
+          "hsl(213 52% 25%)",
+          "hsl(213 52% 35%)",
+          "hsl(213 52% 45%)",
+          "hsl(213 52% 55%)",
+          "hsl(213 52% 65%)",
+          "hsl(213 52% 80%)",
+          "hsl(213 52% 95%)"
+        ]
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Night Navy",
+        "canonical": "hsl(224 68% 10%)",
+        "tonalRamp": [
+          "hsl(224 68% 15%)",
+          "hsl(224 68% 25%)",
+          "hsl(224 68% 35%)",
+          "hsl(224 68% 45%)",
+          "hsl(224 68% 55%)",
+          "hsl(224 68% 65%)",
+          "hsl(224 68% 80%)",
+          "hsl(224 68% 95%)"
+        ]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Press Blue",
+        "canonical": "hsl(210 46% 43%)",
+        "tonalRamp": [
+          "hsl(210 46% 15%)",
+          "hsl(210 46% 25%)",
+          "hsl(210 46% 35%)",
+          "hsl(210 46% 45%)",
+          "hsl(210 46% 55%)",
+          "hsl(210 46% 65%)",
+          "hsl(210 46% 80%)",
+          "hsl(210 46% 95%)"
+        ]
+      },
+      "secondary-ink": {
+        "role": "secondary",
+        "displayName": "Blue Ink",
+        "canonical": "hsl(213 52% 25%)",
+        "tonalRamp": [
+          "hsl(213 52% 15%)",
+          "hsl(213 52% 25%)",
+          "hsl(213 52% 35%)",
+          "hsl(213 52% 45%)",
+          "hsl(213 52% 55%)",
+          "hsl(213 52% 65%)",
+          "hsl(213 52% 80%)",
+          "hsl(213 52% 95%)"
+        ]
+      },
+      "cta": {
+        "role": "tertiary",
+        "displayName": "Logo Orange",
+        "canonical": "hsl(30 100% 48%)",
+        "tonalRamp": [
+          "hsl(30 100% 15%)",
+          "hsl(30 100% 25%)",
+          "hsl(30 100% 35%)",
+          "hsl(30 100% 45%)",
+          "hsl(30 100% 55%)",
+          "hsl(30 100% 65%)",
+          "hsl(30 100% 80%)",
+          "hsl(30 100% 95%)"
+        ]
+      },
+      "cta-hover": {
+        "role": "tertiary",
+        "displayName": "Logo Orange (hover)",
+        "canonical": "hsl(29 100% 56%)",
+        "tonalRamp": [
+          "hsl(29 100% 15%)",
+          "hsl(29 100% 25%)",
+          "hsl(29 100% 35%)",
+          "hsl(29 100% 45%)",
+          "hsl(29 100% 55%)",
+          "hsl(29 100% 65%)",
+          "hsl(29 100% 80%)",
+          "hsl(29 100% 95%)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "hsl(0 0% 100%)",
+        "tonalRamp": [
+          "hsl(0 0% 15%)",
+          "hsl(0 0% 25%)",
+          "hsl(0 0% 35%)",
+          "hsl(0 0% 45%)",
+          "hsl(0 0% 55%)",
+          "hsl(0 0% 65%)",
+          "hsl(0 0% 80%)",
+          "hsl(0 0% 95%)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "hsl(213 30% 96%)",
+        "tonalRamp": [
+          "hsl(213 30% 15%)",
+          "hsl(213 30% 25%)",
+          "hsl(213 30% 35%)",
+          "hsl(213 30% 45%)",
+          "hsl(213 30% 55%)",
+          "hsl(213 30% 65%)",
+          "hsl(213 30% 80%)",
+          "hsl(213 30% 95%)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Slate Text",
+        "canonical": "hsl(213 18% 40%)",
+        "tonalRamp": [
+          "hsl(213 18% 15%)",
+          "hsl(213 18% 25%)",
+          "hsl(213 18% 35%)",
+          "hsl(213 18% 45%)",
+          "hsl(213 18% 55%)",
+          "hsl(213 18% 65%)",
+          "hsl(213 18% 80%)",
+          "hsl(213 18% 95%)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "hsl(213 20% 88%)",
+        "tonalRamp": [
+          "hsl(213 20% 15%)",
+          "hsl(213 20% 25%)",
+          "hsl(213 20% 35%)",
+          "hsl(213 20% 45%)",
+          "hsl(213 20% 55%)",
+          "hsl(213 20% 65%)",
+          "hsl(213 20% 80%)",
+          "hsl(213 20% 95%)"
+        ]
+      },
+      "destructive": {
+        "role": "neutral",
+        "displayName": "Error Red",
+        "canonical": "hsl(0 84.2% 60.2%)",
+        "tonalRamp": [
+          "hsl(0 84.2% 15%)",
+          "hsl(0 84.2% 25%)",
+          "hsl(0 84.2% 35%)",
+          "hsl(0 84.2% 45%)",
+          "hsl(0 84.2% 55%)",
+          "hsl(0 84.2% 65%)",
+          "hsl(0 84.2% 80%)",
+          "hsl(0 84.2% 95%)"
+        ]
+      },
+      "success": {
+        "role": "neutral",
+        "displayName": "Success Green",
+        "canonical": "hsl(142 72% 36%)",
+        "tonalRamp": [
+          "hsl(142 72% 15%)",
+          "hsl(142 72% 25%)",
+          "hsl(142 72% 35%)",
+          "hsl(142 72% 45%)",
+          "hsl(142 72% 55%)",
+          "hsl(142 72% 65%)",
+          "hsl(142 72% 80%)",
+          "hsl(142 72% 95%)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero H1 only. 2.25rem, 3rem at md, 3.15rem at lg."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2 (.heading-2) and product-page H1. 1.875rem, 2.75rem at md."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "FactoryProof fact numbers. 3rem, 3.75rem at md."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, step, reason and FAQ titles."
+      },
+      "body-lg": {
+        "displayName": "Body Large",
+        "purpose": "Section intros and the hero lead."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, answers, form copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Eyebrows, proof lists, card links, form labels. No tracking, no uppercase."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "All pill button labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "header-lift",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "Navbar after scroll; hero caption chip."
+      },
+      {
+        "name": "float",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Floating WhatsApp button, mobile menu panel, dialogs."
+      },
+      {
+        "name": "dock",
+        "value": "0 -4px 20px -8px rgba(15, 27, 61, 0.15)",
+        "purpose": "Mobile bottom dock, casting upward."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-premium",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Scroll reveal, hero mount and nav transitions."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity 0 to 1, translateY 30px to 0, 600ms",
+        "purpose": ".scroll-animate and hero mount entrance; 75ms stagger (50ms in FAQ)."
+      },
+      {
+        "name": "ink-line",
+        "value": "scaleX 0 to 1 from the right, 900ms cubic-bezier(.2,.8,.2,1), 300ms delay",
+        "purpose": "Orange underline under the hero highlight."
+      },
+      {
+        "name": "image-zoom",
+        "value": "scale 1.04, 500ms",
+        "purpose": "Product card photo on hover."
+      },
+      {
+        "name": "arrow-nudge",
+        "value": "translateX -4px",
+        "purpose": "Forward arrows on hover (RTL: forward is left)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Quote CTA Button",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "The one action colour: every quote request. Navy text on logo orange.",
+      "html": "<button class=\"ds-btn-cta\">أطلب عرض سعر <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/></svg></button>",
+      "css": ".ds-btn-cta { direction: rtl; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 28px; border: none; border-radius: 9999px; background: hsl(30 100% 48%); color: hsl(224 61% 15%); font: 700 16px/1.625 Tajawal, sans-serif; cursor: pointer; transition: background-color 150ms; } .ds-btn-cta svg { transition: transform 150ms; } .ds-btn-cta:hover { background: hsl(29 100% 56%); } .ds-btn-cta:hover svg { transform: translateX(-4px); } .ds-btn-cta:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px hsl(224 61% 15%); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions on light grounds: browse products, WhatsApp.",
+      "html": "<button class=\"ds-btn-outline\">تصفح المنتجات</button>",
+      "css": ".ds-btn-outline { direction: rtl; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 28px; border: 1px solid hsl(224 61% 15% / 0.25); border-radius: 9999px; background: transparent; color: hsl(224 61% 15%); font: 700 16px/1.625 Tajawal, sans-serif; cursor: pointer; transition: border-color 150ms, background-color 150ms; } .ds-btn-outline:hover { border-color: hsl(224 61% 15%); background: hsl(224 61% 15% / 0.05); } .ds-btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px hsl(224 61% 15%); }"
+    },
+    {
+      "name": "Outline Button on Navy",
+      "kind": "button",
+      "refersTo": "button-outline-light",
+      "description": "Secondary action on the navy band.",
+      "html": "<div class=\"ds-navy\"><button class=\"ds-btn-outline-light\">اسألنا على واتساب</button></div>",
+      "css": ".ds-navy { background: hsl(224 61% 15%); padding: 24px; direction: rtl; } .ds-btn-outline-light { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 1px solid rgb(255 255 255 / 0.3); border-radius: 9999px; background: transparent; color: #fff; font: 700 16px/1.625 Tajawal, sans-serif; cursor: pointer; transition: border-color 150ms, background-color 150ms; } .ds-btn-outline-light:hover { border-color: #fff; background: rgb(255 255 255 / 0.1); } .ds-btn-outline-light:focus-visible { outline: none; box-shadow: 0 0 0 2px hsl(224 61% 15%), 0 0 0 4px #fff; }"
+    },
+    {
+      "name": "Section Header",
+      "kind": "custom",
+      "refersTo": "eyebrow",
+      "description": "Every section opens with this: orange-triangle eyebrow, right-aligned headline, intro.",
+      "html": "<div class=\"ds-sh\"><span class=\"ds-eyebrow\">المنتجات</span><h2 class=\"ds-h2\">خمس فئات من الأكياس، من مصنع واحد</h2><p class=\"ds-intro\">اختر الفئة لتعرف مواصفاتها، أو أطلب عرض سعر مباشرة.</p></div>",
+      "css": ".ds-sh { direction: rtl; text-align: right; max-width: 42rem; } .ds-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; font: 700 14px/20px Tajawal, sans-serif; color: hsl(213 52% 25%); } .ds-eyebrow::before { content: \"\"; width: 8px; height: 9.6px; background: hsl(30 100% 48%); clip-path: polygon(100% 0, 0 50%, 100% 100%); } .ds-h2 { margin: 0; font: 700 2.75rem/1.35 Cairo, sans-serif; color: hsl(224 61% 15%); text-wrap: balance; } .ds-intro { margin: 16px 0 0; font: 400 18px/1.625 Tajawal, sans-serif; color: hsl(213 18% 40%); }"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "product-card-media",
+      "description": "Whole-card link: 4:3 photo with soft corners, Cairo title, clamped description, blue-ink link.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card-media\"></div><h3 class=\"ds-card-title\">شنط مطبوعة بشعارك</h3><p class=\"ds-card-text\">أكياس شراء مخصصة عالية الجودة مع طباعة احترافية لشعار شركتك.</p><span class=\"ds-card-link\">المواصفات والتفاصيل ←</span></a>",
+      "css": ".ds-card { direction: rtl; display: block; width: 300px; text-decoration: none; border-radius: 16px; background: hsl(213 30% 96%); padding: 16px; } .ds-card-media { aspect-ratio: 4 / 3; border-radius: 16px; background: linear-gradient(135deg, #fff, hsl(213 20% 88%)); transition: transform 500ms; } .ds-card:hover .ds-card-media { transform: scale(1.02); } .ds-card-title { margin: 20px 0 0; font: 700 20px/1.5 Cairo, sans-serif; color: hsl(224 61% 15%); } .ds-card-text { margin: 8px 0 0; font: 400 16px/1.625 Tajawal, sans-serif; color: hsl(213 18% 40%); } .ds-card-link { display: inline-block; margin-top: 12px; font: 700 14px/20px Tajawal, sans-serif; color: hsl(213 52% 25%); } .ds-card:focus-visible { outline: none; box-shadow: 0 0 0 4px hsl(213 30% 96%), 0 0 0 6px hsl(224 61% 15%); }"
+    },
+    {
+      "name": "Custom-Request Tile",
+      "kind": "card",
+      "refersTo": "custom-request-tile",
+      "description": "The one navy card on a light band; closes the product grid with a quote CTA.",
+      "html": "<div class=\"ds-tile\"><span class=\"ds-tile-eyebrow\">طلب خاص</span><h3 class=\"ds-tile-title\">مقاس أو خامة مختلفة؟</h3><p class=\"ds-tile-text\">نصنع المقاس والسماكة واللون حسب طلبك.</p><button class=\"ds-tile-cta\">أطلب عرض سعر</button></div>",
+      "css": ".ds-tile { direction: rtl; width: 300px; padding: 32px; border-radius: 16px; background: hsl(224 61% 15%); color: #fff; } .ds-tile-eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 700 14px/20px Tajawal, sans-serif; color: rgb(255 255 255 / 0.75); } .ds-tile-eyebrow::before { content: \"\"; width: 8px; height: 9.6px; background: hsl(30 100% 48%); clip-path: polygon(100% 0, 0 50%, 100% 100%); } .ds-tile-title { margin: 12px 0 0; font: 700 24px/1.375 Cairo, sans-serif; } .ds-tile-text { margin: 12px 0 0; font: 400 16px/1.625 Tajawal, sans-serif; color: rgb(255 255 255 / 0.75); } .ds-tile-cta { margin-top: 32px; min-height: 48px; padding: 0 28px; border: none; border-radius: 9999px; background: hsl(30 100% 48%); color: hsl(224 61% 15%); font: 700 16px Tajawal, sans-serif; cursor: pointer; } .ds-tile-cta:hover { background: hsl(29 100% 56%); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "White field, hairline stroke, 14px corners; blue focus ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">الاسم الكامل *</span><input class=\"ds-input\" placeholder=\"أدخل اسمك الكامل\" /></label>",
+      "css": ".ds-field { direction: rtl; display: grid; gap: 8px; width: 320px; } .ds-field-label { font: 400 14px/20px Tajawal, sans-serif; color: hsl(224 61% 15%); } .ds-input { height: 44px; padding: 8px 12px; border: 1px solid hsl(213 20% 88%); border-radius: 14px; background: #fff; color: hsl(224 61% 15%); font: 400 14px Tajawal, sans-serif; text-align: right; outline: none; transition: border-color 200ms, box-shadow 200ms; } .ds-input::placeholder { color: hsl(213 18% 40%); } .ds-input:focus { border-color: hsl(210 46% 43% / 0.5); box-shadow: 0 0 0 2px hsl(210 46% 43% / 0.3); }"
+    },
+    {
+      "name": "Navbar",
+      "kind": "nav",
+      "refersTo": "navbar",
+      "description": "White sticky bar: logo right, five links, orange quote CTA left.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">البركة بلاست</span><div class=\"ds-nav-links\"><a href=\"#\">المنتجات</a><a href=\"#\">المصنع</a><a href=\"#\">طريقة الطلب</a><a href=\"#\">الأسئلة</a><a href=\"#\">تواصل معنا</a></div><button class=\"ds-nav-cta\">أطلب عرض سعر</button></nav>",
+      "css": ".ds-nav { direction: rtl; display: flex; align-items: center; gap: 48px; height: 80px; padding: 0 32px; background: #fff; border-bottom: 1px solid hsl(213 20% 88%); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-nav-logo { font: 800 20px Cairo, sans-serif; color: hsl(224 61% 15%); } .ds-nav-links { display: flex; gap: 32px; flex: 1; } .ds-nav-links a { font: 700 15px Tajawal, sans-serif; color: hsl(224 61% 15%); text-decoration: none; transition: color 150ms; } .ds-nav-links a:hover { color: hsl(213 52% 25%); } .ds-nav-cta { min-height: 44px; padding: 0 24px; border: none; border-radius: 9999px; background: hsl(30 100% 48%); color: hsl(224 61% 15%); font: 700 16px Tajawal, sans-serif; cursor: pointer; } .ds-nav-cta:hover { background: hsl(29 100% 56%); }"
+    },
+    {
+      "name": "Fact Strip",
+      "kind": "custom",
+      "description": "FactoryProof facts on the navy band: big Cairo numerals over hairline-divided labels.",
+      "html": "<dl class=\"ds-facts\"><div><dd class=\"ds-num\">2011</dd><dt class=\"ds-fact-label\">بداية التشغيل</dt><dd class=\"ds-fact-note\">بدأنا بخط إنتاج واحد في قليوب</dd></div><div><dd class=\"ds-num\"><span dir=\"ltr\">5+</span></dd><dt class=\"ds-fact-label\">خطوط إنتاج</dt><dd class=\"ds-fact-note\">مصنع متكامل، لا وسيط ولا موزّع</dd></div></dl>",
+      "css": ".ds-facts { direction: rtl; display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 24px; background: hsl(224 61% 15%); color: #fff; border-top: 1px solid rgb(255 255 255 / 0.15); } .ds-facts > div { display: flex; flex-direction: column; padding: 32px 24px; border-inline-start: 1px solid rgb(255 255 255 / 0.15); } .ds-facts > div:first-child { border-inline-start: none; } .ds-facts dd { margin: 0; } .ds-num { order: 1; font: 800 3.75rem/1 Cairo, sans-serif; } .ds-fact-label { order: 2; margin-top: 12px; font: 700 18px Cairo, sans-serif; } .ds-fact-note { order: 3; margin-top: 4px; font: 400 14px/1.625 Tajawal, sans-serif; color: rgb(255 255 255 / 0.7); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Print Shop Floor",
+    "overview": "The site reads like the floor of a working print-and-bag shop: navy ink on clean white stock, hairline rules, plain facts, and a few orange marks that a printer would recognise. The orange triangle beside every section label is the arrow from the logo. The orange corners around the hero photo are crop marks, and the orange line under \"بشعارك الخاص\" is an ink stroke drawn in from the right. These marks are the system's signature. They tell a buyer that this company prints, and they are small enough that the page still feels sober and trustworthy.\n\nThe surfaces are friendly and tactile: pill buttons, softly rounded 16px cards and photos, generous padding, and white space between sections. Density is low and calm, because two kinds of visitor read it at once: a purchasing manager checking a supplier, and a small brand owner who wants a logo on a bag. Everything leads to one action, a quote request. Proof comes from real facts (founded 2011, 5+ lines, five categories, 27 governorates) set as big Cairo numerals, not from decoration.\n\nThe whole experience is Arabic and right-to-left. Reading starts at the right edge, \"forward\" points left, and the layout uses logical (start/end) spacing so it reads naturally in RTL.",
+    "keyCharacteristics": [
+      "Navy-on-white ground, with one alternate pale band and one deep navy band per page.",
+      "One orange: it marks the quote action and the print marks, and nothing else.",
+      "Cairo for headings and numbers, Tajawal for reading text.",
+      "Flat surfaces. Shadows appear only on things that float above the page.",
+      "Right-aligned section headers, each with the orange triangle eyebrow.",
+      "Quiet motion: content rises 30px and fades in once, and reduced motion turns it all off."
+    ],
+    "rules": [
+      {
+        "name": "The One Orange Rule",
+        "body": "Logo Orange marks two things only: the quote-request action and the small print marks (triangle, crop marks, ink line). Never use it for backgrounds, section bands, icons, body text or secondary buttons. If an orange element is not a quote request and not a mark, it is wrong. The one existing exception is the footer phone number, which turns orange on hover against Night Navy.",
+        "section": "colors"
+      },
+      {
+        "name": "The Navy Text Rule",
+        "body": "Text on orange is always Navy Ink. Text on navy is white, with white at 70–75% opacity for secondary copy.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue Ink Rule",
+        "body": "Any blue text under 18px uses `secondary-ink`. Raw `secondary` is for large text, icons, borders and rings only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Arabic Leading Rule",
+        "body": "Arabic needs looser leading than Latin. Headings never go tighter than 1.25 line-height (`leading-snug` or looser), and body text stays at 1.625.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two-Weight Tajawal Rule",
+        "body": "Tajawal is loaded only at 400 and 700. `font-medium` renders as 400 and `font-semibold` renders as 700, so pick 400 or 700 deliberately, or load the weight first.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Floor Rule",
+        "body": "Content sitting on the page is flat. Only overlays and fixed chrome get a shadow. If you want a card to stand out, change its band or tone, not its shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** open every section with `SectionHeader` (eyebrow with orange triangle, right-aligned Headline).",
+      "**Do** use `.btn-cta` (Logo Orange, Navy Ink text, pill) for every quote request, and `.btn-outline` for everything else.",
+      "**Do** set reading text in Tajawal 400 at 1.625 line-height, and headings and numbers in Cairo 700–800.",
+      "**Do** use `secondary-ink` for any blue text under 18px.",
+      "**Do** keep content flat. Use bands (white, Mist, one navy) and hairlines for structure.",
+      "**Do** keep motion to a single 30px rise-and-fade on `cubic-bezier(0.16, 1, 0.3, 1)` over 600ms, with 75ms staggers, and keep the reduced-motion fallbacks.",
+      "**Do** mirror for RTL: \"forward\" arrows point left, use logical spacing, and wrap Latin numbers and phone numbers in `dir=\"ltr\"`.",
+      "**Do** keep touch targets at least 44px (`min-h-11`)."
+    ],
+    "donts": [
+      "**Don't** use Logo Orange for anything other than the quote action and the print marks, and never put white text on it.",
+      "**Don't** add a second navy band or more accent colours. One orange and one blue is the whole palette.",
+      "**Don't** add shadows to cards or content blocks.",
+      "**Don't** letter-space or uppercase Arabic labels.",
+      "**Don't** use `font-medium` or `font-semibold` on Tajawal and expect a different weight; only 400 and 700 are loaded.",
+      "**Don't** centre section headings or put the hero text on the left. Text starts at the right.",
+      "**Don't** set small text in raw `secondary` (Press Blue) on white; it fails AA.",
+      "**Don't** invent proof (numbers, certifications, testimonials, client logos) to fill a layout.",
+      "**Don't** use raw Tailwind palette colours (`gray-*`, `blue-*`). Use the tokens above."
+    ]
+  }
+}
