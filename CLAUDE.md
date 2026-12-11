@@ -32,7 +32,7 @@ Vite + React 18 + TypeScript + Tailwind + shadcn/ui (Radix primitives in `src/co
 
 **Product data is static** — no backend. The catalog lives in `PRODUCTS` in [src/constants/products.ts](src/constants/products.ts) (Arabic names, descriptions, specs, image paths). Types in [src/types/product.ts](src/types/product.ts); `src/components/products/types.ts` just re-exports them for backward compatibility. Product images live in `public/images/` (some filenames are Arabic). `ProductDetails` looks up products by numeric id via `getProductById` in [src/utils/productUtils.ts](src/utils/productUtils.ts).
 
-**Company facts** live in [src/constants/company.ts](src/constants/company.ts): `FOUNDED_YEAR`/`yearsInBusiness()`, phone, email, `WHATSAPP_URL` (`https://wa.me/201009923040`), and `SITE_URL`. Use these instead of hardcoding.
+**Company facts** live in [src/constants/company.ts](src/constants/company.ts): `FOUNDED_YEAR`/`yearsInBusiness()`, phone, email, `WHATSAPP_URL` (`https://wa.me/201009923040`), `COMPANY_ADDRESS`, `COMPANY_MAPS_URL`, `COMPANY_HOURS`, and `SITE_URL`. The Footer reads all of these; `Contact.tsx` still hardcodes its address and hours. Use these instead of hardcoding.
 
 **Form submissions go to SheetDB** (Google Sheets REST bridge) via one endpoint, `LEAD_FORM_ENDPOINT` in [src/constants/contact.ts](src/constants/contact.ts). [src/components/Contact.tsx](src/components/Contact.tsx) POSTs to it with `fetch`; [src/components/RequestQuoteModal.tsx](src/components/RequestQuoteModal.tsx) passes it as `endpoint` to `useForm` ([src/hooks/useForm.ts](src/hooks/useForm.ts)), which does the POST.
 
