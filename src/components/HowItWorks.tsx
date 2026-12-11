@@ -24,7 +24,7 @@ const HowItWorks = () => {
           intro="خمس خطوات واضحة، ونؤكد معك كل تفصيلة قبل أن نبدأ الإنتاج."
           action={
             <button type="button" onClick={requestQuote} className="btn-cta group">
-              ابدأ بطلب تسعيرة
+              ابدأ بطلب عرض سعر
               <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
             </button>
           }

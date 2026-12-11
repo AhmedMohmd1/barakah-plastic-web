@@ -102,7 +102,7 @@ const Navbar = () => {
 
           <div className="hidden lg:block">
             <button type="button" onClick={openQuoteModal} className="btn-cta !min-h-11 !px-6">
-              اطلب تسعيرة
+              أطلب عرض سعر
             </button>
           </div>
 
@@ -153,7 +153,7 @@ const Navbar = () => {
           ))}
           <div className="pt-3">
             <button type="button" onClick={() => { openQuoteModal(); closeMenu(); }} className="btn-cta w-full">
-              اطلب تسعيرة
+              أطلب عرض سعر
             </button>
           </div>
         </div>

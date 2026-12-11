@@ -36,7 +36,7 @@ const Hero = () => {
 
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={requestQuote} className="btn-cta group">
-              اطلب تسعيرة
+              أطلب عرض سعر
               <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
             </button>
             <button type="button" onClick={scrollToProducts} className="btn-outline">

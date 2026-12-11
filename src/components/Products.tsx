@@ -27,7 +27,7 @@ const Products = () => {
           <SectionHeader
             eyebrow="المنتجات"
             title="خمس فئات من الأكياس، من مصنع واحد"
-            intro="اختر الفئة لتعرف مواصفاتها، أو اطلب تسعيرة مباشرة بالكمية والمقاس الذي تحتاجه."
+            intro="اختر الفئة لتعرف مواصفاتها، أو أطلب عرض سعر مباشرة بالكمية والمقاس الذي تحتاجه."
           />
 
           <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -48,7 +48,7 @@ const Products = () => {
                   </p>
                 </div>
                 <button type="button" onClick={requestQuote} className="btn-cta mt-8 self-start">
-                  اطلب تسعيرة
+                  أطلب عرض سعر
                 </button>
               </div>
             </li>
