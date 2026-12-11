@@ -47,8 +47,18 @@ const Faq = () => {
     },
     {
       question: "ما هو الحد الأدنى للطلب؟",
-      answer: "الحد الأدني للطلب من جميع الشنط البلاستيك هو 50 كيلو,n/ الحد الأدني للشنط القماش هو 100 قطعة ",
-      // TODO: استبدل هذا برقم حقيقي (عام أو لكل فئة منتج) عند توفره
+      answer: (
+        <ul className="space-y-2 pr-6 list-disc">
+          <li>
+            الشنط البلاستيك بإختلاف انواعها{" "}
+            <span className="text-primary font-bold">50 كيلو</span>
+          </li>
+          <li>
+            الشنط القماش:{" "}
+            <span className="text-primary font-bold">100 قطعة</span>
+          </li>
+        </ul>
+      ),
     },
     {
       question: "كم تستغرق مدة التوصيل؟",
