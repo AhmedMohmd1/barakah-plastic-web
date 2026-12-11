@@ -92,9 +92,12 @@ const Navbar = () => {
                   key={item.id}
                   href={sectionHref(item.id)}
                   onClick={onNavClick(item.id)}
-                  className={cn("inline-flex min-h-11 items-center font-semibold text-[0.95rem] text-primary hover:text-secondary-ink transition-colors rounded", focusRing)}
+                  className={cn("group inline-flex min-h-11 items-center font-semibold text-[0.95rem] text-primary hover:text-secondary-ink transition-colors rounded", focusRing)}
                 >
-                  {item.label}
+                  {/* Underline grows from the reading start (right, RTL) on hover/focus. */}
+                  <span className="relative py-1 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-secondary after:origin-right after:scale-x-0 after:transition-transform after:duration-300 after:ease-out group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:after:transition-none">
+                    {item.label}
+                  </span>
                 </a>
               ))}
             </nav>
