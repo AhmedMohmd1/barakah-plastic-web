@@ -7,6 +7,7 @@ import { FormField } from '@/components/ui/form-field';
 import { useForm } from '@/hooks/useForm';
 import { PRODUCTS, PRODUCT_IMAGE_FALLBACK, PRODUCT_OTHER_OPTION } from "@/constants/products";
 import { LEAD_FORM_ENDPOINT } from "@/constants/contact";
+import { toastLeadFailed, type Lead } from "@/utils/lead";
 import { WHATSAPP_URL } from "@/constants/company";
 import { normalizePhone } from "@/utils/validation";
 
@@ -54,7 +55,8 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
     idPrefix: ID_PREFIX,
     endpoint: LEAD_FORM_ENDPOINT,
     successMessage: 'تم إرسال طلبك بنجاح، سنتواصل معك قريباً',
-    errorMessage: 'تعذّر إرسال الطلب. تحقق من الاتصال وحاول مرة أخرى، أو راسلنا على واتساب',
+    errorMessage: 'تعذّر إرسال الطلب. أرسله لنا على واتساب بضغطة واحدة.',
+    errorToast: (message, submitted) => toastLeadFailed(message, submitted as unknown as Lead),
     onSuccess: onClose
   });
 
@@ -79,16 +81,18 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
   }, [isOpen, productName]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const onSubmit = (e: React.FormEvent) => {
-    handleSubmit(e, {
-      "الأسم": formData.name,
-      "اسم الشركة": formData.company || '',
-      "رقم التليفون": normalizePhone(formData.phone),
-      "البريد الالكتروني": formData.email || '',
-      "الموضوع": formData.product,
-      "الكمية المطلوبة": formData.quantity || '',
-      "المقاس أو السماكة": formData.size || '',
-      "الرسالة": formData.note || ''
-    });
+    const lead: Lead = {
+      source: 'quote',
+      name: formData.name,
+      company: formData.company,
+      phone: normalizePhone(formData.phone),
+      email: formData.email,
+      product: formData.product,
+      quantity: formData.quantity,
+      size: formData.size,
+      message: formData.note,
+    };
+    handleSubmit(e, { ...lead });
   };
 
   const namedProduct = formData.product && formData.product !== PRODUCT_OTHER_OPTION ? formData.product : '';

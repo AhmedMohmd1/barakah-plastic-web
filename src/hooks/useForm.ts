@@ -17,6 +17,8 @@ interface UseFormOptions {
   errorMessage?: string;
   onSuccess?: () => void;
   onError?: () => void;
+  /** Replaces the default error toast (e.g. to offer a WhatsApp fallback); receives the data that failed to send. */
+  errorToast?: (message: string, submitted: Record<string, unknown>) => void;
 }
 
 export const useForm = (options: UseFormOptions) => {
@@ -30,7 +32,8 @@ export const useForm = (options: UseFormOptions) => {
     successMessage = 'تم إرسال البيانات بنجاح',
     errorMessage = 'حدث خطأ أثناء إرسال البيانات',
     onSuccess,
-    onError
+    onError,
+    errorToast = (message: string) => toast.error(message)
   } = options;
 
   const [formData, setFormData] = useState<FormData>(initialData);
@@ -108,10 +111,9 @@ export const useForm = (options: UseFormOptions) => {
     }
 
     setIsSubmitting(true);
+    const submissionData = customData || formData;
 
     try {
-      const submissionData = customData || formData;
-      
       const response = await submitForm({
         endpoint,
         data: submissionData,
@@ -125,12 +127,12 @@ export const useForm = (options: UseFormOptions) => {
         setErrors({});
         onSuccess?.();
       } else {
-        toast.error(response.message);
+        errorToast(response.message, submissionData);
         onError?.();
       }
     } catch (error) {
       console.error('Form submission error:', error);
-      toast.error(errorMessage);
+      errorToast(errorMessage, submissionData);
       onError?.();
     } finally {
       setIsSubmitting(false);

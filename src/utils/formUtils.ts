@@ -9,13 +9,13 @@ export interface FormData {
 export interface FormSubmissionResponse {
   success: boolean;
   message: string;
-  data?: any;
+  data?: unknown;
 }
 
 // Form submission options
 export interface FormSubmissionOptions {
   endpoint: string;
-  data: Record<string, any>;
+  data: Record<string, unknown>;
   successMessage?: string;
   errorMessage?: string;
 }

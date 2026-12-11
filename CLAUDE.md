@@ -16,35 +16,38 @@ npm run build      # production build (terser, drops console/debugger)
 npm run build:dev  # build in development mode
 npm run lint       # eslint .
 npm run preview    # preview built dist
-npm run deploy     # publish dist/ to GitHub Pages (runs build via predeploy)
 ```
+
+`predev` and `prebuild` run `tsx scripts/generate-sitemap.ts`, which rewrites `public/sitemap.xml` from `PRODUCTS`, so don't hand-edit the sitemap.
 
 There are no tests and no test runner configured.
 
 ## Architecture
 
-Vite + React 18 + TypeScript + Tailwind + shadcn/ui (Radix primitives in `src/components/ui/`). Path alias `@` → `src/`.
+Vite + React 18 + TypeScript + Tailwind + shadcn/ui (Radix primitives in `src/components/ui/`). Path alias `@` → `src/`. Per-page `<head>` tags use `react-helmet-async` (`HelmetProvider` in `src/main.tsx`).
 
-**Routing** ([src/App.tsx](src/App.tsx)): three routes — `/` ([src/pages/Index.tsx](src/pages/Index.tsx)), `/products/:productId` ([src/pages/ProductDetails.tsx](src/pages/ProductDetails.tsx)), and `*` NotFound. Only `/` is in the main bundle; the other routes are `lazy()`-loaded. App wraps everything in ErrorBoundary + the sonner Toaster (no React Query / Tooltip providers — nothing used them), registers a service worker from `public/sw.js`, and calls `preloadCriticalResources()` on mount.
+**Routing** ([src/App.tsx](src/App.tsx)): `/` ([src/pages/Index.tsx](src/pages/Index.tsx)), `/products/:productId` ([src/pages/ProductDetails.tsx](src/pages/ProductDetails.tsx)), and `*` NotFound. Only `/` is in the main bundle; the other routes are `lazy()`-loaded. App wraps everything in ErrorBoundary + the sonner Toaster (no React Query / Tooltip providers — nothing used them). The service worker (`public/sw.js`) is registered only in production; in dev, App unregisters any service workers and clears caches. `preloadCriticalResources()` is called on mount but is a no-op (the hero LCP image is preloaded from `index.html`).
 
-**Landing page** is a composition of section components rendered in order in `Index.tsx`: Navbar, Hero, ValueProposition, About, Products, Features, Testimonials, Faq, Contact, Footer, FloatingButtons. Dark mode is a `dark` class on `<html>` persisted to `localStorage('theme')`, toggled in Index/Navbar (not next-themes).
+**Landing page** is a composition of section components rendered in order in `Index.tsx`: Navbar, then in `<main>` Hero, Products, HowItWorks, Features, About, an inline "عملاؤنا" strip, FactoryProof, Faq, Contact; then Footer, FloatingButtons, MobileDock (mobile bottom bar). `useScrollToSectionOnArrival` ([src/hooks/useSectionNav.ts](src/hooks/useSectionNav.ts)) scrolls to a section when arriving from another page. There is no dark mode (Tailwind has `darkMode: ["class"]`, but nothing toggles it).
 
 **Product data is static** — no backend. The catalog lives in `PRODUCTS` in [src/constants/products.ts](src/constants/products.ts) (Arabic names, descriptions, specs, image paths). Types in [src/types/product.ts](src/types/product.ts); `src/components/products/types.ts` just re-exports them for backward compatibility. Product images live in `public/images/` (some filenames are Arabic). `ProductDetails` looks up products by numeric id via `getProductById` in [src/utils/productUtils.ts](src/utils/productUtils.ts).
 
-**Form submissions go to SheetDB** (Google Sheets REST bridge), each form with its own hardcoded endpoint:
-- Contact form: `https://sheetdb.io/api/v1/az68rhltg636u` in [src/components/Contact.tsx](src/components/Contact.tsx)
-- Product quote modal: `https://sheetdb.io/api/v1/8rd4nognbuv4g` in [src/components/products/QuoteRequestModal.tsx](src/components/products/QuoteRequestModal.tsx)
+**Company facts** live in [src/constants/company.ts](src/constants/company.ts): `FOUNDED_YEAR`/`yearsInBusiness()`, phone, email, `WHATSAPP_URL` (`https://wa.me/201009923040`), and `SITE_URL`. Use these instead of hardcoding.
 
-WhatsApp contact goes through `wa.me/+201009923040` ([src/components/FloatingButtons.tsx](src/components/FloatingButtons.tsx)).
+**Form submissions go to SheetDB** (Google Sheets REST bridge) via one endpoint, `LEAD_FORM_ENDPOINT` in [src/constants/contact.ts](src/constants/contact.ts). [src/components/Contact.tsx](src/components/Contact.tsx) POSTs to it with `fetch`; [src/components/RequestQuoteModal.tsx](src/components/RequestQuoteModal.tsx) passes it as `endpoint` to `useForm` ([src/hooks/useForm.ts](src/hooks/useForm.ts)), which does the POST.
 
-**Quote modal is lazy**: import `LazyRequestQuoteModal`, not `RequestQuoteModal` directly — the wrapper keeps Radix Dialog/Select out of the initial bundle and prefetches the chunk on idle. Don't re-add a `manualChunks` entry for Radix packages in `vite.config.ts`; it pulls them back into the initial load.
+**Quote modal**: `RequestQuoteModal` is the only quote modal. Always import it through [src/components/LazyRequestQuoteModal.tsx](src/components/LazyRequestQuoteModal.tsx) (Navbar, Hero, Products and ProductDetailContent all do). The wrapper keeps Radix Dialog/Select out of the initial bundle, mounts the modal on first open, and prefetches the chunk on idle. Don't re-add a `manualChunks` entry for Radix packages in `vite.config.ts`; it pulls them back into the initial load. [src/hooks/useProductQuote.ts](src/hooks/useProductQuote.ts) only holds the open state and selected product (used by `Products` and `ProductDetailContent`).
 
-**Quote modal duplication**: several quote-modal components exist (`RequestQuoteModal`, `BilingualRequestQuoteModal`, `ProductDetailModal`, `products/QuoteRequestModal`). The live flow used by `Products.tsx` is `products/QuoteRequestModal` with modal state from [src/hooks/useProductQuote.ts](src/hooks/useProductQuote.ts) — note its `submitQuoteRequest` is a stub (console.log + alert); the real POST happens inside `QuoteRequestModal` itself.
+**Styling**: the brand palette is the "Industrial Precision Grid" navy/blue system defined as HSL CSS variables in `src/index.css` — `primary` #0f1b3d (navy), `primary-light` #1e3a5f, `secondary` #3b6fa0 (blue accent), and `secondary-ink` #1e3a5f (the AA-safe blue for small text on light backgrounds). `--accent*` is a legacy alias that points at the same blue. `cta` (#f47a00, the logo orange) is reserved for primary call-to-action buttons and needs navy text (white fails AA); nothing uses it yet. Use `text-secondary-ink` for text under 18px — raw `text-secondary` (#3b6fa0) only clears WCAG AA contrast for large text, icons, and borders. Tailwind's color tokens in [tailwind.config.ts](tailwind.config.ts) map to these variables. Shared section classes like `section-padding`, `container-custom`, `heading-2`, and scroll animations (`scroll-animate` + `useScrollAnimation` hook) are used across the landing sections.
 
-**Styling**: the brand palette is the "Industrial Precision Grid" navy/blue system defined as HSL CSS variables in `src/index.css` — `primary` #0f1b3d (navy), `primary-light` #1e3a5f, `secondary` #3b6fa0 (blue accent, replaces the original orange), and `secondary-ink` #1e3a5f (the AA-safe blue for small text on light backgrounds). `--accent*` is a legacy alias that now points at the same blue (the original "gold" accent was retired). Use `text-secondary-ink` for text under 18px — raw `text-secondary` (#3b6fa0) only clears WCAG AA contrast for large text, icons, and borders. Tailwind's color tokens in [tailwind.config.ts](tailwind.config.ts) map to these variables. Shared section classes like `section-padding`, `container-custom`, `heading-2`, and scroll animations (`scroll-animate` + `useScrollAnimation` hook) are used across all landing sections.
-
-**Build config** ([vite.config.ts](vite.config.ts)): dev server on port 8080, `lovable-tagger` runs only in development, manual chunk splitting (vendor/router/ui/icons/utils), es2015 target.
+**Build config** ([vite.config.ts](vite.config.ts)): dev server on port 8080, `lovable-tagger` runs only in development, manual chunks vendor/router/icons/utils (deliberately no `ui` chunk), terser, es2015 target.
 
 ## Deployment
 
-GitHub Pages via `npm run deploy` (`gh-pages -d dist`, `homepage` set in package.json). `bun.lockb` exists from Lovable, but scripts/README assume npm.
+Production is Vercel (project `barakah-plastic-web`, team `ahmedmohmd1s-projects`), connected to the GitHub repo: every push or merge to `main` auto-deploys to production, and PRs get preview deploys. There is no deploy script. `vercel.json` only rewrites all paths to `index.html` for client-side routing.
+
+The canonical domain is https://barakah-plastic-web.vercel.app — `SITE_URL` in `src/constants/company.ts`, with literal copies in `index.html`, `public/robots.txt`, and `scripts/generate-sitemap.ts`. Change all four together. The old barakah-plastic-web.lovable.app domain still serves a stale build and is not canonical.
+
+If a Vercel deploy fails with "Resource provisioning failed" and no build logs, a broken Marketplace integration store is connected to the project. Check the project's connected storage before debugging code.
+
+`bun.lock`/`bun.lockb` exist from Lovable, but `package-lock.json` and the scripts assume npm.
