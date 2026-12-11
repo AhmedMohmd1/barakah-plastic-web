@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import SectionHeader from './SectionHeader';
 import { toast } from 'sonner';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { LEAD_FORM_ENDPOINT } from '@/constants/contact';
+import { sendLead, toastLeadFailed, type Lead } from '@/utils/lead';
 import { PRODUCTS, PRODUCT_OTHER_OPTION } from '@/constants/products';
 import { COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL, COMPANY_EMAIL, WHATSAPP_URL, COMPANY_ADDRESS, COMPANY_MAPS_URL, COMPANY_HOURS } from '@/constants/company';
 import { validatePhone, validateEmail, normalizePhone } from '@/utils/validation';
@@ -27,6 +27,7 @@ const Contact = () => {
     size: '',
     message: ''
   });
+  const [honeypot, setHoneypot] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
@@ -57,29 +58,26 @@ const Contact = () => {
     e.preventDefault();
     if (!validateForm()) { toast.error('يرجى تصحيح الأخطاء في النموذج'); return; }
     setIsSubmitting(true);
+    const lead: Lead = {
+      source: 'contact',
+      name: formData.name,
+      company: formData.company,
+      phone: normalizePhone(formData.phone),
+      email: formData.email,
+      product: formData.product,
+      quantity: formData.quantity,
+      size: formData.size,
+      message: formData.message,
+      website: honeypot,
+    };
     try {
-      const response = await fetch(LEAD_FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          "الأسم": formData.name,
-          "اسم الشركة": formData.company || '',
-          "رقم التليفون": normalizePhone(formData.phone),
-          "البريد الالكتروني": formData.email || '',
-          "الموضوع": formData.product || '',
-          "الكمية المطلوبة": formData.quantity || '',
-          "المقاس أو السماكة": formData.size || '',
-          "الرسالة": formData.message
-        }),
-      });
-      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-      await response.json();
+      await sendLead(lead);
       toast.success('تم إرسال رسالتك بنجاح! سنتواصل معك قريباً');
       setFormData({ name: '', company: '', phone: '', email: '', product: '', quantity: '', size: '', message: '' });
       setErrors({});
     } catch (error) {
       console.error('Error submitting contact form:', error);
-      toast.error('تعذّر إرسال الرسالة. تحقق من الاتصال وحاول مرة أخرى، أو راسلنا على واتساب.');
+      toastLeadFailed('تعذّر إرسال الرسالة. أرسلها لنا على واتساب بضغطة واحدة.', lead);
     } finally {
       setIsSubmitting(false);
     }
@@ -150,6 +148,8 @@ const Contact = () => {
             <p className="text-muted-foreground text-sm mb-6">لطلبات التسعير التفصيلية — سنرد عليك في أقرب وقت</p>
 
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              {/* Honeypot for spam bots: hidden from people and assistive tech. */}
+              <input type="text" name="website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               <div className="grid md:grid-cols-2 gap-5">
                 <div className="space-y-2">
                   <label htmlFor="name" className="block font-medium text-foreground text-sm">الاسم الكامل *</label>
@@ -204,7 +204,7 @@ const Contact = () => {
 
               <div className="space-y-2">
                 <label htmlFor="message" className="block font-medium text-foreground text-sm">الرسالة *</label>
-                <Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="اكتب رسالتك أو تفاصيل طلبك هنا..." rows={4} className={`modern-input resize-none ${errors.message ? 'border-destructive' : ''}`} required aria-invalid={errors.message ? true : undefined} aria-describedby={errors.message ? 'message-error' : undefined} />
+                <Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="اكتب رسالتك أو تفاصيل طلبك هنا..." rows={4} maxLength={600} className={`modern-input resize-none ${errors.message ? 'border-destructive' : ''}`} required aria-invalid={errors.message ? true : undefined} aria-describedby={errors.message ? 'message-error' : undefined} />
                 {errors.message && <p id="message-error" role="alert" className="text-sm text-destructive">{errors.message}</p>}
               </div>
 

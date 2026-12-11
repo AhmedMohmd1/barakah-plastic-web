@@ -1,6 +1,6 @@
 /**
- * Single SheetDB endpoint for all lead-capture forms (Contact form + product
- * quote modal) — consolidated so leads land in one sheet with one schema
- * instead of being split across two.
+ * Single endpoint for all lead-capture forms (Contact form + product quote
+ * modal). It is a Vercel function (api/lead.ts) that forwards each lead to the
+ * owner's WhatsApp, so the CallMeBot key never reaches the browser.
  */
-export const LEAD_FORM_ENDPOINT = 'https://sheetdb.io/api/v1/az68rhltg636u';
+export const LEAD_FORM_ENDPOINT = '/api/lead';
