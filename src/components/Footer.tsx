@@ -50,7 +50,7 @@ const Footer = () => {
               <img src="/logo.png" alt="البركة بلاست — الصفحة الرئيسية" width={1200} height={518} className="h-11 w-auto" loading="lazy" />
             </a>
             <p className="mt-6 max-w-sm leading-relaxed text-white/70">
-              مصنع أكياس في قليوب منذ {FOUNDED_YEAR}: أكياس مطبوعة بالشعار، سوفت، قماش، سلوفان وزيبلوك، بالجملة ومن مصنع واحد.
+              مصنع أكياس وطباعة في قليوب منذ {FOUNDED_YEAR}. نصنع لمحلك أكياسًا تحمل شعارك: بلاستيك، سوفت، قماش، سلوفان وزيبلوك، بالجملة ومن مصنع واحد.
             </p>
             <div className="mt-6 flex gap-3">
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={iconButton} aria-label="واتساب">

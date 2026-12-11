@@ -1,20 +1,21 @@
 import React from 'react';
 import SectionHeader from './SectionHeader';
-import { FOUNDED_YEAR } from '@/constants/company';
+import { FOUNDED_YEAR, yearsInBusiness } from '@/constants/company';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
-// Real, verifiable facts only — never invent capacity, MOQ, certifications or testimonials.
+// Real, verifiable facts only — never invent capacity, certifications or testimonials.
+// The 50 kg minimum comes from the owner (same figure as the FAQ).
 const FACTS = [
-  { value: String(FOUNDED_YEAR), label: 'بداية التشغيل', note: 'بدأنا بخط إنتاج واحد في قليوب' },
+  { value: String(FOUNDED_YEAR), label: 'بداية التشغيل', note: `${yearsInBusiness()} عامًا من التصنيع والطباعة في قليوب` },
   { value: '5+', label: 'خطوط إنتاج', note: 'مصنع متكامل، لا وسيط ولا موزّع' },
-  { value: '5', label: 'فئات أكياس', note: 'بلاستيك، سوفت، قماش، سلوفان، زيبلوك' },
+  { value: '50', label: 'كيلو حد أدنى للطلب', note: 'ابدأ بكمية صغيرة وزِد مع نمو محلك' },
   { value: '27', label: 'محافظة', note: 'نوصّل طلبك لكل محافظات مصر' },
 ] as const;
 
 const REASONS = [
-  { title: 'مقاسات حسب طلبك', text: 'نصنع المقاس والسماكة حسب مواصفاتك، بدل أن تختار من مقاسات جاهزة لا تناسبك.' },
-  { title: 'طباعة شعارك', text: 'نطبع شعار علامتك على الأكياس بلون واحد أو أكثر، على وجه واحد أو وجهين.' },
-  { title: 'سعر الجملة من المصنع', text: 'تتعامل مباشرة مع المصنع، ويُحسب السعر حسب المنتج والكمية والمواصفات.' },
+  { title: 'مقاسك أنت، لا مقاس جاهز', text: 'نصنع المقاس والسماكة التي تناسب منتجك، فلا تدفع في كيس أكبر أو أضعف مما تحتاج.' },
+  { title: 'شعارك يُطبع داخل المصنع', text: 'نطبع شعارك بلون واحد أو أكثر، على وجه أو وجهين، ونساعدك في تعديل التصميم أو تجهيزه من البداية.' },
+  { title: 'سعر المصنع بدون وسيط', text: 'يُحسب السعر حسب النوع والكمية والمواصفات، وتدفع 50% عربونًا والباقي عند الاستلام.' },
 ] as const;
 
 const FactoryProof = () => {
@@ -25,8 +26,8 @@ const FactoryProof = () => {
         <SectionHeader
           tone="dark"
           eyebrow="المصنع"
-          title="كل أكياسك من مكان واحد"
-          intro="بدل أن تتعامل مع مورّد لكل نوع، نصنع ونطبع الفئات الخمس في نفس المصنع: جودة واحدة، وسعر جملة، ومسؤول واحد عن طلبك."
+          title="تتعامل مع المصنع مباشرة، لا مع وسيط"
+          intro="بدل أن تتنقل بين مورّد لكل نوع، نصنع ونطبع الأنواع الخمسة في مصنعنا: جودة ثابتة في كل طلبية، وسعر الجملة من المصدر، ومسؤول واحد يتابع طلبك حتى التسليم."
         />
 
         <dl className="grid grid-cols-2 lg:grid-cols-4 border-t border-white/15">

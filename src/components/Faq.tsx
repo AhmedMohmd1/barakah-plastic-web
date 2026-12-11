@@ -2,51 +2,20 @@
 import React from 'react';
 import { ChevronDown, MessageCircle } from 'lucide-react';
 import SectionHeader from './SectionHeader';
-import { WHATSAPP_URL } from '@/constants/company';
+import { COMPANY_EMAIL, COMPANY_PHONE_DISPLAY, WHATSAPP_URL } from '@/constants/company';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const Faq = () => {
   const ref = useScrollAnimation();
 
+  // Ordered by what business owners ask first. Every figure here comes from the owner.
   const faqs = [
     {
-      question: "كيف يمكنني الشراء؟",
-      answer: (
-        <div className="space-y-2">
-          <p>هناك طرق مختلفة لتقديم طلبك:</p>
-          <ul className="space-y-2 pr-6 list-disc">
-            <li>
-              مكالمة هاتفية أو عن طريق واتساب:{" "}
-              <span dir="ltr" className="text-primary font-bold">
-                01009923040
-              </span>
-            </li>
-            <li>
-              عبر الايميل الرسمي:{" "}
-              <span className="text-primary font-bold">
-                info@elbarkaplast.com
-              </span>
-            </li>
-          </ul>
-        </div>
-      ),
-    },
-    {
-      question: "هل تقدمون خدمة التصميم؟",
-      answer:
-        "يمكنك إرسال تصميمك جاهزًا ويفضّل بصيغة PDF، ونقدم تعديل التصميمات أو تصميمها من البداية حسب احتياجك.",
-    },
-    {
-      question: "هل يمكن طباعة شعار شركتنا على الأكياس؟",
-      answer:
-        "نعم، نقدم خدمة طباعة الشعارات والعلامات التجارية على الأكياس البلاستيكية بجودة عالية وألوان متعددة.",
-    },
-    {
-      question: "ما هو الحد الأدنى للطلب؟",
+      question: "ما أقل كمية يمكنني طلبها؟",
       answer: (
         <ul className="space-y-2 pr-6 list-disc">
           <li>
-            الشنط البلاستيك بإختلاف انواعها{" "}
+            الشنط البلاستيك بكل أنواعها:{" "}
             <span className="text-primary font-bold">50 كيلو</span>
           </li>
           <li>
@@ -57,16 +26,47 @@ const Faq = () => {
       ),
     },
     {
-      question: "كم تستغرق مدة التوصيل؟",
+      question: "كم يستغرق تجهيز طلبي؟",
       answer:
         "من 7 إلى 10 أيام لأغلب المنتجات، وتبدأ المدة بعد اعتماد التصميم ودفع العربون.",
-      // TODO: أضِف نطاق زمني تقريبي (مثال: 3-7 أيام عمل حسب المحافظة) عند توفره
     },
     {
-      question: "ما هي طرق الدفع المتاحة؟",
+      question: "كيف أدفع؟",
       answer:
         "يُدفع 50% من قيمة الطلب كعربون عند التأكيد، والباقي عند الاستلام. نقبل الدفع نقدًا وعبر إنستاباي وفودافون كاش.",
-      // TODO: أضِف طرق الدفع الفعلية (نقدًا، تحويل بنكي، دفعة مقدمة...) عند توفرها
+    },
+    {
+      question: "هل تطبعون شعار محلي على الأكياس؟",
+      answer:
+        "نعم، نطبع شعارك أو اسم علامتك على الأكياس بجودة عالية، بلون واحد أو عدة ألوان، على وجه أو وجهين.",
+    },
+    {
+      question: "ليس عندي تصميم جاهز، هل تساعدونني؟",
+      answer:
+        "نعم. يمكنك إرسال تصميمك جاهزًا ويفضّل بصيغة PDF، ونقدم تعديل التصميمات أو تصميمها من البداية حسب احتياجك.",
+    },
+    {
+      question: "كيف أطلب؟",
+      answer: (
+        <div className="space-y-2">
+          <p>اختر الطريقة الأسهل لك:</p>
+          <ul className="space-y-2 pr-6 list-disc">
+            <li>
+              مكالمة هاتفية أو واتساب:{" "}
+              <span dir="ltr" className="text-primary font-bold">
+                {COMPANY_PHONE_DISPLAY}
+              </span>
+            </li>
+            <li>
+              البريد الإلكتروني:{" "}
+              <span className="text-primary font-bold">
+                {COMPANY_EMAIL}
+              </span>
+            </li>
+            <li>نموذج طلب عرض السعر في هذه الصفحة.</li>
+          </ul>
+        </div>
+      ),
     },
   ];
 

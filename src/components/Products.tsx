@@ -26,8 +26,8 @@ const Products = () => {
         <div className="container-custom">
           <SectionHeader
             eyebrow="المنتجات"
-            title="خمس فئات من الأكياس، من مصنع واحد"
-            intro="اختر الفئة لتعرف مواصفاتها، أو أطلب عرض سعر مباشرة بالكمية والمقاس الذي تحتاجه."
+            title="كل الأكياس التي يحتاجها محلك، من مصنع واحد"
+            intro="بلاستيك، سوفت، قماش، سلوفان وزيبلوك بالجملة. اختر النوع لترى المواصفات، أو أطلب سعرًا بالكمية والمقاس الذي يناسبك."
           />
 
           <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -42,9 +42,9 @@ const Products = () => {
               <div className="flex h-full min-h-[18rem] flex-col justify-between rounded-2xl bg-primary p-8 text-white">
                 <div>
                   <span className="eyebrow !text-white/75">طلب خاص</span>
-                  <h3 className="font-cairo text-2xl font-bold leading-snug">مقاس أو خامة مختلفة؟</h3>
+                  <h3 className="font-cairo text-2xl font-bold leading-snug">عندك مقاس أو فكرة خاصة؟</h3>
                   <p className="mt-3 leading-relaxed text-white/75">
-                    نصنع المقاس والسماكة واللون حسب طلبك. قل لنا ما تحتاجه ونرد عليك بعرض سعر.
+                    نصنع الكيس بالمقاس والسماكة واللون الذي تختاره، ونساعدك في تجهيز التصميم. أرسل لنا فكرتك ونرد عليك بعرض سعر.
                   </p>
                 </div>
                 <button type="button" onClick={requestQuote} className="btn-cta mt-8 self-start">

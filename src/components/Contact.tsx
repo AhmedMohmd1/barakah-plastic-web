@@ -72,7 +72,7 @@ const Contact = () => {
     };
     try {
       await sendLead(lead);
-      toast.success('تم إرسال رسالتك بنجاح! سنتواصل معك قريباً');
+      toast.success('وصلنا طلبك. سنتواصل معك قريبًا بعرض السعر.');
       setFormData({ name: '', company: '', phone: '', email: '', product: '', quantity: '', size: '', message: '' });
       setErrors({});
     } catch (error) {
@@ -144,8 +144,8 @@ const Contact = () => {
           </div>
 
           <div className="lg:col-span-3 scroll-animate bg-muted p-6 md:p-10 rounded-2xl" style={{ transitionDelay: '150ms' }}>
-            <h3 className="heading-3 text-foreground mb-2">أرسل استفسارك</h3>
-            <p className="text-muted-foreground text-sm mb-6">لطلبات التسعير التفصيلية — سنرد عليك في أقرب وقت</p>
+            <h3 className="heading-3 text-foreground mb-2">أرسل تفاصيل طلبك</h3>
+            <p className="text-muted-foreground text-sm mb-6">كلما زادت التفاصيل، كان عرض السعر أدق. نرد عليك في أقرب وقت خلال ساعات العمل.</p>
 
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               {/* Honeypot for spam bots: hidden from people and assistive tech. */}
@@ -204,7 +204,7 @@ const Contact = () => {
 
               <div className="space-y-2">
                 <label htmlFor="message" className="block font-medium text-foreground text-sm">الرسالة *</label>
-                <Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="اكتب رسالتك أو تفاصيل طلبك هنا..." rows={4} maxLength={600} className={`modern-input resize-none ${errors.message ? 'border-destructive' : ''}`} required aria-invalid={errors.message ? true : undefined} aria-describedby={errors.message ? 'message-error' : undefined} />
+                <Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="مثال: 3000 شنطة بشعار المحل بلونين، مقاس 30×40" rows={4} maxLength={600} className={`modern-input resize-none ${errors.message ? 'border-destructive' : ''}`} required aria-invalid={errors.message ? true : undefined} aria-describedby={errors.message ? 'message-error' : undefined} />
                 {errors.message && <p id="message-error" role="alert" className="text-sm text-destructive">{errors.message}</p>}
               </div>
 
@@ -216,7 +216,7 @@ const Contact = () => {
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-2">
-                    إرسال الرسالة
+                    أرسل الطلب
                     <Send className="h-4 w-4" />
                   </span>
                 )}
