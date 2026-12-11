@@ -13,6 +13,7 @@ import FloatingButtons from '@/components/FloatingButtons';
 import MobileDock from '@/components/MobileDock';
 import { useScrollToSectionOnArrival } from '@/hooks/useSectionNav';
 import { SITE_URL } from '@/constants/company';
+import { HOME_DESCRIPTION, HOME_TITLE, homeJsonLd } from '@/utils/seo';
 
 const Index = () => {
   useScrollToSectionOnArrival();
@@ -21,15 +22,16 @@ const Index = () => {
     <div className="min-h-screen font-tajawal bg-background pb-20 md:pb-0">
       {/* Set explicitly so in-app navigation back from a product page resets the head tags. */}
       <Helmet>
-        <title>البركة بلاست - مصنع أكياس البلاستيك والشنط في مصر</title>
-        <meta name="description" content="البركة بلاست: مصنع متخصص في إنتاج أكياس البلاستيك، الشنط السوفت، أكياس السلوفان، وأكياس الزيبلوك بجودة عالية منذ عام 2011. اطلب عرض سعر الآن." />
-        <meta property="og:title" content="البركة بلاست - مصنع أكياس البلاستيك والشنط في مصر" />
-        <meta property="og:description" content="مصنع متخصص في إنتاج أكياس البلاستيك بأنواعها بجودة عالية منذ عام 2011." />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:title" content="البركة بلاست - مصنع أكياس البلاستيك والشنط في مصر" />
-        <meta name="twitter:description" content="مصنع متخصص في إنتاج أكياس البلاستيك بأنواعها بجودة عالية منذ عام 2011." />
+        <title>{HOME_TITLE}</title>
+        <meta name="description" content={HOME_DESCRIPTION} />
         <link rel="canonical" href={`${SITE_URL}/`} />
+        <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/`} />
+        <meta property="og:title" content={HOME_TITLE} />
+        <meta property="og:description" content={HOME_DESCRIPTION} />
+        <meta name="twitter:title" content={HOME_TITLE} />
+        <meta name="twitter:description" content={HOME_DESCRIPTION} />
+        <script type="application/ld+json">{JSON.stringify(homeJsonLd())}</script>
       </Helmet>
       <a
         href="#main-content"

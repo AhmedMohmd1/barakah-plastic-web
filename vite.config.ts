@@ -4,7 +4,7 @@ import path from "path";
 import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode, isSsrBuild }) => ({
   server: {
     host: "::",
     port: 8080,
@@ -25,7 +25,9 @@ export default defineConfig(({ mode }) => ({
     target: 'es2015',
     minify: 'terser',
     rollupOptions: {
-      output: {
+      // The SSR build (for scripts/prerender.ts) keeps dependencies external, so chunking
+      // only applies to the client build.
+      output: isSsrBuild ? {} : {
         manualChunks: {
           vendor: ['react', 'react-dom'],
           router: ['react-router-dom'],

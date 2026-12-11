@@ -1,5 +1,5 @@
 import { Toaster } from "@/components/ui/sonner";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import Index from "./pages/Index";
 import { lazy, Suspense, useEffect } from "react";
@@ -48,13 +48,12 @@ const App = () => {
   return (
     <ErrorBoundary>
       <Toaster />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/products/:productId" element={<Suspense fallback={pageFallback}><ProductDetails /></Suspense>} />
-          <Route path="*" element={<Suspense fallback={pageFallback}><NotFound /></Suspense>} />
-        </Routes>
-      </BrowserRouter>
+      {/* The router comes from outside: BrowserRouter in main.tsx, StaticRouter in entry-server.tsx. */}
+      <Routes>
+        <Route path="/" element={<Index />} />
+        <Route path="/products/:productId" element={<Suspense fallback={pageFallback}><ProductDetails /></Suspense>} />
+        <Route path="*" element={<Suspense fallback={pageFallback}><NotFound /></Suspense>} />
+      </Routes>
     </ErrorBoundary>
   );
 };

@@ -1,0 +1,28 @@
+# البركة بلاست (Al Baraka Plast)
+
+> مصنع في قليوب، مصر، منذ 2011، يصنع ويطبع الشنط والأكياس بالجملة بشعار العميل: شنط بلاستيك مطبوعة، شنط سوفت لمحلات الملابس، شنط قماش، أكياس سلوفان بشريط لاصق، وأكياس زيبلوك. البيع بالجملة فقط عبر طلب عرض سعر، مع توصيل لكل محافظات مصر.
+>
+> Al Baraka Plast is a bag factory in Qalyub, Egypt (since 2011) that makes and prints custom-logo bags for wholesale: printed plastic bags, soft bags for clothing stores, cotton canvas bags, cellophane bags with adhesive tape, and ziplock bags. Orders are by quote request only, with delivery to every governorate in Egypt.
+
+## الشروط (Terms)
+
+- أقل كمية للطلب: 50 كيلو للشنط البلاستيك، و100 قطعة للشنط القماش.
+- مدة التجهيز: من 7 إلى 10 أيام لأغلب المنتجات، بعد اعتماد التصميم ودفع العربون.
+- الدفع: 50% عربون عند التأكيد والباقي عند الاستلام؛ نقدًا أو إنستاباي أو فودافون كاش.
+- الطباعة: بلون واحد أو أكثر، على وجه أو وجهين. نعدّل تصميم العميل أو نصممه من البداية.
+
+## المنتجات (Products)
+
+- [شنط مطبوعة بشعارك](https://barakah-plastic-web.vercel.app/products/1): شنط بلاستيك متينة بطباعة الشعار على وجه أو وجهين.
+- [شنط سوفت لمحلات الملابس](https://barakah-plastic-web.vercel.app/products/2): شنط ناعمة بمظهر راقٍ لمحلات الملابس.
+- [شنط قماش](https://barakah-plastic-web.vercel.app/products/3): شنط قطن 100% قابلة للغسيل وإعادة الاستخدام.
+- [أكياس سلوفان بشريط لاصق](https://barakah-plastic-web.vercel.app/products/4): أكياس شفافة للهدايا والمنتجات الصغيرة.
+- [أكياس زيبلوك بسحاب](https://barakah-plastic-web.vercel.app/products/5): أكياس بسحاب لحفظ الطعام والمنتجات.
+
+## التواصل (Contact)
+
+- الهاتف وواتساب: +20 100 992 3040 (https://wa.me/201009923040)
+- البريد: info@elbarkaplast.com
+- العنوان: قليوب - طريق مصر اسكندرية الزراعي، المنطقة الصناعية الأولى، القليوبية، مصر
+- ساعات العمل: السبت إلى الخميس، 8 صباحًا إلى 5 مساءً؛ الجمعة مغلق.
+- الموقع: https://barakah-plastic-web.vercel.app/

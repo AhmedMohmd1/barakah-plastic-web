@@ -21,35 +21,16 @@ const LazyImage: React.FC<LazyImageProps> = ({
   onError,
 }) => {
   const [isLoaded, setIsLoaded] = useState(false);
-  const [isInView, setIsInView] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [currentSrc, setCurrentSrc] = useState(src);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
 
+  // The <img> is always in the markup (native lazy loading), so prerendered pages and
+  // crawlers see it. An image that finished loading before React hydrated never fires
+  // onLoad, so check once on mount.
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) {
-      setIsInView(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsInView(true);
-          observer.disconnect();
-        }
-      },
-      {
-        rootMargin: '50px 0px',
-        threshold: 0.01,
-      }
-    );
-
-    if (containerRef.current) {
-      observer.observe(containerRef.current);
-    }
-
-    return () => observer.disconnect();
+    const img = imgRef.current;
+    if (img?.complete && img.naturalWidth > 0) setIsLoaded(true);
   }, []);
 
   const handleLoad = () => {
@@ -67,7 +48,7 @@ const LazyImage: React.FC<LazyImageProps> = ({
   };
 
   return (
-    <div ref={containerRef} className={cn('relative overflow-hidden', className)}>
+    <div className={cn('relative overflow-hidden', className)}>
       {!isLoaded && !hasError && (
         <div className="absolute inset-0 bg-muted animate-pulse" />
       )}
@@ -78,8 +59,9 @@ const LazyImage: React.FC<LazyImageProps> = ({
         </div>
       )}
 
-      {isInView && !hasError && (
+      {!hasError && (
         <img
+          ref={imgRef}
           src={currentSrc}
           alt={alt}
           className={cn(

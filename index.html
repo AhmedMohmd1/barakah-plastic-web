@@ -15,15 +15,13 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0f1b3d" />
-    <title>البركة بلاست - مصنع أكياس البلاستيك والشنط في مصر</title>
-    <meta name="description" content="البركة بلاست: مصنع متخصص في إنتاج أكياس البلاستيك، الشنط السوفت، أكياس السلوفان، وأكياس الزيبلوك بجودة عالية منذ عام 2011. اطلب عرض سعر الآن." />
+    <!--
+      Site-wide tags only. Each page sets its own title, description, canonical, og:url/title/
+      description/type and JSON-LD through react-helmet-async; the build prerenders those into
+      every page's HTML (scripts/prerender.ts). Don't add page-specific tags here: they would
+      duplicate the prerendered ones.
+    -->
     <meta name="author" content="البركة بلاست" />
-    <meta name="keywords" content="أكياس بلاستيك, شنط سوفت, أكياس سلوفان, زيبلوك, مصنع أكياس, البركة بلاست, قليوب" />
-
-    <meta property="og:title" content="البركة بلاست - مصنع أكياس البلاستيك والشنط في مصر" />
-    <meta property="og:description" content="مصنع متخصص في إنتاج أكياس البلاستيك بأنواعها بجودة عالية منذ عام 2011." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://barakah-plastic-web.vercel.app/" />
     <meta property="og:locale" content="ar_AR" />
     <meta property="og:site_name" content="البركة بلاست" />
     <meta property="og:image" content="https://barakah-plastic-web.vercel.app/og-image.jpg" />
@@ -31,37 +29,10 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="البركة بلاست: أكياس بلاستيكية للجملة بشعارك الخاص، مع صورة من داخل المصنع في قليوب" />
-
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@barakahplast" />
-    <meta name="twitter:title" content="البركة بلاست - مصنع أكياس البلاستيك والشنط في مصر" />
-    <meta name="twitter:description" content="مصنع متخصص في إنتاج أكياس البلاستيك بأنواعها بجودة عالية منذ عام 2011." />
     <meta name="twitter:image" content="https://barakah-plastic-web.vercel.app/og-image.jpg" />
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "البركة بلاست",
-        "alternateName": "Al Baraka Plast",
-        "url": "https://barakah-plastic-web.vercel.app/",
-        "logo": "https://barakah-plastic-web.vercel.app/logo.png",
-        "foundingDate": "2011",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "قليوب - طريق مصر اسكندريه الزراعي، المنطقة الصناعية الأولي",
-          "addressLocality": "قليوب",
-          "addressCountry": "EG"
-        },
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+20-100-992-3040",
-          "contactType": "sales",
-          "areaServed": "EG",
-          "availableLanguage": ["Arabic", "English"]
-        }
-      }
-    </script>
+    <!-- Without JavaScript, show content that would otherwise wait for the scroll reveal. -->
+    <noscript><style>.scroll-animate { opacity: 1 !important; transform: none !important; }</style></noscript>
   </head>
 
   <body>
