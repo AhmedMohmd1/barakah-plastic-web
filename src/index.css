@@ -22,8 +22,8 @@
        navy  #0f1b3d  →  --primary
        mid   #1e3a5f  →  --primary-light
        blue  #3b6fa0  →  --secondary (accent, was orange)
-       paper #e8edf3  →  --background */
-    --background: 213 27% 93%;   /* #e8edf3 near-white paper */
+       paper #ffffff  →  --background (white base; --muted is the alternate band) */
+    --background: 0 0% 100%;
     --foreground: 224 61% 15%;   /* #0f1b3d navy ink */
 
     --card: 0 0% 100%;
@@ -60,7 +60,7 @@
     --warning: 38 92% 50%;
     --warning-foreground: 224 61% 15%;
 
-    --muted: 213 27% 95%;
+    --muted: 213 30% 96%;        /* #f3f6f9 alternate section band */
     --muted-foreground: 213 18% 40%;
 
     --destructive: 0 84.2% 60.2%;
@@ -106,7 +106,7 @@
   }
 
   .heading-2 {
-    @apply font-cairo font-bold leading-snug text-3xl md:text-4xl;
+    @apply font-cairo font-bold leading-snug text-3xl md:text-[2.75rem] md:leading-[1.35];
   }
 
   .heading-3 {
@@ -121,10 +121,40 @@
     @apply bg-card border border-border rounded-xl px-4 py-3 focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 outline-none transition-all duration-200 w-full;
   }
 
-  /* Shared eyebrow label — single source for the section kicker used above every H2 */
-  /* tracking kept narrow — wide letter-spacing breaks Arabic's connected script */
+  /* Shared eyebrow label — single source for the section kicker used above every H2.
+     The orange triangle is the arrow from the logo; it marks every section the same way.
+     Tracking stays narrow: wide letter-spacing breaks Arabic's connected script. */
   .eyebrow {
-    @apply text-secondary-ink font-semibold text-sm tracking-wide mb-2 block;
+    @apply mb-3 inline-flex items-center gap-2 text-sm font-semibold text-secondary-ink;
+  }
+  .eyebrow::before,
+  .tri-mark::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.6rem;
+    flex-shrink: 0;
+    background: hsl(var(--cta));
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  }
+  .tri-mark {
+    @apply inline-flex items-center gap-2;
+  }
+
+  /* Buttons. Orange is the one action colour: only the quote request uses .btn-cta.
+     Navy text on #f47a00 is 6:1 (white would fail AA). */
+  .btn-cta,
+  .btn-outline,
+  .btn-outline-light {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 font-bold text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60;
+  }
+  .btn-cta {
+    @apply bg-cta text-primary hover:bg-cta-hover focus-visible:ring-primary;
+  }
+  .btn-outline {
+    @apply border border-primary/25 text-primary hover:border-primary hover:bg-primary/5 focus-visible:ring-primary;
+  }
+  .btn-outline-light {
+    @apply border border-white/30 text-white hover:border-white hover:bg-white/10 focus-visible:ring-white focus-visible:ring-offset-primary;
   }
 
   .ltr {

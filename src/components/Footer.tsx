@@ -17,15 +17,15 @@ const Footer = () => {
 
   const quickLinks = [
     { label: 'الرئيسية', id: 'top' },
-    { label: 'من نحن', id: 'about' },
-    { label: 'منتجاتنا', id: 'products' },
-    { label: 'مميزاتنا', id: 'features' },
-    { label: 'مصنعنا', id: 'factory' },
+    { label: 'المنتجات', id: 'products' },
+    { label: 'المصنع', id: 'factory' },
+    { label: 'طريقة الطلب', id: 'how-it-works' },
+    { label: 'الأسئلة', id: 'faq' },
     { label: 'تواصل معنا', id: 'contact' },
   ];
 
   return (
-    <footer className="bg-[hsl(203,100%,8%)] text-white">
+    <footer className="bg-primary-dark text-white">
       <div className="container-custom py-14">
         <div className="grid md:grid-cols-4 gap-10">
           <div className="md:col-span-1">

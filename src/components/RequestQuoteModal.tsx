@@ -266,7 +266,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
           <div className="pt-2 space-y-3">
             <Button
               type="submit"
-              className="w-full bg-secondary hover:bg-secondary-dark text-secondary-foreground rounded-xl text-base font-bold py-5"
+              className="w-full bg-cta hover:bg-cta-hover text-primary rounded-full text-base font-bold py-5"
               disabled={isSubmitting}
             >
               {isSubmitting ? (

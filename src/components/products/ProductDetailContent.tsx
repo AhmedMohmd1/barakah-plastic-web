@@ -82,7 +82,7 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
           <div className="space-y-3">
             <Button
               size="lg"
-              className="w-full bg-secondary hover:bg-secondary-dark text-secondary-foreground rounded-xl text-base font-bold"
+              className="w-full bg-cta hover:bg-cta-hover text-primary rounded-full text-base font-bold"
               onClick={handleQuoteRequest}
             >
               اطلب عرض سعر لهذا المنتج

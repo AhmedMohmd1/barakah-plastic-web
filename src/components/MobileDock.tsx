@@ -4,6 +4,7 @@ import { Home, Package, FileText, Phone, MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSectionNav } from '@/hooks/useSectionNav';
 import { COMPANY_PHONE_TEL, WHATSAPP_URL } from '@/constants/company';
+import { requestQuote } from '@/utils/quote';
 
 interface MobileDockProps {
   /** Page-specific quote action (e.g. the product page quotes its own product).
@@ -31,9 +32,9 @@ const MobileDock: React.FC<MobileDockProps> = ({ onQuote }) => {
     // The generic quote modal lives in the Products section on the home page.
     if (!isHome) {
       navigate('/');
-      setTimeout(() => window.dispatchEvent(new CustomEvent('open-quote-modal')), 150);
+      setTimeout(() => requestQuote(), 150);
     } else {
-      window.dispatchEvent(new CustomEvent('open-quote-modal'));
+      requestQuote();
     }
   };
 
@@ -89,8 +90,8 @@ const MobileDock: React.FC<MobileDockProps> = ({ onQuote }) => {
             onClick={openQuote}
             aria-label="طلب عرض سعر"
             className={cn(
-              "-mt-6 w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary-light text-white",
-              "shadow-lg shadow-primary/30 border-4 border-white",
+              "-mt-6 w-14 h-14 rounded-full bg-cta text-primary hover:bg-cta-hover",
+              "shadow-lg shadow-primary/20 border-4 border-white",
               "flex flex-col items-center justify-center gap-0.5",
               "active:scale-95 hover:shadow-xl transition-all",
               "focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"

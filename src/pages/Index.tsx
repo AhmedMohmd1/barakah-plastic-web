@@ -5,8 +5,6 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Products from '@/components/Products';
 import HowItWorks from '@/components/HowItWorks';
-import Features from '@/components/Features';
-import About from '@/components/About';
 import FactoryProof from '@/components/FactoryProof';
 import Faq from '@/components/Faq';
 import Contact from '@/components/Contact';
@@ -43,20 +41,9 @@ const Index = () => {
       <main id="main-content">
         <Hero />
         <Products />
-        <HowItWorks />
-        <Features />
-        <About />
-
-        {/* عملاؤنا — TODO: أضِف شعارات العملاء الحقيقية هنا عند توفرها */}
-        <section aria-label="عملاؤنا" className="bg-card/50 border-y border-primary/5 py-6">
-          <div className="container-custom text-center">
-            <p className="text-sm md:text-base font-semibold text-primary-light font-tajawal">
-              نفخر بخدمة عملائنا في مختلف المحافظات منذ عام 2011
-            </p>
-          </div>
-        </section>
-
         <FactoryProof />
+        <HowItWorks />
+        {/* TODO: add a client-logos strip here once the owner sends real logos (never placeholders). */}
         <Faq />
         <Contact />
       </main>

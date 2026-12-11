@@ -1,55 +1,59 @@
 import React from 'react';
-import { Factory, Layers, Printer, Truck } from 'lucide-react';
+import SectionHeader from './SectionHeader';
+import { FOUNDED_YEAR } from '@/constants/company';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
-// Real, verifiable facts only (see PRODUCT.md) — replaces invented testimonials.
+// Real, verifiable facts only — never invent capacity, MOQ, certifications or testimonials.
 const FACTS = [
-  { icon: Factory, value: '2011', label: 'بداية التشغيل', note: 'بدأنا بخط إنتاج واحد في قليوب' },
-  { icon: Layers, value: '5+', label: 'خطوط إنتاج', note: 'مصنع متكامل، مش وسيط ولا موزّع' },
-  { icon: Printer, value: '5', label: 'فئات أكياس', note: 'بلاستيك، سوفت، قماش، سلوفان، زيبلوك' },
-  { icon: Truck, value: '27', label: 'محافظة', note: 'توصيل لكل محافظات مصر' },
+  { value: String(FOUNDED_YEAR), label: 'بداية التشغيل', note: 'بدأنا بخط إنتاج واحد في قليوب' },
+  { value: '5+', label: 'خطوط إنتاج', note: 'مصنع متكامل، لا وسيط ولا موزّع' },
+  { value: '5', label: 'فئات أكياس', note: 'بلاستيك، سوفت، قماش، سلوفان، زيبلوك' },
+  { value: '27', label: 'محافظة', note: 'نوصّل طلبك لكل محافظات مصر' },
 ] as const;
 
-const STEPS = ['اختيار الخامة', 'تحديد المقاس', 'طباعة شعارك', 'الشحن لباب محلك'] as const;
+const REASONS = [
+  { title: 'مقاسات حسب طلبك', text: 'نصنع المقاس والسماكة حسب مواصفاتك، بدل أن تختار من مقاسات جاهزة لا تناسبك.' },
+  { title: 'طباعة شعارك', text: 'نطبع شعار علامتك على الأكياس بلون واحد أو أكثر، على وجه واحد أو وجهين.' },
+  { title: 'سعر الجملة من المصنع', text: 'تتعامل مباشرة مع المصنع، ويُحسب السعر حسب المنتج والكمية والمواصفات.' },
+] as const;
 
 const FactoryProof = () => {
   const ref = useScrollAnimation();
   return (
-    <section id="factory" className="section-padding bg-primary text-primary-foreground relative overflow-hidden" ref={ref}>
-      <div className="container-custom relative">
-        <div className="max-w-2xl mb-12 scroll-animate">
-          <span className="eyebrow !text-primary-foreground/70">مصنع واحد · خمس فئات</span>
-          <h2 className="heading-2 mb-4">كل أكياسك من مكان واحد</h2>
-          <p className="text-primary-foreground/75 leading-relaxed font-tajawal">
-            بدل ما تتعامل مع مورد لكل نوع، بنصنّع ونطبع الخمس فئات في نفس المصنع — جودة واحدة، وسعر جملة، ومسؤول واحد عن طلبك.
-          </p>
-        </div>
+    <section id="factory" className="section-padding bg-primary text-white" ref={ref}>
+      <div className="container-custom">
+        <SectionHeader
+          tone="dark"
+          eyebrow="المصنع"
+          title="كل أكياسك من مكان واحد"
+          intro="بدل أن تتعامل مع مورّد لكل نوع، نصنع ونطبع الفئات الخمس في نفس المصنع: جودة واحدة، وسعر جملة، ومسؤول واحد عن طلبك."
+        />
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+        <dl className="grid grid-cols-2 lg:grid-cols-4 border-t border-white/15">
           {FACTS.map((f, i) => (
             <div
               key={f.label}
-              className="scroll-animate rounded-2xl border border-primary-foreground/10 bg-primary-foreground/5 p-5 md:p-6"
-              style={{ transitionDelay: `${i * 100}ms` }}
+              className="scroll-animate flex flex-col border-b border-white/15 py-8 pe-6 lg:border-b-0 lg:border-s lg:ps-6 lg:first:border-s-0 lg:first:ps-0"
+              style={{ transitionDelay: `${i * 75}ms` }}
             >
-              <f.icon className="h-6 w-6 text-secondary mb-4" aria-hidden="true" />
-              <div className="font-sora font-extrabold text-4xl md:text-5xl leading-none">{f.value}</div>
-              <div className="mt-2 font-bold font-cairo">{f.label}</div>
-              <p className="mt-1 text-sm text-primary-foreground/70 font-tajawal">{f.note}</p>
+              <dt className="order-2 mt-3 font-cairo text-lg font-bold">{f.label}</dt>
+              {/* Inline LTR span keeps "5+" in order; putting dir="ltr" on the block would push it to the left edge. */}
+              <dd className="order-1 font-cairo text-5xl font-extrabold leading-none md:text-6xl">
+                <span dir="ltr">{f.value}</span>
+              </dd>
+              <dd className="order-3 mt-1 text-sm leading-relaxed text-white/70">{f.note}</dd>
             </div>
           ))}
-        </div>
+        </dl>
 
-        <ol className="grid grid-cols-2 md:grid-cols-4 gap-4 scroll-animate" style={{ transitionDelay: '300ms' }}>
-          {STEPS.map((s, i) => (
-            <li key={s} className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-secondary font-sora font-bold">
-                {i + 1}
-              </span>
-              <span className="font-bold font-cairo">{s}</span>
+        <ul className="mt-14 grid gap-10 md:grid-cols-3">
+          {REASONS.map((r, i) => (
+            <li key={r.title} className="scroll-animate" style={{ transitionDelay: `${i * 75}ms` }}>
+              <h3 className="tri-mark font-cairo text-xl font-bold">{r.title}</h3>
+              <p className="mt-3 leading-relaxed text-white/75">{r.text}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );

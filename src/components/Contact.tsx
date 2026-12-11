@@ -1,8 +1,8 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Phone, Mail, MapPin, Send, Loader2, MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import SectionHeader from './SectionHeader';
 import { toast } from 'sonner';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { LEAD_FORM_ENDPOINT } from '@/constants/contact';
@@ -86,16 +86,13 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section-padding bg-muted/50" ref={ref}>
+    <section id="contact" className="section-padding bg-background" ref={ref}>
       <div className="container-custom">
-        <div className="text-center mb-14 scroll-animate">
-          <span className="eyebrow">نحن هنا لمساعدتك</span>
-          <h2 className="heading-2 text-foreground mb-4">تواصل معنا بسهولة</h2>
-          <p className="text-muted-foreground max-w-[65ch] mx-auto leading-relaxed text-balance">
-            للطلبات التفصيلية واستفسارات التسعير، املأ النموذج أدناه وسنعود إليك بعرض متكامل.
-            وإذا كنت تفضّل المحادثة المباشرة، راسلنا على واتساب.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="تواصل معنا"
+          title="أرسل تفاصيل طلبك، ونرد عليك بعرض سعر"
+          intro="املأ النموذج بالمنتج والكمية والمقاس، أو راسلنا على واتساب إن كنت تفضّل المحادثة المباشرة."
+        />
 
         <div className="grid lg:grid-cols-5 gap-10">
           <div className="lg:col-span-2 space-y-6 scroll-animate">
@@ -131,7 +128,7 @@ const Contact = () => {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 font-bold text-[#0b3d1f] hover:bg-[#20bd5a] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+              className="btn-outline"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               تواصل معنا مباشرة على واتساب
@@ -146,7 +143,7 @@ const Contact = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-3 scroll-animate bg-card p-8 rounded-2xl shadow-lg shadow-primary/5 border border-border/50" style={{ transitionDelay: '150ms' }}>
+          <div className="lg:col-span-3 scroll-animate bg-muted p-6 md:p-10 rounded-2xl" style={{ transitionDelay: '150ms' }}>
             <h3 className="heading-3 text-foreground mb-2">أرسل استفسارك</h3>
             <p className="text-muted-foreground text-sm mb-6">لطلبات التسعير التفصيلية — سنرد عليك في أقرب وقت</p>
 
@@ -209,7 +206,7 @@ const Contact = () => {
                 {errors.message && <p id="message-error" role="alert" className="text-sm text-destructive">{errors.message}</p>}
               </div>
 
-              <Button type="submit" className="bg-secondary hover:bg-secondary-dark w-full rounded-xl text-base font-semibold py-5 shadow-md shadow-secondary/20" disabled={isSubmitting}>
+              <button type="submit" className="btn-cta w-full" disabled={isSubmitting}>
                 {isSubmitting ? (
                   <span className="inline-flex items-center gap-2">
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -221,7 +218,7 @@ const Contact = () => {
                     <Send className="h-4 w-4" />
                   </span>
                 )}
-              </Button>
+              </button>
             </form>
           </div>
         </div>

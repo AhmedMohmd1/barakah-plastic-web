@@ -1,70 +1,47 @@
-
 import React from 'react';
-import { MessageSquareText, FileCheck2, ClipboardCheck, Factory, Truck } from 'lucide-react';
-import { Card } from '@/components/ui/card';
+import { ArrowLeft } from 'lucide-react';
+import SectionHeader from './SectionHeader';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { requestQuote } from '@/utils/quote';
 
 const STEPS = [
-  {
-    icon: MessageSquareText,
-    title: 'إرسال الطلب',
-    description: 'تواصل معنا عبر النموذج أو واتساب وأخبرنا بالمنتج والكمية والمواصفات التي تحتاجها.',
-  },
-  {
-    icon: FileCheck2,
-    title: 'استلام عرض السعر',
-    description: 'يراجع فريقنا طلبك ويرسل لك عرض سعر مفصل يناسب مواصفاتك وكميتك.',
-  },
-  {
-    icon: ClipboardCheck,
-    title: 'تأكيد الطلب',
-    description: 'بعد موافقتك على العرض، نؤكد تفاصيل الطلب ونبدأ الإجراءات.',
-  },
-  {
-    icon: Factory,
-    title: 'الإنتاج',
-    description: 'يدخل طلبك خط الإنتاج — يتم تحديد موعد التسليم عند تأكيد الطلب.',
-  },
-  {
-    icon: Truck,
-    title: 'التسليم',
-    description: 'نوصل طلبك جاهزًا إلى موقعك في أي محافظة بجمهورية مصر العربية.',
-  },
+  { title: 'أرسل طلبك', text: 'من النموذج أو واتساب: المنتج والكمية والمقاس الذي تحتاجه.' },
+  { title: 'استلم عرض السعر', text: 'نراجع المواصفات ونرسل لك عرض سعر مفصلًا يناسب طلبك وكميتك.' },
+  { title: 'أكّد الطلب', text: 'بعد موافقتك على العرض نثبّت التفاصيل وموعد التسليم.' },
+  { title: 'الإنتاج والطباعة', text: 'يدخل طلبك خط الإنتاج ونطبع شعارك داخل المصنع.' },
+  { title: 'التسليم', text: 'نوصّل طلبك جاهزًا إلى موقعك في أي محافظة.' },
 ] as const;
 
 const HowItWorks = () => {
   const ref = useScrollAnimation();
 
   return (
-    <section id="how-it-works" className="section-padding bg-muted/30" ref={ref}>
+    <section id="how-it-works" className="section-padding bg-background" ref={ref}>
       <div className="container-custom">
-        <div className="text-center mb-14 scroll-animate">
-          <span className="eyebrow">خطوة بخطوة</span>
-          <h2 className="heading-2 text-foreground mb-4">كيف نعمل</h2>
-          <p className="text-muted-foreground max-w-[65ch] mx-auto leading-relaxed text-balance">
-            من أول تواصل معنا إلى استلام طلبك — إليك رحلة الطلب في خمس خطوات واضحة
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="طريقة الطلب"
+          title="من أول رسالة إلى باب محلك"
+          intro="خمس خطوات واضحة، ونؤكد معك كل تفصيلة قبل أن نبدأ الإنتاج."
+          action={
+            <button type="button" onClick={requestQuote} className="btn-cta group">
+              ابدأ بطلب تسعيرة
+              <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+            </button>
+          }
+        />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
-          {STEPS.map((step, index) => (
-            <Card
-              key={step.title}
-              variant="interactive"
-              className="scroll-animate overflow-hidden p-6 text-center relative"
-              style={{ transitionDelay: `${index * 75}ms` }}
-            >
-              <div className="absolute top-4 left-4 font-cairo font-extrabold text-3xl text-secondary/10">
-                {index + 1}
+        <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
+          {STEPS.map((step, i) => (
+            <li key={step.title} className="scroll-animate" style={{ transitionDelay: `${i * 75}ms` }}>
+              <div className="mb-5 flex items-center gap-3" aria-hidden="true">
+                <span className="font-cairo text-sm font-extrabold text-secondary-ink">0{i + 1}</span>
+                <span className="h-px flex-1 border-t border-dashed border-primary/25" />
               </div>
-              <div className="bg-secondary/10 p-4 rounded-xl inline-flex mb-5 relative">
-                <step.icon className="h-7 w-7 text-secondary" strokeWidth={1.5} />
-              </div>
-              <h3 className="font-bold text-lg mb-2 text-foreground">{step.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
-            </Card>
+              <h3 className="font-cairo text-xl font-bold text-foreground">{step.title}</h3>
+              <p className="mt-2 leading-relaxed text-muted-foreground">{step.text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

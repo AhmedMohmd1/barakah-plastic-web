@@ -1,9 +1,10 @@
 
 import React from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, MessageCircle } from 'lucide-react';
 import { cn } from "@/lib/utils";
-import { Card } from '@/components/ui/card';
+import SectionHeader from './SectionHeader';
+import { WHATSAPP_URL } from '@/constants/company';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const Faq = () => {
@@ -54,19 +55,24 @@ const Faq = () => {
   ];
 
   return (
-    <section id="faq" className="section-padding bg-background" ref={ref}>
-      <div className="container-custom">
-        <div className="text-center mb-14 scroll-animate">
-          <span className="eyebrow">هل لديك سؤال؟</span>
-          <h2 className="heading-2 text-foreground mb-4">الأسئلة المتكررة</h2>
-          <p className="text-muted-foreground max-w-[65ch] mx-auto leading-relaxed text-balance">
-            نجيب على أكثر الأسئلة شيوعاً لمساعدتك في الحصول على المعلومات التي تحتاجها
-          </p>
+    <section id="faq" className="section-padding bg-muted" ref={ref}>
+      <div className="container-custom grid gap-10 lg:grid-cols-3 lg:gap-16">
+        <div>
+          <SectionHeader
+            className="!mb-6"
+            eyebrow="قبل أن تطلب"
+            title="أسئلة شائعة"
+            intro="لم تجد إجابتك؟ اسألنا مباشرة على واتساب."
+          />
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-outline scroll-animate">
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            اسألنا على واتساب
+          </a>
         </div>
 
-        <div className="max-w-3xl mx-auto space-y-3">
+        <div className="lg:col-span-2 border-t border-primary/15">
           {faqs.map((faq, index) => (
-            <div key={index} className="scroll-animate" style={{ transitionDelay: `${index * 75}ms` }}>
+            <div key={index} className="scroll-animate" style={{ transitionDelay: `${index * 50}ms` }}>
               <FaqItem question={faq.question} answer={faq.answer} />
             </div>
           ))}
@@ -85,29 +91,24 @@ const FaqItem = ({ question, answer }: FaqItemProps) => {
   const [isOpen, setIsOpen] = React.useState(false);
 
   return (
-    <Card variant="elevated" className={cn(
-      "transition-all duration-300",
-      isOpen ? "border-secondary/40 shadow-md" : "hover:border-border hover:shadow-md"
-    )}>
+    <div className="border-b border-primary/15">
       <Collapsible
         open={isOpen}
         onOpenChange={setIsOpen}
         className="w-full"
       >
-        <CollapsibleTrigger className="flex w-full justify-between items-center gap-4 text-right px-6 py-5">
-          <h3 className="text-lg font-semibold text-foreground">{question}</h3>
-          <span className={cn(
-            "shrink-0 rounded-full p-1.5 transition-all duration-300",
-            isOpen ? "bg-secondary/10 text-secondary rotate-180" : "bg-muted text-foreground/60"
-          )}>
-            <ChevronDown className="h-5 w-5" />
-          </span>
+        <CollapsibleTrigger className="flex w-full justify-between items-center gap-4 text-right py-6 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <h3 className="font-cairo text-lg font-bold text-foreground">{question}</h3>
+          <ChevronDown
+            className={cn("h-5 w-5 shrink-0 text-primary/60 transition-transform duration-300 motion-reduce:transition-none", isOpen && "rotate-180")}
+            aria-hidden="true"
+          />
         </CollapsibleTrigger>
-        <CollapsibleContent className="px-6 pb-5 text-muted-foreground leading-relaxed">
+        <CollapsibleContent className="pb-6 pe-10 text-muted-foreground leading-relaxed">
           {answer}
         </CollapsibleContent>
       </Collapsible>
-    </Card>
+    </div>
   );
 };
 

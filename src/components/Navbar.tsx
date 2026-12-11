@@ -1,19 +1,15 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import RequestQuoteModal from './LazyRequestQuoteModal';
 import { useThrottle } from '@/hooks/useDebounce';
 import { useSectionNav } from '@/hooks/useSectionNav';
 
 const NAV_ITEMS = [
-  { label: 'الرئيسية', id: 'top' },
-  { label: 'منتجاتنا', id: 'products' },
-  { label: 'كيف نعمل', id: 'how-it-works' },
-  { label: 'مميزاتنا', id: 'features' },
-  { label: 'من نحن', id: 'about' },
-  { label: 'مصنعنا', id: 'factory' },
-  { label: 'الأسئلة المتكررة', id: 'faq' },
+  { label: 'المنتجات', id: 'products' },
+  { label: 'المصنع', id: 'factory' },
+  { label: 'طريقة الطلب', id: 'how-it-works' },
+  { label: 'الأسئلة', id: 'faq' },
   { label: 'تواصل معنا', id: 'contact' },
 ] as const;
 
@@ -79,27 +75,24 @@ const Navbar = () => {
 
   return <>
     <header className={cn(
-      "sticky top-0 z-50 transition-all duration-300 bg-background/80 backdrop-blur-md",
-      scrolled ? "py-2" : "py-3 md:py-4"
+      "sticky top-0 z-50 bg-white border-b transition-shadow duration-300",
+      scrolled ? "border-border shadow-sm" : "border-transparent"
     )}>
       <div className="container-custom">
-        <div className={cn(
-          "flex items-center justify-between rounded-2xl bg-white/95 backdrop-blur-md border border-primary/10 shadow-sm px-4 md:px-6 py-3 transition-all",
-          scrolled && "shadow-md"
-        )}>
-          <div className="flex items-center gap-6 md:gap-10">
+        <div className="flex h-[4.5rem] md:h-20 items-center justify-between">
+          <div className="flex items-center gap-6 md:gap-12">
             <a href="/" onClick={onNavClick('top')} className={cn("flex min-h-11 items-center rounded-lg shrink-0", focusRing)}>
               <img src="/logo.png" alt="البركة بلاست — الصفحة الرئيسية" className="h-10 md:h-12" />
             </a>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-5">
+            <nav className="hidden lg:flex items-center gap-8">
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.id}
                   href={sectionHref(item.id)}
                   onClick={onNavClick(item.id)}
-                  className={cn("inline-flex min-h-11 items-center font-semibold text-sm text-primary-light hover:text-secondary-ink transition-colors rounded", focusRing)}
+                  className={cn("inline-flex min-h-11 items-center font-semibold text-[0.95rem] text-primary hover:text-secondary-ink transition-colors rounded", focusRing)}
                 >
                   {item.label}
                 </a>
@@ -108,12 +101,9 @@ const Navbar = () => {
           </div>
 
           <div className="hidden lg:block">
-            <Button
-              onClick={openQuoteModal}
-              className="rounded-xl bg-secondary hover:bg-primary text-secondary-foreground shadow-lg shadow-secondary/20 transition-all duration-300 px-6 text-sm font-bold"
-            >
+            <button type="button" onClick={openQuoteModal} className="btn-cta !min-h-11 !px-6">
               اطلب تسعيرة
-            </Button>
+            </button>
           </div>
 
           {/* Mobile menu button */}
@@ -162,13 +152,9 @@ const Navbar = () => {
             </a>
           ))}
           <div className="pt-3">
-            <Button
-              onClick={() => { openQuoteModal(); closeMenu(); }}
-              variant="secondary"
-              className="w-full rounded-xl text-base font-semibold py-5"
-            >
+            <button type="button" onClick={() => { openQuoteModal(); closeMenu(); }} className="btn-cta w-full">
               اطلب تسعيرة
-            </Button>
+            </button>
           </div>
         </div>
       </div>
