@@ -19,5 +19,16 @@ export const COMPANY_HOURS = [
   { days: 'الجمعة', time: 'مغلق' },
 ] as const;
 
+/**
+ * Order terms shown on every product page (OrderFacts). They restate the
+ * owner's FAQ answers in src/components/Faq.tsx: change both together.
+ */
+export const ORDER_TERMS = {
+  minOrderFallback: 'حسب المنتج، اسألنا',
+  leadTime: '7 إلى 10 أيام بعد اعتماد التصميم',
+  payment: 'عربون 50% والباقي عند الاستلام (نقدًا، إنستاباي، فودافون كاش)',
+  design: 'نصمم لك أو نعدّل تصميمك',
+} as const;
+
 /** Canonical production origin (Vercel). Used for canonical, og:url and structured data. */
 export const SITE_URL = "https://barakah-plastic-web.vercel.app";

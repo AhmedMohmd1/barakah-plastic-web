@@ -4,6 +4,7 @@ export const PRODUCT_IMAGE_FALLBACK = "/images/hero.webp";
 export const PRODUCTS = [
   {
     id: 1,
+    minOrder: "50 كيلو",
     name: "شُنط مطبوعة بشعارك",
     description:
       "شنط بلاستيك متينة بطباعة شعارك على وجه أو وجهين. كل عميل يخرج من محلك يحمل اسمك معه.",
@@ -59,6 +60,7 @@ export const PRODUCTS = [
   },
   {
     id: 3,
+    minOrder: "100 قطعة",
     name: "شنط قماش",
     description:
       "شنط قطن 100% قابلة للغسيل وإعادة الاستخدام، يحتفظ بها عميلك فيبقى شعارك أمامه لفترة طويلة.",

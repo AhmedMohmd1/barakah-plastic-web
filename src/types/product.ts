@@ -12,6 +12,8 @@ export interface Product {
   images?: string[];
   badge?: string;
   specifications?: Specification[];
+  /** Owner-confirmed minimum order (e.g. "50 كيلو"). Omit when unknown; the page then says to ask. */
+  minOrder?: string;
   rating?: number;
   reviewCount?: string;
 }
