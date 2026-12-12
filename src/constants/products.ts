@@ -1,4 +1,3 @@
-
 /** Neutral image shown if a product photo fails to load — never leave a broken tile. */
 export const PRODUCT_IMAGE_FALLBACK = "/images/hero.webp";
 
@@ -8,17 +7,30 @@ export const PRODUCTS = [
     name: "شُنط مطبوعة بشعارك",
     description:
       "شنط بلاستيك متينة بطباعة شعارك على وجه أو وجهين. كل عميل يخرج من محلك يحمل اسمك معه.",
-    image: "/images/plasticbag.webp",
+    image: "/images/01_شنط_مطبوعة_بشعارك_1x1.jpg",
     images: [
-      "/images/plasticbag.webp",
       "/images/plasticbag2.webp",
+      "/images/صيدليات_الصيرفي_النسخة_النهائية.jpg",
     ],
     specifications: [
-      { name: "المادة", value: "بلاستيك عالي الجودة" },
-      { name: "السُمك", value: "حسب الطلب – متوفر بسماكات مختلفة حسب الاستخدام" },
+      {
+        name: "المادة",
+        value: "بلاستيك عالي الجودة ( خامه بيور ومخلوط حسب الطلب)",
+      },
+      {
+        name: "السُمك",
+        value:
+          "  نعمل وفق السماكات المناسبه لكل عميل حسب البراند و متوفر بسماكات مختلفة حسب الطلب ",
+      },
       { name: "الحجم", value: "أحجام متعددة - حسب الطلب" },
-      { name: "الطباعة", value: "طباعة ديجيتال أو فلكسو بدقة عالية (وجه واحد أو وجهين)" },
-      { name: "الاستخدام المقترح", value: "متاجر وعلامات تجارية تريد طباعة شعارها الخاص" }
+      {
+        name: "الطباعة",
+        value: "طباعة ديجيتال أو فلكسو بدقة عالية (وجه واحد أو وجهين)",
+      },
+      {
+        name: "الاستخدام المقترح",
+        value: "متاجر وعلامات تجارية تريد طباعة شعارها الخاص",
+      },
     ],
     // rating: 4.8,
     // reviewCount: "24 تقييم"
@@ -33,16 +45,17 @@ export const PRODUCTS = [
       "/images/softbagsCover.webp",
       "/images/softbag2.webp",
       "/images/softBag1.webp",
+      "/images/ROJADA_النسخة_النهائية.jpg",
     ],
     specifications: [
       { name: "المادة", value: "قماش ناعم" },
       { name: "المقاسات", value: "صغير، متوسط، كبير" },
       { name: "الألوان", value: "ألوان متنوعة" },
       { name: "التصميم", value: "أنيق وعملي" },
-      { name: "الاستخدام المقترح", value: "محلات الملابس والأزياء" }
+      { name: "الاستخدام المقترح", value: "محلات الملابس والأزياء" },
     ],
     // rating: 4.6,
-    //    reviewCount: "18 تقييم"
+    // reviewCount: "18 تقييم"
   },
   {
     id: 3,
@@ -50,17 +63,13 @@ export const PRODUCTS = [
     description:
       "شنط قطن 100% قابلة للغسيل وإعادة الاستخدام، يحتفظ بها عميلك فيبقى شعارك أمامه لفترة طويلة.",
     image: "/images/canvas.webp",
-    images: [
-      "/images/canvas.webp",
-      "/images/canvas2.webp",
-
-    ],
+    images: ["/images/canvas.webp", "/images/canvas2.webp"],
     specifications: [
       { name: "المادة", value: "قماش قطني 100%" },
       { name: "السعة", value: "10-15 كيلو" },
       { name: "صديق للبيئة", value: "قابل للغسيل والإعادة الاستخدام" },
       { name: "المقاسات", value: "متوسط وكبير" },
-      { name: "الاستخدام المقترح", value: "التسوق اليومي وحمل المشتريات" }
+      { name: "الاستخدام المقترح", value: "التسوق اليومي وحمل المشتريات" },
     ],
     // rating: 4.9,
     // reviewCount: "32 تقييم"
@@ -71,17 +80,13 @@ export const PRODUCTS = [
     description:
       "أكياس سلوفان شفافة بشريط لاصق، تعرض منتجك بوضوح وتغلقه بإحكام. مناسبة للهدايا والمنتجات الصغيرة.",
     image: "/images/solfan1.webp",
-    images: [
-      "/images/solfan1.webp",
-      "/images/solfan2.webp",
-
-    ],
+    images: ["/images/solfan1.webp", "/images/solfan2.webp"],
     specifications: [
       { name: "المادة", value: "سلوفان شفاف" },
       { name: "الإغلاق", value: "شريط لاصق قوي" },
       { name: "الاستخدام", value: "تغليف وحفظ المنتجات " },
       { name: "الشفافية", value: "عالية الوضوح" },
-      { name: "الاستخدام المقترح", value: "تغليف المنتجات الصغيرة والهدايا" }
+      { name: "الاستخدام المقترح", value: "تغليف المنتجات الصغيرة والهدايا" },
     ],
     // rating: 4.7,
     // reviewCount: "15 تقييم"
@@ -96,21 +101,23 @@ export const PRODUCTS = [
       "/images/ziplock-bag-2.webp",
       "/images/ziplockBag.webp",
       "/images/ziplockBag1.webp",
-
     ],
     specifications: [
       { name: "النوع", value: "أكياس بسحاب" },
       { name: "الاستخدام", value: "حفظ الطعام والمنتجات" },
       { name: "الأحجام", value: "صغير، متوسط، كبير" },
       { name: "القابلية", value: "قابل للإغلاق المحكم" },
-      { name: "الاستخدام المقترح", value: "حفظ الطعام والمنتجات في المنزل أو المتجر" }
+      {
+        name: "الاستخدام المقترح",
+        value: "حفظ الطعام والمنتجات في المنزل أو المتجر",
+      },
     ],
     // rating: 4.5,
     // reviewCount: "21 تقييم"
   },
 ];
 
-export type ProductType = typeof PRODUCTS[number];
+export type ProductType = (typeof PRODUCTS)[number];
 
 /** Picker value for "other / several products", shared by the quote modal and the Contact form. */
 export const PRODUCT_OTHER_OPTION = "أخرى / أكثر من منتج";
