@@ -72,7 +72,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
           variant="ghost"
           size="icon"
           onClick={() => onZoom(images[selectedImage])}
-          className="absolute bottom-4 right-4 bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white"
+          className="absolute bottom-4 right-4 rounded-full bg-white/80 hover:bg-white text-foreground"
           aria-label="تكبير الصورة"
         >
           <ImageIcon className="w-5 h-5" />

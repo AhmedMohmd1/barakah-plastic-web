@@ -25,7 +25,7 @@ export const COMPANY_HOURS = [
  */
 export const ORDER_TERMS = {
   minOrderFallback: 'حسب المنتج، اسألنا',
-  leadTime: '7 إلى 10 أيام بعد اعتماد التصميم',
+  leadTime: '7 إلى 10 أيام لأغلب المنتجات، بعد اعتماد التصميم ودفع العربون',
   payment: 'عربون 50% والباقي عند الاستلام (نقدًا، إنستاباي، فودافون كاش)',
   design: 'نصمم لك أو نعدّل تصميمك',
 } as const;

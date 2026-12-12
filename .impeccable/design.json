@@ -374,7 +374,7 @@
       "kind": "list",
       "refersTo": "order-facts",
       "description": "Product-page panel answering a buyer's first questions: minimum order, lead time, payment, design help. Owner facts only.",
-      "html": "<section class=\"ds-order-facts\"><h2>معلومات الطلب</h2><dl><div><dt>أقل كمية</dt><dd>50 كيلو</dd></div><div><dt>مدة التنفيذ</dt><dd>7 إلى 10 أيام بعد اعتماد التصميم</dd></div><div><dt>الدفع</dt><dd>عربون 50% والباقي عند الاستلام</dd></div><div><dt>التصميم</dt><dd>نصمم لك أو نعدّل تصميمك</dd></div></dl></section>",
+      "html": "<section class=\"ds-order-facts\"><h2>معلومات الطلب</h2><dl><div><dt>أقل كمية</dt><dd>50 كيلو</dd></div><div><dt>مدة التنفيذ</dt><dd>7 إلى 10 أيام لأغلب المنتجات، بعد اعتماد التصميم ودفع العربون</dd></div><div><dt>الدفع</dt><dd>عربون 50% والباقي عند الاستلام</dd></div><div><dt>التصميم</dt><dd>نصمم لك أو نعدّل تصميمك</dd></div></dl></section>",
       "css": ".ds-order-facts { direction: rtl; border-radius: 16px; background: hsl(213 30% 96%); padding: 24px; font: 400 16px/1.625 Tajawal, sans-serif; } .ds-order-facts h2 { margin: 0 0 8px; font: 700 18px/1.5 Cairo, sans-serif; color: hsl(224 61% 15%); } .ds-order-facts h2::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-inline-end: 8px; background: hsl(30 100% 48%); clip-path: polygon(100% 0, 100% 100%, 0 50%); } .ds-order-facts dl { margin: 0; } .ds-order-facts dl > div { display: grid; grid-template-columns: 8rem 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid hsl(224 61% 15% / 0.1); } .ds-order-facts dl > div:last-child { border-bottom: 0; padding-bottom: 0; } .ds-order-facts dt { color: hsl(213 18% 40%); } .ds-order-facts dd { margin: 0; font-weight: 700; color: hsl(224 61% 15%); }"
     }
   ],

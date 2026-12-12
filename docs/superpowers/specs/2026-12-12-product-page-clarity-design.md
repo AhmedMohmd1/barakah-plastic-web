@@ -30,7 +30,7 @@ Buyers find the product page unclear. The page shows a photo and a spec list ful
 2. **Photo on mobile**: shorter frame (4:3 instead of square), whole image visible (contain on the muted background) so the baked-in poster text isn't cut. Desktop unchanged.
 3. **Order-facts box** (new), above the specs, a compact block of label/value rows:
    - أقل كمية: per product. Printed plastic bags (id 1): 50 كيلو. Cloth bags (id 3): 100 قطعة. Soft bags, cellophane and ziplock (ids 2, 4, 5): "حسب المنتج، اسألنا" until the owner confirms.
-   - مدة التنفيذ: 7 إلى 10 أيام بعد اعتماد التصميم.
+   - مدة التنفيذ: 7 إلى 10 أيام لأغلب المنتجات، بعد اعتماد التصميم ودفع العربون (same hedge and condition as the FAQ).
    - الدفع: عربون 50% والباقي عند الاستلام (نقدًا، إنستاباي، فودافون كاش).
    - التصميم: نصمم لك أو نعدّل تصميمك.
    Shared facts live in one constant next to the company facts; the MOQ is an optional field on each product, so the FAQ and the page can't drift without someone noticing.
