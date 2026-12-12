@@ -248,13 +248,16 @@ Tactile and friendly: big pill targets, bold Tajawal labels and short colour tra
 `SectionHeader` is the one header every section uses: an eyebrow (orange triangle plus Blue Ink label), a right-aligned Headline, an optional Body Large intro, and an optional action set opposite the title on wide screens. Its `tone="dark"` variant turns the text white for the navy band. Never centre a section heading.
 
 ### Product Card
-The whole card is one link. It has a 4:3 photo with 16px corners on a white well (on a Mist band) that zooms to 1.04× over 500ms on hover, then a Cairo title, a two-line clamped description in Slate Text, and a Blue Ink "المواصفات والتفاصيل" link with an arrow. There is no border and no shadow. Photos are cropped from the bottom (`object-bottom`) because the source images have a printed title band at the top.
+The whole card is one link. It has a 4:3 photo with 16px corners on a white well (on a Mist band) that zooms to 1.04× over 500ms on hover, then a Cairo title, a two-line clamped description in Slate Text, and a Blue Ink "المواصفات والتفاصيل" link with an arrow. There is no border and no shadow. Photos are cropped from the bottom (`object-bottom`) because the source images have a printed title band at the top. On product pages below 640px, the other-products cards sit in one sideways swipe row (16rem cards, snapping) instead of a stacked list.
 
 ### Custom-Request Tile
 A Navy Ink tile with 16px corners and 32px padding that fills the sixth grid slot. It has a white-toned eyebrow, a title, a short line of copy and an orange CTA. It is the only navy card on a light band.
 
 ### Fact Strip
 FactoryProof's facts are set as a definition list: a big Cairo numeral, a bold label under it and a small 70% white note, separated by white hairlines. Real facts only.
+
+### Order Facts
+On product pages, a Mist panel with 16px corners (20px padding, 24px from sm) under an `h2` "معلومات الطلب" with the orange triangle. It is a definition list of four rows (أقل كمية, مدة التنفيذ, الدفع, التصميم) separated by 10% navy hairlines: the label in Slate Text at regular weight, the value in bold Navy Ink. The spec list under it uses the same label/value emphasis. Values come only from `ORDER_TERMS` and each product's `minOrder`; a product without a confirmed minimum says "حسب المنتج، اسألنا".
 
 ### Inputs / Fields
 - **Style:** white fill, 1px Hairline stroke, 14px corners, 44px tall, with 14px Tajawal text. Labels sit above the field in Label style; required fields end with `*`.

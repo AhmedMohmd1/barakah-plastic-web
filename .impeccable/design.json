@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T21:56:41.191Z",
+  "generatedAt": "2026-12-12T14:05:53Z",
   "title": "Design System: البركة بلاست (Baraka Plast)",
   "extensions": {
     "colorMeta": {
@@ -368,6 +368,14 @@
       "description": "FactoryProof facts on the navy band: big Cairo numerals over hairline-divided labels.",
       "html": "<dl class=\"ds-facts\"><div><dd class=\"ds-num\">2011</dd><dt class=\"ds-fact-label\">بداية التشغيل</dt><dd class=\"ds-fact-note\">بدأنا بخط إنتاج واحد في قليوب</dd></div><div><dd class=\"ds-num\"><span dir=\"ltr\">5+</span></dd><dt class=\"ds-fact-label\">خطوط إنتاج</dt><dd class=\"ds-fact-note\">مصنع متكامل، لا وسيط ولا موزّع</dd></div></dl>",
       "css": ".ds-facts { direction: rtl; display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 24px; background: hsl(224 61% 15%); color: #fff; border-top: 1px solid rgb(255 255 255 / 0.15); } .ds-facts > div { display: flex; flex-direction: column; padding: 32px 24px; border-inline-start: 1px solid rgb(255 255 255 / 0.15); } .ds-facts > div:first-child { border-inline-start: none; } .ds-facts dd { margin: 0; } .ds-num { order: 1; font: 800 3.75rem/1 Cairo, sans-serif; } .ds-fact-label { order: 2; margin-top: 12px; font: 700 18px Cairo, sans-serif; } .ds-fact-note { order: 3; margin-top: 4px; font: 400 14px/1.625 Tajawal, sans-serif; color: rgb(255 255 255 / 0.7); }"
+    },
+    {
+      "name": "Order Facts",
+      "kind": "list",
+      "refersTo": "order-facts",
+      "description": "Product-page panel answering a buyer's first questions: minimum order, lead time, payment, design help. Owner facts only.",
+      "html": "<section class=\"ds-order-facts\"><h2>معلومات الطلب</h2><dl><div><dt>أقل كمية</dt><dd>50 كيلو</dd></div><div><dt>مدة التنفيذ</dt><dd>7 إلى 10 أيام بعد اعتماد التصميم</dd></div><div><dt>الدفع</dt><dd>عربون 50% والباقي عند الاستلام</dd></div><div><dt>التصميم</dt><dd>نصمم لك أو نعدّل تصميمك</dd></div></dl></section>",
+      "css": ".ds-order-facts { direction: rtl; border-radius: 16px; background: hsl(213 30% 96%); padding: 24px; font: 400 16px/1.625 Tajawal, sans-serif; } .ds-order-facts h2 { margin: 0 0 8px; font: 700 18px/1.5 Cairo, sans-serif; color: hsl(224 61% 15%); } .ds-order-facts h2::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-inline-end: 8px; background: hsl(30 100% 48%); clip-path: polygon(100% 0, 100% 100%, 0 50%); } .ds-order-facts dl { margin: 0; } .ds-order-facts dl > div { display: grid; grid-template-columns: 8rem 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid hsl(224 61% 15% / 0.1); } .ds-order-facts dl > div:last-child { border-bottom: 0; padding-bottom: 0; } .ds-order-facts dt { color: hsl(213 18% 40%); } .ds-order-facts dd { margin: 0; font-weight: 700; color: hsl(224 61% 15%); }"
     }
   ],
   "narrative": {
