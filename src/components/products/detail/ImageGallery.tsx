@@ -34,11 +34,12 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
   return (
     <div className="relative group">
       {/* Main Image */}
-      <div className="relative overflow-hidden rounded-2xl bg-muted aspect-square">
+      {/* Shorter frame on phones so the name and order facts stay close; contain keeps the whole poster visible. */}
+      <div className="relative overflow-hidden rounded-2xl bg-muted aspect-[4/3] lg:aspect-square">
         <img
           src={images[selectedImage]}
           alt={`${productName} — صورة ${selectedImage + 1}`}
-          className="w-full h-full object-cover transition-transform duration-300"
+          className="w-full h-full object-contain lg:object-cover transition-transform duration-300"
           onError={handleImageError}
         />
         

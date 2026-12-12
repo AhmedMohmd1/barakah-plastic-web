@@ -4,6 +4,7 @@ import { MessageCircle } from 'lucide-react';
 import ImageGallery from './detail/ImageGallery';
 import ProductInfo from './detail/ProductInfo';
 import ProductSpecifications from './detail/ProductSpecifications';
+import OrderFacts from './detail/OrderFacts';
 import ProductCardLink from './ProductCardLink';
 import SectionHeader from '@/components/SectionHeader';
 import RequestQuoteModal from '@/components/LazyRequestQuoteModal';
@@ -65,8 +66,17 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
 
   return (
     <ErrorBoundary>
-      <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
-        <div className="space-y-4 lg:sticky lg:top-28 lg:self-start">
+      {/* DOM order is the phone order: name, photo, then facts and specs.
+          On lg the gallery moves to the first (right, in RTL) column and spans both rows. */}
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-10">
+        <div className="lg:col-start-2 lg:row-start-1">
+          <ProductInfo
+            title={product.name}
+            description={product.description}
+          />
+        </div>
+
+        <div className="lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-28 lg:self-start">
           <ImageGallery
             images={images}
             productName={product.name}
@@ -76,18 +86,15 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
           />
         </div>
 
-        <div className="space-y-10">
-          <ProductInfo
-            title={product.name}
-            description={product.description}
-          />
+        <div className="space-y-10 lg:col-start-2">
+          <OrderFacts minOrder={product.minOrder} />
 
           {specs.length > 0 && <ProductSpecifications specs={specs} />}
 
           <div>
             <div className="flex flex-col gap-3 sm:flex-row">
               <button type="button" onClick={handleQuoteRequest} className="btn-cta sm:flex-1">
-                اطلب عرض سعر لهذا المنتج
+                أطلب عرض سعر لهذا المنتج
               </button>
               <a
                 href={`${WHATSAPP_URL}?text=${encodeURIComponent(`مرحبًا، أريد عرض سعر لـ ${product.name}`)}`}
@@ -111,9 +118,10 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="mt-24 border-t border-border pt-16">
           <SectionHeader eyebrow="منتجات أخرى" title={<span id="related-heading">من نفس المصنع</span>} className="!mb-10" animate={false} />
-          <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Phones: one sideways swipe row (bleeds to the screen edge) instead of four stacked cards. */}
+          <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
             {related.map((p) => (
-              <li key={p.id}>
+              <li key={p.id} className="w-64 shrink-0 snap-start sm:w-auto">
                 <ProductCardLink product={p} surface="background" />
               </li>
             ))}
