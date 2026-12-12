@@ -45,7 +45,7 @@ export const PRODUCTS = [
     images: [
       "/images/softbagsCover.webp",
       "/images/softbag2.webp",
-      "/images/softBag1.webp",
+      // "/images/softBag1.webp",
       "/images/ROJADA_النسخة_النهائية.jpg",
     ],
     specifications: [
