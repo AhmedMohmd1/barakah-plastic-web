@@ -31,4 +31,4 @@ export const ORDER_TERMS = {
 } as const;
 
 /** Canonical production origin (Vercel). Used for canonical, og:url and structured data. */
-export const SITE_URL = "https://barakah-plastic-web.vercel.app";
+export const SITE_URL = "https://elbarakaplast.com";

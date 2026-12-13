@@ -3,7 +3,7 @@ import { writeFileSync } from "fs";
 import { resolve } from "path";
 import { PRODUCTS } from "../src/constants/products";
 
-const BASE_URL = "https://barakah-plastic-web.vercel.app";
+const BASE_URL = "https://elbarakaplast.com";
 const paths = ["/", ...PRODUCTS.map((p) => `/products/${p.id}`)];
 const xml = [
   `<?xml version="1.0" encoding="UTF-8"?>`,
