@@ -49,7 +49,7 @@ export const PRODUCTS = [
       "/images/ROJADA_النسخة_النهائية.jpg",
     ],
     specifications: [
-      { name: "المادة", value: "قماش ناعم" },
+      { name: "المادة", value: "خامة بلاستيك منخفضة الكثافة" },
       { name: "المقاسات", value: "صغير، متوسط، كبير" },
       { name: "الألوان", value: "ألوان متنوعة" },
       { name: "التصميم", value: "أنيق وعملي" },
