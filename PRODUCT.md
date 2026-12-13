@@ -46,7 +46,7 @@ Own, vertically-integrated factory (not a broker/reseller) operating continuousl
 
 ## Evidence on Hand
 
-- Real: founding year (2011), factory address, phone (01009923040), email (info@elbarkaplast.com), the 5 real product categories with real specs and photos.
+- Real: founding year (2011), factory address, phone (01009923040), email (info@elbarakaplast.com), the 5 real product categories with real specs and photos.
 - **Not real — fabricated placeholders:** the four customer testimonials in `Testimonials.tsx` (محمد أحمد, سارة محمود, أحمد خالد, فاطمة علي) are invented names/quotes, not real customer feedback. Future work must not extend, "improve," or treat them as genuine evidence — flag before shipping any surface that leans on them as proof, and prefer replacing them with real quotes/case studies when available rather than polishing the fake ones.
 - No certifications, press mentions, or real production-capacity figures exist yet (see Capabilities and Constraints).
 

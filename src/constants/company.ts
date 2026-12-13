@@ -9,7 +9,7 @@ export const yearsInBusiness = (now: Date = new Date()) => now.getFullYear() - F
 
 export const COMPANY_PHONE_DISPLAY = '01009923040';
 export const COMPANY_PHONE_TEL = 'tel:+201009923040';
-export const COMPANY_EMAIL = 'info@elbarkaplast.com';
+export const COMPANY_EMAIL = 'info@elbarakaplast.com';
 export const WHATSAPP_URL = 'https://wa.me/201009923040';
 
 export const COMPANY_ADDRESS = 'قليوب - طريق مصر اسكندرية الزراعي، المنطقة الصناعية الأولى';

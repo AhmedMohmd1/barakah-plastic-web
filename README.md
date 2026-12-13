@@ -125,5 +125,5 @@ MIT License
 
 ## 👥 Contact
 For questions or support, please contact:
-- Email: info@elbarkaplast.com
+- Email: info@elbarakaplast.com
 - Phone: 01009923040
