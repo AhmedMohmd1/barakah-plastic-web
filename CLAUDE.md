@@ -61,7 +61,7 @@ Vite + React 18 + TypeScript + Tailwind + shadcn/ui (Radix primitives in `src/co
 
 Production is Vercel (project `elbarakah-plastic`, team `ahmedmohmd1s-projects`), connected to the GitHub repo: every push or merge to `main` auto-deploys to production, and PRs get preview deploys. There is no deploy script. Vercel runs `npm run build` and serves `dist/` (see Prerendering and SEO for how routes and 404s are served).
 
-The canonical domain is https://elbarakaplast.com (bought at Hostinger; `www` 308-redirects to it, and barakah-plastic-web.vercel.app still serves the same project) — `SITE_URL` in `src/constants/company.ts`, with literal copies in `index.html`, `public/robots.txt`, `public/llms.txt`, and `scripts/generate-sitemap.ts`. Change all five together. The old barakah-plastic-web.lovable.app domain still serves a stale build and is not canonical.
+The canonical domain is https://elbarakaplast.com (bought at Hostinger; `www` 308-redirects to it, and barakah-plastic-web.vercel.app 308-redirects to it too; both redirects are project domain settings in Vercel, not code) — `SITE_URL` in `src/constants/company.ts`, with literal copies in `index.html`, `public/robots.txt`, `public/llms.txt`, and `scripts/generate-sitemap.ts`. Change all five together. The old barakah-plastic-web.lovable.app domain still serves a stale build and is not canonical.
 
 If a Vercel deploy fails with "Resource provisioning failed" and no build logs, a broken Marketplace integration store is connected to the project. Check the project's connected storage before debugging code.
 
