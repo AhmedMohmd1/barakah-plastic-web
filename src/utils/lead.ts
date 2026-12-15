@@ -15,9 +15,23 @@ export interface Lead {
   message?: string;
   /** Honeypot: hidden from people, filled by bots. */
   website?: string;
+  /** Per-submission UUID from newLeadId(); reuse it when the visitor retries, so order-hub can skip duplicates. */
+  leadId?: string;
+  /** Page the form was sent from, e.g. /products/3. Read at submit time only (never during render). */
+  pagePath?: string;
 }
 
-/** Sends a lead to the owner's WhatsApp through /api/lead. Throws when it was not delivered. */
+/** Random UUID v4 for a lead. Falls back to getRandomValues where randomUUID is missing (older Safari). */
+export const newLeadId = (): string => {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+};
+
+/** Sends a lead to /api/lead (WhatsApp, Google Sheet, order-hub). Throws when it was not delivered. */
 export const sendLead = async (lead: Lead): Promise<void> => {
   const response = await fetch(LEAD_FORM_ENDPOINT, {
     method: 'POST',

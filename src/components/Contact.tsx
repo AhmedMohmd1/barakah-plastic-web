@@ -1,11 +1,11 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Phone, Mail, MapPin, Send, Loader2, MessageCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import SectionHeader from './SectionHeader';
 import { toast } from 'sonner';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { sendLead, toastLeadFailed, type Lead } from '@/utils/lead';
+import { newLeadId, sendLead, toastLeadFailed, type Lead } from '@/utils/lead';
 import { PRODUCTS, PRODUCT_OTHER_OPTION } from '@/constants/products';
 import { COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL, COMPANY_EMAIL, WHATSAPP_URL, COMPANY_ADDRESS, COMPANY_MAPS_URL, COMPANY_HOURS } from '@/constants/company';
 import { validatePhone, validateEmail, normalizePhone } from '@/utils/validation';
@@ -28,6 +28,8 @@ const Contact = () => {
     message: ''
   });
   const [honeypot, setHoneypot] = useState('');
+  // One id per lead: kept while the visitor retries a failed send, cleared once it goes through.
+  const leadIdRef = useRef<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
@@ -58,8 +60,11 @@ const Contact = () => {
     e.preventDefault();
     if (!validateForm()) { toast.error('يرجى تصحيح الأخطاء في النموذج'); return; }
     setIsSubmitting(true);
+    leadIdRef.current ??= newLeadId();
     const lead: Lead = {
       source: 'contact',
+      leadId: leadIdRef.current,
+      pagePath: window.location.pathname,
       name: formData.name,
       company: formData.company,
       phone: normalizePhone(formData.phone),
@@ -72,6 +77,7 @@ const Contact = () => {
     };
     try {
       await sendLead(lead);
+      leadIdRef.current = null;
       toast.success('وصلنا طلبك. سنتواصل معك قريبًا بعرض السعر.');
       setFormData({ name: '', company: '', phone: '', email: '', product: '', quantity: '', size: '', message: '' });
       setErrors({});

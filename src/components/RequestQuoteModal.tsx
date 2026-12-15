@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { X, Loader2, MessageCircle } from 'lucide-react';
@@ -7,7 +7,7 @@ import { FormField } from '@/components/ui/form-field';
 import { useForm } from '@/hooks/useForm';
 import { PRODUCTS, PRODUCT_IMAGE_FALLBACK, PRODUCT_OTHER_OPTION } from "@/constants/products";
 import { LEAD_FORM_ENDPOINT } from "@/constants/contact";
-import { toastLeadFailed, type Lead } from "@/utils/lead";
+import { newLeadId, toastLeadFailed, type Lead } from "@/utils/lead";
 import { WHATSAPP_URL } from "@/constants/company";
 import { normalizePhone } from "@/utils/validation";
 
@@ -24,6 +24,10 @@ interface RequestQuoteModalProps {
 const ID_PREFIX = 'quote-';
 
 const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, productName, productImage }) => {
+  const [honeypot, setHoneypot] = useState('');
+  // One id per lead: kept while the visitor retries a failed send, cleared on success and on each open.
+  const leadIdRef = useRef<string | null>(null);
+
   const {
     formData,
     errors,
@@ -57,7 +61,11 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
     successMessage: 'تم إرسال طلبك بنجاح، سنتواصل معك قريباً',
     errorMessage: 'تعذّر إرسال الطلب. أرسله لنا على واتساب بضغطة واحدة.',
     errorToast: (message, submitted) => toastLeadFailed(message, submitted as unknown as Lead),
-    onSuccess: onClose
+    onSuccess: () => {
+      leadIdRef.current = null;
+      setHoneypot('');
+      onClose();
+    }
   });
 
   // Remember what opened the modal so focus can return there on close
@@ -78,11 +86,15 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
     if (!isOpen) return;
     updateFormData({ product: productName || '' });
     setErrors({});
+    leadIdRef.current = null;
   }, [isOpen, productName]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const onSubmit = (e: React.FormEvent) => {
+    leadIdRef.current ??= newLeadId();
     const lead: Lead = {
       source: 'quote',
+      leadId: leadIdRef.current,
+      pagePath: window.location.pathname,
       name: formData.name,
       company: formData.company,
       phone: normalizePhone(formData.phone),
@@ -91,6 +103,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
       quantity: formData.quantity,
       size: formData.size,
       message: formData.note,
+      website: honeypot,
     };
     handleSubmit(e, { ...lead });
   };
@@ -132,6 +145,8 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
         </Button>
 
         <form onSubmit={onSubmit} noValidate className="space-y-4">
+          {/* Honeypot: hidden from people; bots that fill it are dropped by /api/lead. */}
+          <input type="text" name="website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
           {productName ? (
             <div className="flex items-center gap-4 rounded-xl bg-muted p-3">
               <img
