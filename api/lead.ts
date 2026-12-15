@@ -1,13 +1,19 @@
 /**
  * POST /api/lead — receives a lead from the site's forms (contact form, quote
  * modal) and forwards it to the owner's WhatsApp through CallMeBot. When
- * SHEETDB_ENDPOINT is set, the lead is also appended to the Google Sheet.
+ * SHEETDB_ENDPOINT is set, the lead is also appended to the Google Sheet, and
+ * when ORDER_HUB_ENDPOINT is set, it is also sent to order-hub (the internal
+ * order system). The lead counts as delivered if any one of them accepts it.
  *
  * Environment (Vercel project settings):
- *   CALLMEBOT_APIKEY  required — the key CallMeBot sent to the owner's WhatsApp
- *   CALLMEBOT_PHONE   optional — the number that registered with CallMeBot
- *                     (defaults to the company WhatsApp number)
- *   SHEETDB_ENDPOINT  optional — e.g. https://sheetdb.io/api/v1/<id>
+ *   CALLMEBOT_APIKEY    required — the key CallMeBot sent to the owner's WhatsApp
+ *   CALLMEBOT_PHONE     optional — the number that registered with CallMeBot
+ *                       (defaults to the company WhatsApp number)
+ *   SHEETDB_ENDPOINT    optional — e.g. https://sheetdb.io/api/v1/<id>
+ *   ORDER_HUB_ENDPOINT  optional — order-hub's receiver,
+ *                       e.g. https://<order-hub-domain>/api/website-leads
+ *   ORDER_HUB_TOKEN     required with ORDER_HUB_ENDPOINT — shared secret, sent
+ *                       as "Authorization: Bearer <token>"
  *
  * Self-contained on purpose: Vercel bundles each function on its own, so this
  * file does not import from src/.
@@ -33,7 +39,23 @@ const LIMITS = {
 } as const;
 
 type Field = keyof typeof LIMITS;
-type Lead = Record<Field, string> & { source: string };
+type Lead = Record<Field, string> & {
+  source: string;
+  /** UUID made by the browser per submission (kept across retries), so order-hub can skip duplicates. */
+  leadId: string;
+  /** Page the form was sent from, e.g. /products/3. */
+  pagePath: string;
+  /** When this function received the lead (ISO-8601, UTC). */
+  submittedAt: string;
+};
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+const cleanLeadId = (value: unknown): string =>
+  typeof value === 'string' && UUID_RE.test(value.trim()) ? value.trim().toLowerCase() : crypto.randomUUID();
+
+const cleanPagePath = (value: unknown): string =>
+  typeof value === 'string' && value.startsWith('/') && !value.startsWith('//') ? value.slice(0, 200) : '';
 
 const json = (status: number, body: Record<string, unknown>) =>
   new Response(JSON.stringify(body), {
@@ -127,6 +149,45 @@ const saveToSheet = async (lead: Lead): Promise<boolean> => {
   }
 };
 
+const sendToOrderHub = async (lead: Lead): Promise<boolean> => {
+  const endpoint = process.env.ORDER_HUB_ENDPOINT;
+  if (!endpoint) return false;
+  const token = process.env.ORDER_HUB_TOKEN;
+  if (!token) {
+    console.error('[lead] ORDER_HUB_ENDPOINT is set but ORDER_HUB_TOKEN is not');
+    return false;
+  }
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        leadId: lead.leadId,
+        source: lead.source,
+        name: lead.name,
+        phone: lead.phone,
+        company: lead.company,
+        email: lead.email,
+        product: lead.product,
+        quantity: lead.quantity,
+        size: lead.size,
+        message: lead.message,
+        pagePath: lead.pagePath,
+        submittedAt: lead.submittedAt,
+      }),
+      signal: AbortSignal.timeout(8_000),
+    });
+    if (!res.ok) console.error('[lead] order-hub rejected the lead', res.status, (await res.text()).slice(0, 300));
+    return res.ok;
+  } catch (error) {
+    console.error('[lead] order-hub request failed', error);
+    return false;
+  }
+};
+
 export async function POST(request: Request): Promise<Response> {
   let body: Record<string, unknown>;
   try {
@@ -139,12 +200,21 @@ export async function POST(request: Request): Promise<Response> {
   // Honeypot: a hidden field real visitors never fill. Pretend success so bots move on.
   if (typeof body.website === 'string' && body.website.trim()) return json(200, { ok: true });
 
-  const lead = { source: typeof body.source === 'string' ? body.source : '' } as Lead;
+  const lead = {
+    source: body.source === 'quote' ? 'quote' : 'contact',
+    leadId: cleanLeadId(body.leadId),
+    pagePath: cleanPagePath(body.pagePath),
+    submittedAt: new Date().toISOString(),
+  } as Lead;
   for (const field of Object.keys(LIMITS) as Field[]) lead[field] = clean(body[field], LIMITS[field]);
 
   if (!lead.name || !lead.phone) return json(400, { ok: false, error: 'missing_fields' });
 
-  const [whatsapp, sheet] = await Promise.all([sendWhatsApp(buildMessage(lead)), saveToSheet(lead)]);
-  if (!whatsapp && !sheet) return json(502, { ok: false, error: 'delivery_failed' });
-  return json(200, { ok: true, whatsapp, sheet });
+  const [whatsapp, sheet, orderHub] = await Promise.all([
+    sendWhatsApp(buildMessage(lead)),
+    saveToSheet(lead),
+    sendToOrderHub(lead),
+  ]);
+  if (!whatsapp && !sheet && !orderHub) return json(502, { ok: false, error: 'delivery_failed' });
+  return json(200, { ok: true, whatsapp, sheet, orderHub });
 }
