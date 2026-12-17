@@ -14,6 +14,9 @@
  *                       e.g. https://<order-hub-domain>/api/website-leads
  *   ORDER_HUB_TOKEN     required with ORDER_HUB_ENDPOINT — shared secret, sent
  *                       as "Authorization: Bearer <token>"
+ *   ORDER_HUB_BYPASS    optional — order-hub's Vercel "Protection Bypass for
+ *                       Automation" secret, sent as x-vercel-protection-bypass.
+ *                       Needed while order-hub sits behind Vercel's login.
  *
  * Self-contained on purpose: Vercel bundles each function on its own, so this
  * file does not import from src/.
@@ -163,6 +166,7 @@ const sendToOrderHub = async (lead: Lead): Promise<boolean> => {
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
         Authorization: `Bearer ${token}`,
+        ...(process.env.ORDER_HUB_BYPASS ? { 'x-vercel-protection-bypass': process.env.ORDER_HUB_BYPASS } : {}),
       },
       body: JSON.stringify({
         leadId: lead.leadId,

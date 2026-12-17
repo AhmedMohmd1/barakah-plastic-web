@@ -28,6 +28,7 @@ needs no CORS. The token never reaches the browser.
 |---|---|
 | `ORDER_HUB_ENDPOINT` | Full URL of order-hub's receiver, e.g. `https://<order-hub-domain>/api/website-leads` |
 | `ORDER_HUB_TOKEN` | Shared secret, same value as order-hub's `WEBSITE_LEADS_TOKEN`. Generate with `openssl rand -hex 32` |
+| `ORDER_HUB_BYPASS` | Optional. order-hub's Vercel "Protection Bypass for Automation" secret (order-hub → Settings → Deployment Protection). Sent as `x-vercel-protection-bypass`. Needed while order-hub's address sits behind Vercel Authentication, which covers every `*.vercel.app` address; a custom domain on order-hub makes it unnecessary. |
 
 Set both for **Preview** (pointing at a test copy of order-hub if you have one)
 and **Production**, then redeploy. While `ORDER_HUB_ENDPOINT` is unset, nothing
