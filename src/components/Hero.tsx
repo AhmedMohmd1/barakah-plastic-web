@@ -2,11 +2,7 @@ import React from "react";
 import { ArrowLeft } from "lucide-react";
 import { FOUNDED_YEAR } from "@/constants/company";
 import { requestQuote } from "@/utils/quote";
-
-// Keep in sync with the hero preload in index.html (same srcset and sizes).
-const HERO_SRC = "/images/hero-800.webp";
-const HERO_SRCSET = "/images/hero-480.webp 480w, /images/hero-800.webp 800w";
-const HERO_SIZES = "(min-width: 1024px) 45vw, 100vw";
+import HeroProductSlider from "@/components/HeroProductSlider";
 
 const PROOF = [
   `مصنع منذ ${FOUNDED_YEAR}`,
@@ -72,32 +68,7 @@ const Hero = () => {
           </ul>
         </div>
 
-        <figure className="relative">
-          {/* Print crop marks: a quiet nod to the printing side of the factory. */}
-          <span
-            className="absolute -top-3 -right-3 h-8 w-8 border-t-2 border-r-2 border-cta"
-            aria-hidden="true"
-          />
-          <span
-            className="absolute -bottom-3 -left-3 h-8 w-8 border-b-2 border-l-2 border-cta"
-            aria-hidden="true"
-          />
-          <img
-            src={HERO_SRC}
-            srcSet={HERO_SRCSET}
-            sizes={HERO_SIZES}
-            width={800}
-            height={533}
-            alt="خطوط إنتاج الأكياس داخل مصنع البركة بلاست في قليوب"
-            className="aspect-[4/3] w-full rounded-2xl object-cover bg-muted"
-            loading="eager"
-            decoding="async"
-            {...{ fetchpriority: "high" }}
-          />
-          <figcaption className="absolute bottom-4 right-4 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-primary shadow-sm">
-            داخل مصنعنا في قليوب
-          </figcaption>
-        </figure>
+        <HeroProductSlider />
       </div>
     </section>
   );

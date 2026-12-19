@@ -20,7 +20,7 @@ type CreateApp = (url: string) => {
 
 const DIST = resolve("dist");
 const ROOT_EMPTY = '<div id="root"></div>';
-const HERO_PRELOAD = /\s*<link rel="preload" as="image" href="\/images\/hero-800\.webp"[^>]*>/;
+const HERO_PRELOAD = /\s*<link rel="preload" as="image" href="\/images\/slides\/product-1-800\.webp"[^>]*>/;
 
 const routes = [
   { url: "/", file: "index.html", hydrate: true },
@@ -76,7 +76,7 @@ const main = async () => {
         ROOT_EMPTY,
         `<div id="root"${route.hydrate ? ` data-prerendered="${route.url}"` : ""}>${body}</div>`,
       );
-    // The hero image only appears on the home page.
+    // The first hero slide only appears on the home page.
     if (route.url !== "/") html = html.replace(HERO_PRELOAD, "");
 
     // Fail the build rather than ship a page with broken head tags.

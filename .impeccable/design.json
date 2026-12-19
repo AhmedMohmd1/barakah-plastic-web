@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T14:05:53Z",
+  "generatedAt": "2026-12-19T23:47:46Z",
   "title": "Design System: البركة بلاست (Baraka Plast)",
   "extensions": {
     "colorMeta": {
@@ -329,6 +329,14 @@
       "description": "Every section opens with this: orange-triangle eyebrow, right-aligned headline, intro.",
       "html": "<div class=\"ds-sh\"><span class=\"ds-eyebrow\">المنتجات</span><h2 class=\"ds-h2\">خمس فئات من الأكياس، من مصنع واحد</h2><p class=\"ds-intro\">اختر الفئة لتعرف مواصفاتها، أو أطلب عرض سعر مباشرة.</p></div>",
       "css": ".ds-sh { direction: rtl; text-align: right; max-width: 42rem; } .ds-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; font: 700 14px/20px Tajawal, sans-serif; color: hsl(213 52% 25%); } .ds-eyebrow::before { content: \"\"; width: 8px; height: 9.6px; background: hsl(30 100% 48%); clip-path: polygon(100% 0, 0 50%, 100% 100%); } .ds-h2 { margin: 0; font: 700 2.75rem/1.35 Cairo, sans-serif; color: hsl(224 61% 15%); text-wrap: balance; } .ds-intro { margin: 16px 0 0; font: 400 18px/1.625 Tajawal, sans-serif; color: hsl(213 18% 40%); }"
+    },
+    {
+      "name": "Hero Product Slider",
+      "kind": "custom",
+      "refersTo": "product-card-media",
+      "description": "The hero visual: auto-advancing 4:3 product slides (4.5s, 700ms slide) with orange crop marks, a white caption chip linking to the product, navy pill dots and a pause button. No autoplay with reduced motion.",
+      "html": "<div class=\"ds-slider\"><div class=\"ds-slide\"><span class=\"ds-crop ds-crop-a\"></span><span class=\"ds-crop ds-crop-b\"></span><span class=\"ds-chip\">شنط سوفت لمحلات الملابس ←</span></div><div class=\"ds-dots\"><i></i><i class=\"on\"></i><i></i><i></i><i></i></div></div>",
+      "css": ".ds-slider { direction: rtl; width: 360px; } .ds-slide { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; background: linear-gradient(135deg, #fff, hsl(213 20% 88%)); } .ds-crop { position: absolute; width: 32px; height: 32px; border: 0 solid hsl(30 100% 48%); } .ds-crop-a { top: -12px; right: -12px; border-top-width: 2px; border-right-width: 2px; } .ds-crop-b { bottom: -12px; left: -12px; border-bottom-width: 2px; border-left-width: 2px; } .ds-chip { position: absolute; bottom: 16px; right: 16px; padding: 8px 16px; border-radius: 9999px; background: rgb(255 255 255 / 0.95); box-shadow: 0 1px 2px rgb(0 0 0 / 0.05); font: 700 14px/20px Tajawal, sans-serif; color: hsl(224 61% 15%); } .ds-dots { display: flex; gap: 24px; margin-top: 28px; align-items: center; } .ds-dots i { width: 6px; height: 6px; border-radius: 9999px; background: hsl(224 61% 15% / 0.25); } .ds-dots i.on { width: 28px; background: hsl(224 61% 15%); }"
     },
     {
       "name": "Product Card",
