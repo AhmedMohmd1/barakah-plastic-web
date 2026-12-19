@@ -1,14 +1,11 @@
 /**
  * POST /api/lead — receives a lead from the site's forms (contact form, quote
- * modal) and forwards it to the owner's WhatsApp through CallMeBot. When
- * SHEETDB_ENDPOINT is set, the lead is also appended to the Google Sheet, and
- * when ORDER_HUB_ENDPOINT is set, it is also sent to order-hub (the internal
- * order system). The lead counts as delivered if any one of them accepts it.
+ * modal) and sends it to order-hub (the internal order system) when
+ * ORDER_HUB_ENDPOINT is set, and appends it to the Google Sheet when
+ * SHEETDB_ENDPOINT is set. The lead counts as delivered if either accepts it;
+ * otherwise the visitor is offered a prefilled WhatsApp message instead.
  *
  * Environment (Vercel project settings):
- *   CALLMEBOT_APIKEY    required — the key CallMeBot sent to the owner's WhatsApp
- *   CALLMEBOT_PHONE     optional — the number that registered with CallMeBot
- *                       (defaults to the company WhatsApp number)
  *   SHEETDB_ENDPOINT    optional — e.g. https://sheetdb.io/api/v1/<id>
  *   ORDER_HUB_ENDPOINT  optional — order-hub's receiver,
  *                       e.g. https://<order-hub-domain>/api/website-leads
@@ -22,14 +19,7 @@
  * file does not import from src/.
  */
 
-const DEFAULT_PHONE = '+201009923040';
-
-const SOURCES: Record<string, string> = {
-  contact: 'نموذج التواصل',
-  quote: 'طلب عرض سعر',
-};
-
-/** Max characters kept per field. The message travels in a GET query string. */
+/** Max characters kept per field (order-hub validates the same limits). */
 const LIMITS = {
   name: 80,
   company: 80,
@@ -70,55 +60,6 @@ const clean = (value: unknown, max: number): string => {
   if (typeof value !== 'string') return '';
   const v = value.replace(/\s+/g, ' ').trim();
   return v.length > max ? `${v.slice(0, max)}…` : v;
-};
-
-/** wa.me link so the owner can open a chat with the customer in one tap. */
-const customerWhatsApp = (phone: string): string | null => {
-  const digits = phone.replace(/\D/g, '');
-  if (/^01[0125]\d{8}$/.test(digits)) return `https://wa.me/2${digits}`;
-  if (phone.startsWith('+') && /^[1-9]\d{9,14}$/.test(digits)) return `https://wa.me/${digits}`;
-  return null;
-};
-
-const buildMessage = (lead: Lead): string => {
-  const rows: [string, string][] = [
-    ['الاسم', lead.name],
-    ['الشركة', lead.company],
-    ['الهاتف', lead.phone],
-    ['البريد', lead.email],
-    ['المنتج', lead.product],
-    ['الكمية', lead.quantity],
-    ['المقاس/السماكة', lead.size],
-    ['الرسالة', lead.message],
-  ];
-  const lines = [`*طلب جديد من الموقع — ${SOURCES[lead.source] ?? 'نموذج الموقع'}*`, ''];
-  for (const [label, value] of rows) if (value) lines.push(`*${label}:* ${value}`);
-  const chat = customerWhatsApp(lead.phone);
-  if (chat) lines.push('', `مراسلة العميل: ${chat}`);
-  return lines.join('\n');
-};
-
-const sendWhatsApp = async (text: string): Promise<boolean> => {
-  const apikey = process.env.CALLMEBOT_APIKEY;
-  if (!apikey) {
-    console.error('[lead] CALLMEBOT_APIKEY is not set');
-    return false;
-  }
-  const url = new URL('https://api.callmebot.com/whatsapp.php');
-  url.searchParams.set('phone', process.env.CALLMEBOT_PHONE || DEFAULT_PHONE);
-  url.searchParams.set('text', text);
-  url.searchParams.set('apikey', apikey);
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(10_000) });
-    const body = await res.text();
-    // CallMeBot answers with an HTML/text page; errors can still come back as 200.
-    const ok = res.status === 200 && !/invalid|error|not (?:been )?(?:registered|activated)|wrong/i.test(body);
-    if (!ok) console.error('[lead] CallMeBot rejected the message', res.status, body.slice(0, 300));
-    return ok;
-  } catch (error) {
-    console.error('[lead] CallMeBot request failed', error);
-    return false;
-  }
 };
 
 const saveToSheet = async (lead: Lead): Promise<boolean> => {
@@ -214,11 +155,7 @@ export async function POST(request: Request): Promise<Response> {
 
   if (!lead.name || !lead.phone) return json(400, { ok: false, error: 'missing_fields' });
 
-  const [whatsapp, sheet, orderHub] = await Promise.all([
-    sendWhatsApp(buildMessage(lead)),
-    saveToSheet(lead),
-    sendToOrderHub(lead),
-  ]);
-  if (!whatsapp && !sheet && !orderHub) return json(502, { ok: false, error: 'delivery_failed' });
-  return json(200, { ok: true, whatsapp, sheet, orderHub });
+  const [sheet, orderHub] = await Promise.all([saveToSheet(lead), sendToOrderHub(lead)]);
+  if (!sheet && !orderHub) return json(502, { ok: false, error: 'delivery_failed' });
+  return json(200, { ok: true, sheet, orderHub });
 }

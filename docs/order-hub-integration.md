@@ -13,10 +13,9 @@ projects: change both sides together.
    ([api/lead.ts](../api/lead.ts)).
 3. `/api/lead` drops bots (hidden `website` honeypot), trims and shortens the
    fields, and sends the lead **in parallel** to:
-   - the owner's WhatsApp (CallMeBot),
    - the Google Sheet (SheetDB), if `SHEETDB_ENDPOINT` is set,
    - **order-hub**, if `ORDER_HUB_ENDPOINT` is set.
-4. The visitor sees success if any one of them accepted it. If all fail, the
+4. The visitor sees success if either accepted it. If both fail, the
    visitor is offered a prefilled WhatsApp message instead.
 
 order-hub is called only by the website's server, never by a browser, so it
@@ -116,6 +115,7 @@ token → `401`; without `phone` → `400`.
 1. Website change deployed (this repo); does nothing until the variables are set.
 2. Build the receiver and the "طلبات الموقع" section in order-hub.
 3. Set the variables for Preview, send a test lead from a preview deploy, check it in order-hub.
-4. Set them for Production. WhatsApp and the Sheet keep running alongside.
-5. Optional later: once order-hub has its own new-lead alert, turn off the
-   CallMeBot alert and SheetDB.
+4. Set them for Production. The Sheet keeps running alongside.
+
+The CallMeBot WhatsApp alert was removed on 2026-12-19: new leads are announced
+by order-hub's own notification bell.
