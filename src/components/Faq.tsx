@@ -2,7 +2,7 @@
 import React from 'react';
 import { ChevronDown, MessageCircle } from 'lucide-react';
 import SectionHeader from './SectionHeader';
-import { COMPANY_EMAIL, COMPANY_PHONE_DISPLAY, WHATSAPP_URL } from '@/constants/company';
+import { COMPANY_EMAIL, COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL, WHATSAPP_URL } from '@/constants/company';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const Faq = () => {
@@ -53,17 +53,23 @@ const Faq = () => {
           <ul className="space-y-2 pr-6 list-disc">
             <li>
               مكالمة هاتفية أو واتساب:{" "}
-              <span dir="ltr" className="text-primary font-bold">
+              <a href={COMPANY_PHONE_TEL} dir="ltr" className="text-primary font-bold underline underline-offset-4 decoration-primary/30 hover:decoration-primary">
                 {COMPANY_PHONE_DISPLAY}
-              </span>
+              </a>
             </li>
             <li>
               البريد الإلكتروني:{" "}
-              <span className="text-primary font-bold">
+              <a href={`mailto:${COMPANY_EMAIL}`} className="text-primary font-bold underline underline-offset-4 decoration-primary/30 hover:decoration-primary">
                 {COMPANY_EMAIL}
-              </span>
+              </a>
             </li>
-            <li>نموذج طلب عرض السعر في هذه الصفحة.</li>
+            <li>
+              أو املأ{" "}
+              <a href="#contact" className="text-primary font-bold underline underline-offset-4 decoration-primary/30 hover:decoration-primary">
+                نموذج طلب عرض السعر
+              </a>{" "}
+              أسفل هذه الصفحة.
+            </li>
           </ul>
         </div>
       ),

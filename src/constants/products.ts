@@ -1,5 +1,5 @@
 /** Neutral image shown if a product photo fails to load — never leave a broken tile. */
-export const PRODUCT_IMAGE_FALLBACK = "/images/hero.webp";
+export const PRODUCT_IMAGE_FALLBACK = "/placeholder.svg";
 
 export const PRODUCTS = [
   {
@@ -16,12 +16,12 @@ export const PRODUCTS = [
     specifications: [
       {
         name: "المادة",
-        value: "بلاستيك عالي الجودة ( خامه بيور ومخلوط حسب الطلب)",
+        value: "بلاستيك عالي الجودة: خامة بيور (بِكر) أو مخلوطة حسب الطلب",
       },
       {
-        name: "السُمك",
+        name: "السماكة",
         value:
-          "  نعمل وفق السماكات المناسبه لكل عميل حسب البراند و متوفر بسماكات مختلفة حسب الطلب ",
+          "نعمل بالسماكة المناسبة لكل عميل حسب البراند، ومتوفر بسماكات مختلفة حسب الطلب",
       },
       { name: "الحجم", value: "أحجام متعددة - حسب الطلب" },
       {
@@ -69,7 +69,7 @@ export const PRODUCTS = [
     specifications: [
       { name: "المادة", value: "قماش قطني 100%" },
       { name: "السعة", value: "10-15 كيلو" },
-      { name: "صديق للبيئة", value: "قابل للغسيل والإعادة الاستخدام" },
+      { name: "إعادة الاستخدام", value: "قابلة للغسيل وإعادة الاستخدام" },
       { name: "المقاسات", value: "متوسط وكبير" },
       { name: "الاستخدام المقترح", value: "التسوق اليومي وحمل المشتريات" },
     ],
@@ -86,7 +86,7 @@ export const PRODUCTS = [
     specifications: [
       { name: "المادة", value: "سلوفان شفاف" },
       { name: "الإغلاق", value: "شريط لاصق قوي" },
-      { name: "الاستخدام", value: "تغليف وحفظ المنتجات " },
+      { name: "الاستخدام", value: "تغليف وحفظ المنتجات" },
       { name: "الشفافية", value: "عالية الوضوح" },
       { name: "الاستخدام المقترح", value: "تغليف المنتجات الصغيرة والهدايا" },
     ],

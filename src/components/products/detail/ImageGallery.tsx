@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { ImageIcon, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface ImageGalleryProps {
@@ -46,23 +46,25 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
         {/* Navigation Arrows - Show only if multiple images */}
         {images.length > 1 && (
           <>
+            {/* RTL: "previous" sits on the right and "next" on the left, each pointing its way.
+                Hover-reveal only on large screens with a mouse; touch screens always see them. */}
             <Button
               variant="ghost"
               size="icon"
-              className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 hover:bg-white md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 text-foreground hover:bg-white lg:opacity-0 lg:group-hover:opacity-100 [@media(hover:none)]:opacity-100 focus-visible:opacity-100 transition-opacity"
               onClick={goToPrevious}
               aria-label="الصورة السابقة"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronRight className="h-4 w-4" />
             </Button>
             <Button
               variant="ghost"
               size="icon"
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 hover:bg-white md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
+              className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 text-foreground hover:bg-white lg:opacity-0 lg:group-hover:opacity-100 [@media(hover:none)]:opacity-100 focus-visible:opacity-100 transition-opacity"
               onClick={goToNext}
               aria-label="الصورة التالية"
             >
-              <ChevronRight className="h-4 w-4" />
+              <ChevronLeft className="h-4 w-4" />
             </Button>
           </>
         )}
@@ -75,7 +77,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
           className="absolute bottom-4 right-4 rounded-full bg-white/80 hover:bg-white text-foreground"
           aria-label="تكبير الصورة"
         >
-          <ImageIcon className="w-5 h-5" />
+          <ZoomIn className="w-5 h-5" />
         </Button>
       </div>
 

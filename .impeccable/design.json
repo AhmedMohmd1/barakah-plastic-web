@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T23:47:46Z",
+  "generatedAt": "2026-12-20T12:00:00Z",
   "title": "Design System: البركة بلاست (Baraka Plast)",
   "extensions": {
     "colorMeta": {
@@ -169,19 +169,34 @@
           "hsl(213 20% 95%)"
         ]
       },
+      "input": {
+        "role": "neutral",
+        "displayName": "Field Stroke",
+        "canonical": "hsl(213 15% 54%)",
+        "tonalRamp": [
+          "hsl(213 15% 15%)",
+          "hsl(213 15% 25%)",
+          "hsl(213 15% 35%)",
+          "hsl(213 15% 45%)",
+          "hsl(213 15% 55%)",
+          "hsl(213 15% 65%)",
+          "hsl(213 15% 80%)",
+          "hsl(213 15% 95%)"
+        ]
+      },
       "destructive": {
         "role": "neutral",
         "displayName": "Error Red",
-        "canonical": "hsl(0 84.2% 60.2%)",
+        "canonical": "hsl(0 72% 42%)",
         "tonalRamp": [
-          "hsl(0 84.2% 15%)",
-          "hsl(0 84.2% 25%)",
-          "hsl(0 84.2% 35%)",
-          "hsl(0 84.2% 45%)",
-          "hsl(0 84.2% 55%)",
-          "hsl(0 84.2% 65%)",
-          "hsl(0 84.2% 80%)",
-          "hsl(0 84.2% 95%)"
+          "hsl(0 72% 15%)",
+          "hsl(0 72% 25%)",
+          "hsl(0 72% 35%)",
+          "hsl(0 72% 45%)",
+          "hsl(0 72% 55%)",
+          "hsl(0 72% 65%)",
+          "hsl(0 72% 80%)",
+          "hsl(0 72% 95%)"
         ]
       },
       "success": {
@@ -360,7 +375,7 @@
       "refersTo": "input-field",
       "description": "White field, hairline stroke, 14px corners; blue focus ring.",
       "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">الاسم الكامل *</span><input class=\"ds-input\" placeholder=\"أدخل اسمك الكامل\" /></label>",
-      "css": ".ds-field { direction: rtl; display: grid; gap: 8px; width: 320px; } .ds-field-label { font: 400 14px/20px Tajawal, sans-serif; color: hsl(224 61% 15%); } .ds-input { height: 44px; padding: 8px 12px; border: 1px solid hsl(213 20% 88%); border-radius: 14px; background: #fff; color: hsl(224 61% 15%); font: 400 14px Tajawal, sans-serif; text-align: right; outline: none; transition: border-color 200ms, box-shadow 200ms; } .ds-input::placeholder { color: hsl(213 18% 40%); } .ds-input:focus { border-color: hsl(210 46% 43% / 0.5); box-shadow: 0 0 0 2px hsl(210 46% 43% / 0.3); }"
+      "css": ".ds-field { direction: rtl; display: grid; gap: 8px; width: 320px; } .ds-field-label { font: 400 14px/20px Tajawal, sans-serif; color: hsl(224 61% 15%); } .ds-input { height: 44px; padding: 8px 12px; border: 1px solid hsl(213 15% 54%); border-radius: 14px; background: #fff; color: hsl(224 61% 15%); font: 400 14px Tajawal, sans-serif; text-align: right; outline: none; transition: border-color 200ms, box-shadow 200ms; } .ds-input::placeholder { color: hsl(213 18% 40%); } .ds-input:focus { border-color: hsl(210 46% 43%); box-shadow: 0 0 0 2px hsl(210 46% 43% / 0.3); }"
     },
     {
       "name": "Navbar",

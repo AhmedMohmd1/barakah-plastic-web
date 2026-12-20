@@ -7,8 +7,7 @@ import { FormField } from '@/components/ui/form-field';
 import { useForm } from '@/hooks/useForm';
 import { PRODUCTS, PRODUCT_IMAGE_FALLBACK, PRODUCT_OTHER_OPTION } from "@/constants/products";
 import { LEAD_FORM_ENDPOINT } from "@/constants/contact";
-import { newLeadId, toastLeadFailed, type Lead } from "@/utils/lead";
-import { WHATSAPP_URL } from "@/constants/company";
+import { leadWhatsAppUrl, newLeadId, toastLeadFailed, type Lead } from "@/utils/lead";
 import { normalizePhone } from "@/utils/validation";
 
 interface RequestQuoteModalProps {
@@ -108,10 +107,18 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
     handleSubmit(e, { ...lead });
   };
 
-  const namedProduct = formData.product && formData.product !== PRODUCT_OTHER_OPTION ? formData.product : '';
-  const whatsappHref = `${WHATSAPP_URL}?text=${encodeURIComponent(
-    `مرحبًا، أريد عرض سعر${namedProduct ? ` لـ ${namedProduct}` : ''}`
-  )}`;
+  // Carries whatever the visitor has typed so far, so switching to WhatsApp loses nothing.
+  const whatsappHref = leadWhatsAppUrl({
+    source: 'quote',
+    name: formData.name,
+    company: formData.company,
+    phone: formData.phone,
+    email: formData.email,
+    product: formData.product,
+    quantity: formData.quantity,
+    size: formData.size,
+    message: formData.note,
+  });
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>

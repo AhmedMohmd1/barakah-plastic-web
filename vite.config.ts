@@ -5,6 +5,11 @@ import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode, isSsrBuild }) => ({
+  // The year is fixed at build time so the prerendered HTML and the client render agree
+  // (reading the clock during render breaks hydration when the year changes).
+  define: {
+    __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),
+  },
   server: {
     host: "::",
     port: 8080,

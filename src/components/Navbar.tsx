@@ -127,7 +127,7 @@ const Navbar = () => {
       {/* Backdrop — dismiss by tapping outside the panel */}
       <div
         className={cn(
-          "lg:hidden fixed inset-0 top-[var(--nav-h,4.5rem)] bg-primary/40 backdrop-blur-[1px] transition-opacity duration-300 z-40",
+          "lg:hidden fixed inset-0 top-[4.5rem] md:top-20 bg-primary/40 backdrop-blur-[1px] transition-opacity duration-300 z-40",
           isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
         )}
         aria-hidden="true"

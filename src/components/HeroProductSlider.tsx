@@ -92,7 +92,7 @@ const HeroProductSlider = () => {
           onTouchEnd={onTouchEnd}
         >
           <div
-            className="flex h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+            className="flex h-full transition-transform duration-700 ease-premium motion-reduce:transition-none"
             // RTL flex: slide 0 is on the right and the next one to its left, so the track moves right.
             style={{ transform: `translateX(${index * 100}%)` }}
             aria-live={running ? "off" : "polite"}
@@ -146,7 +146,7 @@ const HeroProductSlider = () => {
               onClick={() => go(i)}
               aria-label={`عرض ${slide.name}`}
               aria-current={i === index ? "true" : undefined}
-              className="group flex h-11 w-9 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="group flex h-11 w-11 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <span
                 className={`block h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${
@@ -158,23 +158,22 @@ const HeroProductSlider = () => {
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => setUserPaused((p) => !p)}
-          aria-label={
-            userPaused || !playing
-              ? "تشغيل العرض التلقائي"
-              : "إيقاف العرض التلقائي"
-          }
-          className="flex h-11 w-11 items-center justify-center rounded-full text-primary-light hover:bg-primary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          hidden={!playing}
-        >
-          {userPaused ? (
-            <Play className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <Pause className="h-4 w-4" aria-hidden="true" />
-          )}
-        </button>
+        {/* Only while autoplay is possible (not with reduced motion). Rendered conditionally:
+            a `hidden` attribute loses to the `.flex` utility. */}
+        {playing && (
+          <button
+            type="button"
+            onClick={() => setUserPaused((p) => !p)}
+            aria-label={userPaused ? "تشغيل العرض التلقائي" : "إيقاف العرض التلقائي"}
+            className="flex h-11 w-11 items-center justify-center rounded-full text-primary-light hover:bg-primary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            {userPaused ? (
+              <Play className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Pause className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        )}
       </div>
     </div>
   );

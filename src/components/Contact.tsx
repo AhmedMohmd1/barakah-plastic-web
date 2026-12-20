@@ -223,7 +223,7 @@ const Contact = () => {
                 ) : (
                   <span className="inline-flex items-center gap-2">
                     أرسل الطلب
-                    <Send className="h-4 w-4" />
+                    <Send className="h-4 w-4 -scale-x-100" aria-hidden="true" />
                   </span>
                 )}
               </button>

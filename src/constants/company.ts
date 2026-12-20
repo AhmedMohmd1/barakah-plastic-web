@@ -4,8 +4,16 @@
  */
 export const FOUNDED_YEAR = 2011;
 
-/** Full years in operation, computed so the claim never goes stale. */
-export const yearsInBusiness = (now: Date = new Date()) => now.getFullYear() - FOUNDED_YEAR;
+/**
+ * Year of the build (Vite `define`). Use this, never `new Date()`, in render output:
+ * the server and client renders must match. A new deploy refreshes it.
+ * The fallback only applies outside Vite (e.g. tsx scripts).
+ */
+export const BUILD_YEAR: number =
+  typeof __BUILD_YEAR__ !== 'undefined' ? __BUILD_YEAR__ : new Date().getFullYear();
+
+/** Full years in operation as of the build year. */
+export const yearsInBusiness = () => BUILD_YEAR - FOUNDED_YEAR;
 
 export const COMPANY_PHONE_DISPLAY = '01009923040';
 export const COMPANY_PHONE_TEL = 'tel:+201009923040';

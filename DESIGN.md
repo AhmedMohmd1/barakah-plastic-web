@@ -13,7 +13,8 @@ colors:
   muted: "hsl(213 30% 96%)"
   muted-foreground: "hsl(213 18% 40%)"
   border: "hsl(213 20% 88%)"
-  destructive: "hsl(0 84.2% 60.2%)"
+  input: "hsl(213 15% 54%)"
+  destructive: "hsl(0 72% 42%)"
   success: "hsl(142 72% 36%)"
 typography:
   display:
@@ -171,8 +172,9 @@ A navy-and-white industrial palette, kept calm by restraint, with one hot orange
 - **Paper White** (`background`, also `card` and `popover`): the page ground, cards, inputs and the navbar.
 - **Mist** (`muted`): the alternate section band (Products, FAQ), the contact form panel, and image placeholders.
 - **Slate Text** (`muted-foreground`): secondary reading text, such as intros, card descriptions, FAQ answers and form hints.
-- **Hairline** (`border`, also `input`): dividers, input strokes and the navbar's bottom rule after scroll. On navy, dividers are white at 15% opacity instead.
-- **Status:** `destructive` for form errors and `success` for success toasts. `--accent*` is a legacy alias of Press Blue; don't use it in new code. The `sidebar-*` tokens are shadcn leftovers and nothing uses them.
+- **Hairline** (`border`): dividers, card and outline-button borders, and the navbar's bottom rule after scroll. On navy, dividers are white at 15% opacity instead.
+- **Field Stroke** (`input`, #78889b): the 1px stroke of inputs, textareas and selects. It clears the 3:1 non-text contrast minimum on white (3.6:1) and on Mist (3.3:1); the paler Hairline does not, so never use `border-border` on a form control.
+- **Status:** `destructive` (#ba1e1e: 6.5:1 on white, 5.9:1 on Mist, so it is safe for small error text) for form errors and `success` for success toasts. `--accent*` is a legacy alias of Press Blue; don't use it in new code. The `sidebar-*` tokens are shadcn leftovers and nothing uses them.
 
 ### Named Rules
 **The One Orange Rule.** Logo Orange marks two things only: the quote-request action and the small print marks (triangle, crop marks, ink line). Never use it for backgrounds, section bands, icons, body text or secondary buttons. If an orange element is not a quote request and not a mark, it is wrong. The one existing exception is the footer phone number, which turns orange on hover against Night Navy.
@@ -205,7 +207,7 @@ A navy-and-white industrial palette, kept calm by restraint, with one hot orange
 ## Layout
 
 - **Container:** `.container-custom` centres content at a maximum of 1280px, with 16px side padding on mobile and 32px from md.
-- **Section rhythm:** `.section-padding` gives 96px top and bottom on mobile and 128px from md. Section headers sit 48px (64px at md) above their content.
+- **Section rhythm:** `.section-padding` gives 96px top and bottom on mobile and 128px from md. It is vertical only: the side gutter comes from `.container-custom`, so sections line up with the navbar, hero and footer. Section headers sit 48px (64px at md) above their content.
 - **Band order on the home page:** Hero (white), Products (Mist), FactoryProof (Navy Ink), HowItWorks (white), FAQ (Mist), Contact (white), Footer (Night Navy). White and Mist alternate, and the single navy band sits in the middle as the proof moment. Keep it to one navy band per page.
 - **Grids:** Hero is two columns from lg (text on the right, the product slider on the left). Products are 1, 2, then 3 columns with 24px column gaps and 48px row gaps, and a sixth navy tile completes the grid. FactoryProof stats are 2 columns, then 4 from lg, separated by hairlines. HowItWorks steps are 1, 2, then 5 columns. FAQ is a 1/3 header column beside a 2/3 list. Contact is a 2/5 info column beside a 3/5 form panel.
 - **Breakpoints:** Tailwind defaults (sm 640px, md 768px, lg 1024px, xl 1280px). The desktop nav and header CTA appear at lg. The mobile dock shows below md and the floating WhatsApp button from md.
@@ -251,7 +253,7 @@ Tactile and friendly: big pill targets, bold Tajawal labels and short colour tra
 The whole card is one link. It has a 4:3 photo with 16px corners on a white well (on a Mist band) that zooms to 1.04× over 500ms on hover, then a Cairo title, a two-line clamped description in Slate Text, and a Blue Ink "المواصفات والتفاصيل" link with an arrow. There is no border and no shadow. Photos are cropped from the bottom (`object-bottom`) because the source images have a printed title band at the top. On product pages below 640px, the other-products cards sit in one sideways swipe row (16rem cards, snapping) instead of a stacked list.
 
 ### Hero Product Slider
-The hero's visual is an auto-advancing slider of the five products (`HeroProductSlider`), not a static photo. Each slide is a 4:3 crop of the product's card image (from `public/images/slides/`) with 16px corners and the two orange crop marks, and the whole slide links to its product page. A white caption chip (pill, `shadow-sm`, Navy Ink bold label with a left arrow) names the product at the bottom right. Under the photo sit pill dots (active: a 28px navy bar; others: 6px navy at 25%) and a small pause/play button. It advances every 4.5s with a 700ms slide on the house easing, pauses on hover, focus, a hidden tab or the pause button, and swipes on touch (RTL: the next slide comes from the left). With reduced motion it does not autoplay and does not animate.
+The hero's visual is an auto-advancing slider of the five products (`HeroProductSlider`), not a static photo. Each slide is a 4:3 crop of the product's card image (from `public/images/slides/`) with 16px corners and the two orange crop marks, and the whole slide links to its product page. A white caption chip (pill, `shadow-sm`, Navy Ink bold label with a left arrow) names the product at the bottom right. Under the photo sit pill dots (active: a 28px navy bar; others: 6px navy at 25%), each in a 44px tap target, and a small pause/play button that is rendered only while autoplay is possible. It advances every 4.5s with a 700ms slide on the house easing (`ease-premium`), pauses on hover, focus, a hidden tab or the pause button, and swipes on touch (RTL: the next slide comes from the left). With reduced motion it does not autoplay and does not animate.
 
 ### Custom-Request Tile
 A Navy Ink tile with 16px corners and 32px padding that fills the sixth grid slot. It has a white-toned eyebrow, a title, a short line of copy and an orange CTA. It is the only navy card on a light band.
@@ -263,9 +265,9 @@ FactoryProof's facts are set as a definition list: a big Cairo numeral, a bold l
 On product pages, a Mist panel with 16px corners (20px padding, 24px from sm) under an `h2` "معلومات الطلب" with the orange triangle. It is a definition list of four rows (أقل كمية, مدة التنفيذ, الدفع, التصميم) separated by 10% navy hairlines: the label in Slate Text at regular weight, the value in bold Navy Ink. The spec list under it uses the same label/value emphasis. Values come only from `ORDER_TERMS` and each product's `minOrder`; a product without a confirmed minimum says "حسب المنتج، اسألنا".
 
 ### Inputs / Fields
-- **Style:** white fill, 1px Hairline stroke, 14px corners, 44px tall, with 14px Tajawal text. Labels sit above the field in Label style; required fields end with `*`.
-- **Focus:** the border shifts to Press Blue and a 2px Press Blue ring appears at 30%.
-- **Error:** the border turns `destructive`, with a short error line under the field (`role="alert"`), linked through `aria-describedby`.
+- **Style:** white fill, 1px Field Stroke, 14px corners, 44px tall, with 14px Tajawal text. Labels sit above the field in Label style; required fields end with `*`.
+- **Focus:** the border shifts to Press Blue and a 2px Press Blue ring appears at 30%, with no offset.
+- **Error:** the border turns `destructive` (driven by `aria-invalid="true"` on `.modern-input`) and stays red while the field is focused, with a short error line under the field (`role="alert"`), linked through `aria-describedby`.
 - **Layout:** the contact form sits in a Mist panel with 16px corners (24px padding, 40px at md), in two columns from md. The quote dialog is a white 16px-corner dialog, at most 32rem wide, with an eyebrow and a Cairo title.
 
 ### Navigation

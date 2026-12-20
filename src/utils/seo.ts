@@ -47,7 +47,7 @@ export const homeJsonLd = () => ({
       description: HOME_DESCRIPTION,
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/logo.png`,
-      image: [`${SITE_URL}/og-image.jpg`, `${SITE_URL}/images/hero.webp`],
+      image: [`${SITE_URL}/og-image.jpg`],
       foundingDate: String(FOUNDED_YEAR),
       telephone: PHONE_INTL,
       email: COMPANY_EMAIL,

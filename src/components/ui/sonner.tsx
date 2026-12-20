@@ -5,6 +5,8 @@ type ToasterProps = React.ComponentProps<typeof Sonner>
 const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
+      // Top: at the bottom, toasts covered the quote modal's submit button and the mobile dock.
+      position="top-center"
       theme="light"
       containerAriaLabel="الإشعارات"
       dir="rtl"
