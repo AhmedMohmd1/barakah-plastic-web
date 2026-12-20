@@ -17,11 +17,11 @@
   }
 
   :root {
-    /* ---- Neutral ramp (single source of truth) ----
-       Redesigned to "Industrial Precision Grid" — Navy Trust palette.
-       navy  #0f1b3d  →  --primary
-       mid   #1e3a5f  →  --primary-light
-       blue  #3b6fa0  →  --secondary (accent, was orange)
+    /* ---- Colour tokens (single source of truth; DESIGN.md "The Print Shop Floor") ----
+       navy  #0f1b3d  →  --primary (also the text colour)
+       mid   #1e3a5f  →  --primary-light / --secondary-ink
+       blue  #3b6fa0  →  --secondary (Press Blue accent)
+       orange #f47a00 →  --cta (quote action and print marks only)
        paper #ffffff  →  --background (white base; --muted is the alternate band) */
     --background: 0 0% 100%;
     --foreground: 224 61% 15%;   /* #0f1b3d navy ink */
@@ -100,9 +100,10 @@
     @apply container mx-auto max-w-screen-xl px-4 md:px-8;
   }
   
-  /* Arabic script needs looser leading than Latin — keep headings at leading-snug minimum */
-  .heading-1 {
-    @apply font-cairo font-bold leading-snug text-4xl md:text-5xl;
+  /* Arabic script needs looser leading than Latin: headings never go below 1.25.
+     The leading is restated at each size because the md:text-5xl token carries its own. */
+  .display {
+    @apply font-cairo font-extrabold text-4xl leading-[1.25] md:text-5xl md:leading-[1.25] lg:text-[2.75rem] xl:text-[3.15rem];
   }
 
   .heading-2 {
@@ -113,10 +114,6 @@
     @apply font-cairo font-semibold leading-snug text-2xl md:text-3xl;
   }
   
-  .card-shadow {
-    @apply shadow-md hover:shadow-xl transition-shadow duration-300;
-  }
-
   .modern-input {
     @apply bg-card border border-input rounded-xl px-4 py-3 focus:ring-2 focus:ring-secondary/30 focus:ring-offset-0 focus:border-secondary outline-none transition-all duration-200 w-full;
   }
@@ -133,7 +130,7 @@
      The orange triangle is the arrow from the logo; it marks every section the same way.
      Tracking stays narrow: wide letter-spacing breaks Arabic's connected script. */
   .eyebrow {
-    @apply mb-3 inline-flex items-center gap-2 text-sm font-semibold text-secondary-ink;
+    @apply mb-3 inline-flex items-center gap-2 text-sm font-bold text-secondary-ink;
   }
   .eyebrow::before,
   .tri-mark::before {
@@ -164,46 +161,14 @@
   .btn-outline-light {
     @apply border border-white/30 text-white hover:border-white hover:bg-white/10 focus-visible:ring-white focus-visible:ring-offset-primary;
   }
+  /* Compact size for the header: 44px tall (still a full touch target), smaller type. */
+  .btn-sm {
+    @apply min-h-11 px-5 text-sm;
+  }
 
   .ltr {
     direction: ltr;
     text-align: left;
-  }
-
-  /* Desktop nav links: underline slides in from center on hover */
-  .nav-link-underline {
-    position: relative;
-  }
-  .nav-link-underline::after {
-    content: '';
-    position: absolute;
-    bottom: 0.25rem;
-    right: 0.75rem;
-    left: 0.75rem;
-    height: 2px;
-    border-radius: 9999px;
-    background: hsl(var(--secondary));
-    transform: scaleX(0);
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .nav-link-underline:hover::after,
-  .nav-link-underline:focus-visible::after {
-    transform: scaleX(1);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .nav-link-underline::after {
-      transition: none;
-    }
-  }
-
-  /* Brand motif: white radial-dot texture over navy gradient panels (Hero, CTA banners).
-     Caller sets opacity (e.g. opacity-[0.04]) on the same element. */
-  .dot-pattern-overlay {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0);
-    background-size: 24px 24px;
-    pointer-events: none;
   }
 
   /* Scroll-triggered animation base */
@@ -229,60 +194,29 @@
 }
 
 /* Mount animations — above-the-fold entrance only (Hero), distinct from .scroll-animate */
-@keyframes mountFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
 @keyframes mountFadeInUp {
   from { transform: translateY(30px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
-}
-
-.mount-fade-in {
-  animation: mountFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .mount-fade-in-up {
   animation: mountFadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.mount-delay-200 { animation-delay: 0.2s; opacity: 0; }
-.mount-delay-300 { animation-delay: 0.3s; opacity: 0; }
-.mount-delay-500 { animation-delay: 0.5s; opacity: 0; }
-
 @media (prefers-reduced-motion: reduce) {
-  .mount-fade-in,
   .mount-fade-in-up {
     animation: none;
     opacity: 1;
     transform: none;
   }
-  .mount-delay-200,
-  .mount-delay-300,
-  .mount-delay-500 {
-    opacity: 1;
-  }
 }
 
-/* Signature motion: "the stamp" — the client's mark is pressed onto the bag */
-@keyframes stampPress {
-  0% { opacity: 0; transform: scale(1.6) rotate(-14deg); }
-  60% { opacity: 1; transform: scale(0.94) rotate(-8deg); }
-  100% { opacity: 1; transform: scale(1) rotate(-8deg); }
-}
-@keyframes stampRipple {
-  0% { opacity: 0.6; transform: scale(0.9); }
-  100% { opacity: 0; transform: scale(1.5); }
-}
+/* Signature motion: the orange ink line under the hero headline is drawn in from the right. */
 @keyframes inkLine {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
-.stamp-press { animation: stampPress 700ms cubic-bezier(.2,.8,.2,1) 900ms both; }
-.stamp-ripple { animation: stampRipple 900ms ease-out 1450ms both; }
 .ink-line { transform-origin: right; animation: inkLine 900ms cubic-bezier(.2,.8,.2,1) 300ms both; }
 @media (prefers-reduced-motion: reduce) {
-  .stamp-press, .stamp-ripple, .ink-line { animation: none; }
-  .stamp-ripple { opacity: 0; }
+  .ink-line { animation: none; }
 }

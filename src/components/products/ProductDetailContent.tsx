@@ -1,9 +1,10 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useCallback } from 'react';
 import { MessageCircle } from 'lucide-react';
 import ImageGallery from './detail/ImageGallery';
 import ProductInfo from './detail/ProductInfo';
 import ProductSpecifications from './detail/ProductSpecifications';
+import ImageLightbox from './detail/ImageLightbox';
 import OrderFacts from './detail/OrderFacts';
 import ProductCardLink from './ProductCardLink';
 import SectionHeader from '@/components/SectionHeader';
@@ -13,7 +14,7 @@ import { WHATSAPP_URL } from '@/constants/company';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { useProductQuote } from '@/hooks/useProductQuote';
 import { getProductById, getProductImages, getProductSpecs } from '@/utils/productUtils';
-import { PRODUCTS } from '@/constants/products';
+import { PRODUCTS, PRODUCT_IMAGE_ALTS } from '@/constants/products';
 
 // Claims already made elsewhere on the site; never add numbers the owner hasn't confirmed.
 const TRUST_POINTS = ['طباعة شعارك داخل المصنع', 'مقاس وسماكة حسب طلبك', 'توصيل لكل المحافظات'] as const;
@@ -33,24 +34,12 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
     closeQuoteModal,
   } = useProductQuote();
 
-  // Close the zoomed image with Escape.
-  useEffect(() => {
-    if (!zoomedImage) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setZoomedImage(null); };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [zoomedImage]);
+  const closeZoom = useCallback(() => setZoomedImage(null), []);
 
   const product = getProductById(PRODUCTS, productId);
 
-  if (!product) {
-    return (
-      <div className="text-center py-12">
-        <h2 className="text-2xl font-bold text-primary mb-4">المنتج غير موجود</h2>
-        <p className="text-muted-foreground">عذراً، لم نتمكن من العثور على المنتج المطلوب.</p>
-      </div>
-    );
-  }
+  // ProductDetails shows the not-found page before rendering this, so this is only a guard.
+  if (!product) return null;
 
   const images = getProductImages(product);
   const related = PRODUCTS.filter((p) => p.id !== product.id);
@@ -106,7 +95,7 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
                 اسأل على واتساب
               </a>
             </div>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-primary-light">
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-primary-light">
               {TRUST_POINTS.map((point) => (
                 <li key={point} className="tri-mark">{point}</li>
               ))}
@@ -117,7 +106,7 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
 
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="mt-24 border-t border-border pt-16">
-          <SectionHeader eyebrow="منتجات أخرى" title={<span id="related-heading">من نفس المصنع</span>} className="!mb-10" animate={false} />
+          <SectionHeader eyebrow="منتجات أخرى" title={<span id="related-heading">من المصنع نفسه</span>} className="!mb-10" animate={false} />
           {/* Phones: one sideways swipe row (bleeds to the screen edge) instead of four stacked cards. */}
           <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
             {related.map((p) => (
@@ -130,19 +119,7 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
       )}
 
       {zoomedImage && (
-        <div
-          className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4 cursor-zoom-out"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${product.name} — صورة مكبرة`}
-          onClick={() => setZoomedImage(null)}
-        >
-          <img
-            src={zoomedImage}
-            alt={`${product.name} — صورة مكبرة`}
-            className="max-w-full max-h-full object-contain"
-          />
-        </div>
+        <ImageLightbox src={zoomedImage} alt={PRODUCT_IMAGE_ALTS[zoomedImage] ?? `${product.name}: صورة مكبرة`} onClose={closeZoom} />
       )}
 
       {/* Mobile dock on this page requests a quote for THIS product instead of leaving the page. */}

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, MessageCircle, Phone } from 'lucide-react';
+import { COMPANY_PHONE_TEL, WHATSAPP_URL } from '@/constants/company';
 import { cn } from '@/lib/utils';
 import RequestQuoteModal from './LazyRequestQuoteModal';
 import { useThrottle } from '@/hooks/useDebounce';
@@ -92,7 +93,7 @@ const Navbar = () => {
                   key={item.id}
                   href={sectionHref(item.id)}
                   onClick={onNavClick(item.id)}
-                  className={cn("group inline-flex min-h-11 items-center font-semibold text-[0.95rem] text-primary hover:text-secondary-ink transition-colors rounded", focusRing)}
+                  className={cn("group inline-flex min-h-11 items-center font-bold text-[0.95rem] text-primary hover:text-secondary-ink transition-colors rounded", focusRing)}
                 >
                   {/* Underline grows from the reading start (right, RTL) on hover/focus. */}
                   <span className="relative py-1 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-secondary after:origin-right after:scale-x-0 after:transition-transform after:duration-300 after:ease-out group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:after:transition-none">
@@ -103,24 +104,25 @@ const Navbar = () => {
             </nav>
           </div>
 
-          <div className="hidden lg:block">
-            <button type="button" onClick={openQuoteModal} className="btn-cta !min-h-11 !px-6">
+          <div className="flex items-center gap-2">
+            {/* From md the quote action is always in the header (the mobile dock covers phones). */}
+            <button type="button" onClick={openQuoteModal} className="btn-cta btn-sm hidden md:inline-flex lg:min-h-11 lg:px-6 lg:text-base">
               أطلب عرض سعر
             </button>
-          </div>
 
-          {/* Mobile menu button */}
-          <button
-            ref={menuButtonRef}
-            type="button"
-            className={cn("lg:hidden text-primary p-2.5 rounded-lg hover:bg-primary/5 transition-colors", focusRing)}
-            onClick={toggleMenu}
-            aria-label={isOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
-            aria-expanded={isOpen}
-            aria-controls="mobile-nav-panel"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+            {/* Mobile menu button */}
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className={cn("lg:hidden text-primary p-2.5 rounded-lg hover:bg-primary/5 transition-colors", focusRing)}
+              onClick={toggleMenu}
+              aria-label={isOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
+              aria-expanded={isOpen}
+              aria-controls="mobile-nav-panel"
+            >
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -143,12 +145,12 @@ const Navbar = () => {
           isOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0 overflow-hidden pointer-events-none"
         )}
       >
-        <div className="py-4 px-6 flex flex-col space-y-1">
+        <div className="container-custom py-4 flex flex-col space-y-1">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
               href={sectionHref(item.id)}
-              className={cn("font-medium text-foreground/80 hover:text-primary py-3 px-4 rounded-xl hover:bg-primary/5 transition-colors", focusRing)}
+              className={cn("-mx-3 px-3 py-3 text-lg font-bold text-primary rounded-xl hover:bg-primary/5 transition-colors", focusRing)}
               onClick={onNavClick(item.id)}
             >
               {item.label}
@@ -158,6 +160,16 @@ const Navbar = () => {
             <button type="button" onClick={() => { openQuoteModal(); closeMenu(); }} className="btn-cta w-full">
               أطلب عرض سعر
             </button>
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-outline px-4">
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                واتساب
+              </a>
+              <a href={COMPANY_PHONE_TEL} className="btn-outline px-4">
+                <Phone className="h-5 w-5" aria-hidden="true" />
+                اتصل بنا
+              </a>
+            </div>
           </div>
         </div>
       </div>

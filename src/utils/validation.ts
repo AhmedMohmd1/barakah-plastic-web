@@ -18,7 +18,7 @@ export const normalizeDigits = (value: string): string =>
     .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
 
 const PHONE_FORMAT_ERROR =
-  'رقم الهاتف غير صحيح — اكتب رقم موبايل (مثال: 01012345678) أو رقمًا أرضيًا بكود المحافظة';
+  'اكتب رقم موبايل من 11 رقمًا (مثل 01012345678) أو رقمًا أرضيًا بكود المحافظة.';
 
 type ParsedPhone = { ok: true; canonical: string } | { ok: false; error: string };
 

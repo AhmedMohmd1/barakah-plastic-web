@@ -162,7 +162,7 @@ A navy-and-white industrial palette, kept calm by restraint, with one hot orange
 - **Night Navy** (`primary-dark`): the footer ground, one step deeper than the FactoryProof band so the page ends on its darkest note.
 
 ### Secondary
-- **Press Blue** (`secondary`): the accent blue for icons, borders, focus rings (`ring`), the selection tint and the contact-info icon chips (at 10% opacity). It is too light for small text on white (it passes AA only for large text, icons and borders).
+- **Press Blue** (`secondary`): the accent blue for icons, borders, focus rings (`ring`), the selection tint and the contact-info icon chips (at 10% opacity). It measures 5.4:1 on white and 4.9:1 on Mist, so it does pass AA for text; the house style still keeps small text in Blue Ink (see the Blue Ink Rule).
 - **Blue Ink** (`secondary-ink`): the AA-safe blue for small text on light grounds: eyebrows, "المواصفات والتفاصيل" card links, step numbers, and link hover colour. It has the same value as Harbour Navy, but its role is "blue text", so use this token name for text.
 
 ### Tertiary
@@ -181,7 +181,7 @@ A navy-and-white industrial palette, kept calm by restraint, with one hot orange
 
 **The Navy Text Rule.** Text on orange is always Navy Ink. Text on navy is white, with white at 70–75% opacity for secondary copy.
 
-**The Blue Ink Rule.** Any blue text under 18px uses `secondary-ink`. Raw `secondary` is for large text, icons, borders and rings only.
+**The Blue Ink Rule.** Any blue text under 18px uses `secondary-ink`. This is a house choice, not a contrast fix: Press Blue passes AA (5.4:1 on white, 4.9:1 on Mist), but at small sizes it reads lighter than the navy around it, and Blue Ink keeps small blue text reading as ink. Raw `secondary` is for large text, icons, borders and rings.
 
 ## Typography
 
@@ -191,13 +191,13 @@ A navy-and-white industrial palette, kept calm by restraint, with one hot orange
 **Character:** Cairo is geometric and sturdy, good for confident headlines and big factory numbers. Tajawal is lighter and very readable for Arabic body text. The pairing feels practical rather than stylish.
 
 ### Hierarchy
-- **Display** (Cairo 800, 2.25rem on mobile, 3rem at md, 3.15rem at lg; line-height 1.25): the hero H1 only. It is Navy Ink, and the second line carries the orange ink underline.
+- **Display** (`.display`: Cairo 800, 2.25rem on mobile, 3rem at md, 2.75rem at lg where the hero has two columns, 3.15rem at xl; line-height 1.25 at every size): the hero H1 only. It is Navy Ink, and the second line carries the orange ink underline.
 - **Headline** (Cairo 700, 1.875rem on mobile, 2.75rem at md; line-height 1.35, balanced wrapping): every section H2 (`.heading-2`), and the H1 on product pages.
 - **Numeral** (Cairo 800, 3rem on mobile, 3.75rem at md; line-height 1): the FactoryProof stats. Wrap numbers like "5+" in an inline `dir="ltr"` span so they keep their order.
 - **Title** (Cairo 700, 1.25rem): product-card names, step titles, reason titles and FAQ questions (1.125rem). Contact sub-headings use `.heading-3` (Cairo 600, 1.5rem, 1.875rem at md).
 - **Body Large** (Tajawal 400, 1.125–1.25rem, line-height 1.625): section intros and the hero lead, in Slate Text, at most about 42rem wide.
 - **Body** (Tajawal 400, 1rem, line-height 1.625): descriptions, FAQ answers and form copy.
-- **Label** (Tajawal 700, 0.875rem): eyebrows, proof lists, card links and form labels. Do not add letter-spacing and do not uppercase: tracking breaks Arabic's connected script.
+- **Label** (Tajawal 700, 0.875rem, normal leading): eyebrows, proof lists, card links and form labels (`ui/label.tsx` and the Contact form's labels). Do not add letter-spacing and do not uppercase: tracking breaks Arabic's connected script.
 
 ### Named Rules
 **The Arabic Leading Rule.** Arabic needs looser leading than Latin. Headings never go tighter than 1.25 line-height (`leading-snug` or looser), and body text stays at 1.625.
@@ -209,9 +209,9 @@ A navy-and-white industrial palette, kept calm by restraint, with one hot orange
 - **Container:** `.container-custom` centres content at a maximum of 1280px, with 16px side padding on mobile and 32px from md.
 - **Section rhythm:** `.section-padding` gives 96px top and bottom on mobile and 128px from md. It is vertical only: the side gutter comes from `.container-custom`, so sections line up with the navbar, hero and footer. Section headers sit 48px (64px at md) above their content.
 - **Band order on the home page:** Hero (white), Products (Mist), FactoryProof (Navy Ink), HowItWorks (white), FAQ (Mist), Contact (white), Footer (Night Navy). White and Mist alternate, and the single navy band sits in the middle as the proof moment. Keep it to one navy band per page.
-- **Grids:** Hero is two columns from lg (text on the right, the product slider on the left). Products are 1, 2, then 3 columns with 24px column gaps and 48px row gaps, and a sixth navy tile completes the grid. FactoryProof stats are 2 columns, then 4 from lg, separated by hairlines. HowItWorks steps are 1, 2, then 5 columns. FAQ is a 1/3 header column beside a 2/3 list. Contact is a 2/5 info column beside a 3/5 form panel.
-- **Breakpoints:** Tailwind defaults (sm 640px, md 768px, lg 1024px, xl 1280px). The desktop nav and header CTA appear at lg. The mobile dock shows below md and the floating WhatsApp button from md.
-- **Mobile chrome:** the sticky navbar is 72px tall (80px at md), and anchors scroll with 88px padding so headings clear it. The fixed bottom dock adds 64px plus the safe-area inset, so pages need bottom padding of about 112px on mobile.
+- **Grids:** Hero is two columns from lg (text on the right, slightly wider at 1.1fr, and the product slider on the left). Products are 1, 2, then 3 columns with 24px column gaps and 48px row gaps, and a sixth navy tile completes the grid. FactoryProof stats are 2 columns, then 4 from lg, separated by hairlines. HowItWorks steps are 1, 2, then 5 columns. FAQ is a 1/3 header column beside a 2/3 list. Contact is a 2/5 info column beside a 3/5 form panel.
+- **Breakpoints:** Tailwind defaults (sm 640px, md 768px, lg 1024px, xl 1280px). The desktop nav appears at lg; the header quote CTA appears from md (compact `.btn-sm` until lg), so tablets, which have no dock, always have one. The mobile dock shows below md and the floating WhatsApp button from md.
+- **Mobile chrome:** the sticky navbar is 72px tall (80px at md), and anchors scroll with 88px padding so headings clear it. The fixed bottom dock adds 64px plus the safe-area inset. The footer owns that clearance (96px plus the safe area below md), so the navy runs to the bottom and nothing is covered; pages don't pad for the dock themselves. From md the copyright row keeps 80px clear at its end for the floating WhatsApp button.
 - **RTL:** use logical spacing (`ps`/`pe`, `border-s`). Arrows that mean "forward" point left (`ArrowLeft`) and move left on hover. Phone numbers and Latin numbers use `dir="ltr"` spans inside RTL text.
 
 ## Elevation & Depth
@@ -240,7 +240,7 @@ The shapes are soft and friendly, with one round shape for actions and one gentl
 
 ### Buttons
 Tactile and friendly: big pill targets, bold Tajawal labels and short colour transitions.
-- **Shape:** full pill, at least 48px tall (44px in the navbar), 28px side padding, with an icon gap of 8px.
+- **Shape:** full pill, at least 48px tall, 28px side padding, with an icon gap of 8px. `.btn-sm` is the compact size for the header: 44px tall, 20px side padding, 14px type.
 - **Quote CTA (`.btn-cta`):** Logo Orange fill with Navy Ink text. Use it for "أطلب عرض سعر" and its variants only. A trailing left arrow slides 4px left on hover.
 - **Outline (`.btn-outline`):** transparent, with a navy border at 25% and navy text. On hover the border goes solid and a 5% navy tint appears. Use it for secondary actions such as "تصفح المنتجات" and WhatsApp.
 - **Outline on navy (`.btn-outline-light`):** a white border at 30% with white text, and a 10% white tint on hover.
@@ -268,13 +268,21 @@ On product pages, a Mist panel with 16px corners (20px padding, 24px from sm) un
 - **Style:** white fill, 1px Field Stroke, 14px corners, 44px tall, with 14px Tajawal text. Labels sit above the field in Label style; required fields end with `*`.
 - **Focus:** the border shifts to Press Blue and a 2px Press Blue ring appears at 30%, with no offset.
 - **Error:** the border turns `destructive` (driven by `aria-invalid="true"` on `.modern-input`) and stays red while the field is focused, with a short error line under the field (`role="alert"`), linked through `aria-describedby`.
-- **Layout:** the contact form sits in a Mist panel with 16px corners (24px padding, 40px at md), in two columns from md. The quote dialog is a white 16px-corner dialog, at most 32rem wide, with an eyebrow and a Cairo title.
+- **Labels and hints:** both lead forms use the same labels from `src/constants/leadForm.ts`. Optional fields say «(اختياري)» in the label, never only in the placeholder; required fields end with a visual `*` hidden from screen readers, and each form opens with «الحقول المعلَّمة بـ * مطلوبة.». Placeholders give an example of the format, never a repeat of the label.
+- **Select:** the Contact form's native select matches the inputs (44px, Field Stroke) with a chevron at the end and Slate Text until a product is chosen. The quote dialog uses the Radix Select, which stays out of the home page's initial bundle.
+- **Layout:** the contact form sits in a Mist panel with 16px corners (24px padding, 40px at md), in two columns from md. The quote dialog is a white 16px-corner dialog, at most 32rem wide, with an eyebrow and a Cairo title; its submit row is sticky at the bottom with a hairline above it, so the action stays in reach on phones. Dialog overlays are Navy Ink at 70%, not black.
 
 ### Navigation
 - **Desktop:** a white sticky bar with the logo on the right, five links (Tajawal 700, about 15px, Navy Ink, hover to Blue Ink), and an orange quote CTA on the left. A hairline and `shadow-sm` appear after scroll.
-- **Mobile:** a menu button opens a white panel under the bar with a 40% navy backdrop, large tappable links with 12px corners, and a full-width orange CTA. Esc closes it, and focus moves into it and returns afterwards.
+- **Mobile:** a menu button opens a white panel under the bar with a 40% navy backdrop, large tappable links (Tajawal 700, 18px, Navy Ink, aligned to the page gutter) with 12px corners, a full-width orange CTA, and a row of two outline buttons for WhatsApp and a phone call. Esc closes it, and focus moves into it and returns afterwards.
 - **Bottom dock (mobile):** white at 95% with a backdrop blur, four items (navy at 80%) around a raised 56px orange circle with a white 4px ring. That circle is the quote action.
 - **Floating WhatsApp (desktop):** a 56px Navy Ink circle with a white ring, at bottom left. It is deliberately navy, not WhatsApp green.
+
+### Image Lightbox
+Tapping the zoom button on a product photo opens it full screen on Navy Ink at 90%, with a 44px white close button at the top left. Focus moves to the close button and returns to the zoom button; Escape, a tap anywhere or the button closes it, and the page behind does not scroll. Gallery photos carry descriptive alt text from `PRODUCT_IMAGE_ALTS` (describe the bag, not the client); card images are decorative (`alt=""`) because the card's heading names them.
+
+### Not-found and Error States
+The 404 page and the product-not-found page start at the right like any section (never centred): an eyebrow, a Headline, a Body Large line, and three actions (the orange quote CTA, which opens the page's own quote dialog, then outline buttons for browsing products and WhatsApp). The error fallback offers «إعادة المحاولة» and WhatsApp as outline buttons, so it is never a dead end.
 
 ### FAQ
 Native `<details>` rows divided by navy hairlines at 15%. The question is a Cairo title and the chevron rotates 180° when open. The answer is Slate Text with end padding.
@@ -301,6 +309,6 @@ A Night Navy ground. The logo sits on a white 12px-corner plate so it stays legi
 - **Don't** letter-space or uppercase Arabic labels.
 - **Don't** use `font-medium` or `font-semibold` on Tajawal and expect a different weight; only 400 and 700 are loaded.
 - **Don't** centre section headings or put the hero text on the left. Text starts at the right.
-- **Don't** set small text in raw `secondary` (Press Blue) on white; it fails AA.
+- **Don't** set small text in raw `secondary` (Press Blue); use `secondary-ink` (the Blue Ink Rule).
 - **Don't** invent proof (numbers, certifications, testimonials, client logos) to fill a layout.
 - **Don't** use raw Tailwind palette colours (`gray-*`, `blue-*`). Use the tokens above.

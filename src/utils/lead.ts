@@ -51,10 +51,10 @@ export const leadWhatsAppUrl = (lead: Lead): string => {
     ['المنتج', lead.product],
     ['الكمية', lead.quantity],
     ['المقاس/السماكة', lead.size],
-    ['الرسالة', lead.message],
+    ['تفاصيل', lead.message],
   ];
   const text = [
-    lead.source === 'quote' ? 'مرحبًا، أريد عرض سعر:' : 'مرحبًا، لدي استفسار:',
+    'مرحبًا، أريد عرض سعر:',
     ...rows.filter(([, value]) => value?.trim()).map(([label, value]) => `${label}: ${value!.trim()}`),
   ].join('\n');
   return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
@@ -65,7 +65,7 @@ export const toastLeadFailed = (message: string, lead: Lead) => {
   toast.error(message, {
     duration: 20000,
     action: {
-      label: 'أرسل عبر واتساب',
+      label: 'أرسله على واتساب',
       onClick: () => window.open(leadWhatsAppUrl(lead), '_blank', 'noopener,noreferrer'),
     },
   });

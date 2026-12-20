@@ -16,11 +16,11 @@ const Hero = () => {
 
   return (
     <section id="hero" className="bg-background pt-10 pb-20 md:pt-16 md:pb-28">
-      <div className="container-custom grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="container-custom grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div className="mount-fade-in-up">
-          <span className="eyebrow">مصنع شُنط وطباعة · قليوب</span>
+          <span className="eyebrow">مصنع شنط وأكياس وطباعة · قليوب</span>
 
-          <h1 className="font-cairo font-extrabold text-primary leading-[1.25] text-balance text-4xl md:text-5xl lg:text-[2.5rem] xl:text-[3.15rem] mb-6">
+          <h1 className="display text-primary text-balance mb-6">
             كل شنطة بتخرج من محلك
             <br />
             <span className="relative inline-block">
@@ -33,12 +33,12 @@ const Hero = () => {
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground max-w-xl mb-9 leading-relaxed">
-            نصنع ونطبع الشُنط البلاستيك والقماش والسوفت بشعارك، مباشرة من
+            نصنع ونطبع الشنط البلاستيك والقماش والسوفت بشعارك، مباشرة من
             مصنعنا. واستلم طلبك في أي محافظة خلال 7 إلى 10
             أيام من اعتماد التصميم.
           </p>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <button
               type="button"
               onClick={requestQuote}
@@ -59,7 +59,7 @@ const Hero = () => {
             </button>
           </div>
 
-          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-border pt-6 text-sm font-semibold text-primary-light">
+          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-border pt-6 text-sm font-bold text-primary-light">
             {PROOF.map((item) => (
               <li key={item} className="tri-mark">
                 {item}

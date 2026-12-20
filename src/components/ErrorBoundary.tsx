@@ -1,7 +1,7 @@
 
 import React, { Component, ErrorInfo, ReactNode } from 'react';
-import { Button } from '@/components/ui/button';
-import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { AlertTriangle, MessageCircle, RefreshCw } from 'lucide-react';
+import { WHATSAPP_URL } from '@/constants/company';
 
 interface Props {
   children: ReactNode;
@@ -41,18 +41,25 @@ class ErrorBoundary extends Component<Props, State> {
         <div className="min-h-[400px] flex items-center justify-center p-8">
           <div className="text-center space-y-4 max-w-md">
             <div className="mx-auto w-16 h-16 bg-destructive/10 rounded-full flex items-center justify-center">
-              <AlertTriangle className="w-8 h-8 text-destructive" />
+              <AlertTriangle className="w-8 h-8 text-destructive" aria-hidden="true" />
             </div>
             <div className="space-y-2">
-              <h3 className="text-lg font-semibold">حدث خطأ غير متوقع</h3>
+              <h3 className="font-cairo text-xl font-bold text-primary">حدث خطأ غير متوقع</h3>
               <p className="text-muted-foreground">
-                عذراً، حدث خطأ أثناء تحميل هذا القسم. يرجى المحاولة مرة أخرى.
+                تعذّر عرض هذا الجزء. أعد المحاولة، أو راسلنا على واتساب لنرسل لك التفاصيل.
               </p>
             </div>
-            <Button onClick={this.handleReset} className="gap-2">
-              <RefreshCw className="w-4 h-4" />
-              إعادة المحاولة
-            </Button>
+            {/* Never a dead end: the WhatsApp route works even when this part of the page doesn't. */}
+            <div className="flex flex-col justify-center gap-3 sm:flex-row">
+              <button type="button" onClick={this.handleReset} className="btn-outline">
+                <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                إعادة المحاولة
+              </button>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-outline">
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                راسلنا على واتساب
+              </a>
+            </div>
           </div>
         </div>
       );

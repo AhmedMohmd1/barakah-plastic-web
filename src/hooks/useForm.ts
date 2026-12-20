@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { ValidationError, validateField, FieldRule } from '@/utils/validation';
 import { FormData, submitForm } from '@/utils/formUtils';
+import { LEAD_MESSAGES } from '@/constants/leadForm';
 
 interface UseFormOptions {
   initialData: FormData;
@@ -101,7 +102,7 @@ export const useForm = (options: UseFormOptions) => {
     e.preventDefault();
 
     if (!validateForm()) {
-      toast.error('يرجى تصحيح الأخطاء في النموذج');
+      toast.error(LEAD_MESSAGES.validation);
       return;
     }
 

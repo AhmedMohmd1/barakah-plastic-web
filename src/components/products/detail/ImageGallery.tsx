@@ -2,6 +2,7 @@
 import React from 'react';
 import { ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { PRODUCT_IMAGE_ALTS } from '@/constants/products';
 
 interface ImageGalleryProps {
   images: string[];
@@ -38,7 +39,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
       <div className="relative overflow-hidden rounded-2xl bg-muted aspect-[4/3] lg:aspect-square">
         <img
           src={images[selectedImage]}
-          alt={`${productName} — صورة ${selectedImage + 1}`}
+          alt={PRODUCT_IMAGE_ALTS[images[selectedImage]] ?? `${productName}: صورة ${selectedImage + 1}`}
           className="w-full h-full object-contain lg:object-cover transition-transform duration-300"
           onError={handleImageError}
         />

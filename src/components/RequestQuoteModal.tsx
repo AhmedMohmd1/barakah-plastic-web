@@ -9,6 +9,7 @@ import { PRODUCTS, PRODUCT_IMAGE_FALLBACK, PRODUCT_OTHER_OPTION } from "@/consta
 import { LEAD_FORM_ENDPOINT } from "@/constants/contact";
 import { leadWhatsAppUrl, newLeadId, toastLeadFailed, type Lead } from "@/utils/lead";
 import { normalizePhone } from "@/utils/validation";
+import { LEAD_LABELS, LEAD_MESSAGES, LEAD_PLACEHOLDERS } from "@/constants/leadForm";
 
 interface RequestQuoteModalProps {
   isOpen: boolean;
@@ -53,12 +54,12 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
       phone: 'phone',
       email: 'email',
     },
-    fieldLabels: { name: 'الاسم' },
-    requiredMessages: { product: 'يرجى اختيار المنتج' },
+    fieldLabels: { name: LEAD_LABELS.name },
+    requiredMessages: { product: LEAD_MESSAGES.productRequired, name: LEAD_MESSAGES.nameRequired },
     idPrefix: ID_PREFIX,
     endpoint: LEAD_FORM_ENDPOINT,
-    successMessage: 'تم إرسال طلبك بنجاح، سنتواصل معك قريباً',
-    errorMessage: 'تعذّر إرسال الطلب. أرسله لنا على واتساب بضغطة واحدة.',
+    successMessage: LEAD_MESSAGES.success,
+    errorMessage: LEAD_MESSAGES.failure,
     errorToast: (message, submitted) => toastLeadFailed(message, submitted as unknown as Lead),
     onSuccess: () => {
       leadIdRef.current = null;
@@ -152,6 +153,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
         </Button>
 
         <form onSubmit={onSubmit} noValidate className="space-y-4">
+          <p className="text-sm text-muted-foreground">{LEAD_MESSAGES.requiredNote}</p>
           {/* Honeypot: hidden from people; bots that fill it are dropped by /api/lead. */}
           <input type="text" name="website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
           {productName ? (
@@ -166,14 +168,14 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
                 }}
               />
               <div>
-                <p className="font-semibold text-primary">{productName}</p>
+                <p className="font-bold text-primary">{productName}</p>
                 <p className="text-sm text-muted-foreground">طلب عرض سعر لهذا المنتج</p>
               </div>
             </div>
           ) : (
             <div className="space-y-2">
-              <label htmlFor={`${ID_PREFIX}product`} className="block text-sm font-medium">
-                المنتج<span className="text-destructive" aria-hidden="true"> *</span>
+              <label htmlFor={`${ID_PREFIX}product`} className="block text-sm font-bold">
+                {LEAD_LABELS.product}<span className="text-destructive" aria-hidden="true"> *</span>
               </label>
               <Select value={formData.product} onValueChange={(value) => handleSelectChange(value, 'product')}>
                 <SelectTrigger
@@ -184,7 +186,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
                   className={`modern-input text-right ${errors.product ? 'border-destructive' : ''}`}
                   dir="rtl"
                 >
-                  <SelectValue placeholder="اختر المنتج" />
+                  <SelectValue placeholder={LEAD_PLACEHOLDERS.productPicker} />
                 </SelectTrigger>
                 <SelectContent dir="rtl" className="text-right">
                   {PRODUCTS.map((product) => (
@@ -206,7 +208,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
             <FormField
               type="text"
               name="name"
-              label="الاسم"
+              label={LEAD_LABELS.name}
               value={formData.name}
               onChange={handleChange}
               required
@@ -217,7 +219,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
             <FormField
               type="tel"
               name="phone"
-              label="رقم الهاتف"
+              label={LEAD_LABELS.phone}
               value={formData.phone}
               onChange={handleChange}
               required
@@ -225,7 +227,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
               idPrefix={ID_PREFIX}
               autoComplete="tel"
               inputMode="tel"
-              placeholder="01012345678"
+              placeholder={LEAD_PLACEHOLDERS.phone}
               className="text-left"
               dir="ltr"
             />
@@ -235,22 +237,22 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
             <FormField
               type="text"
               name="quantity"
-              label="الكمية المطلوبة"
+              label={LEAD_LABELS.quantity}
               value={formData.quantity}
               onChange={handleChange}
               errors={errors}
               idPrefix={ID_PREFIX}
-              placeholder="مثال: 5000 قطعة"
+              placeholder={LEAD_PLACEHOLDERS.quantity}
             />
             <FormField
               type="text"
               name="size"
-              label="المقاس أو السماكة"
+              label={LEAD_LABELS.size}
               value={formData.size}
               onChange={handleChange}
               errors={errors}
               idPrefix={ID_PREFIX}
-              placeholder="إن وجد"
+              placeholder={LEAD_PLACEHOLDERS.size}
             />
           </div>
 
@@ -258,45 +260,44 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
             <FormField
               type="text"
               name="company"
-              label="اسم الشركة أو المحل"
+              label={LEAD_LABELS.company}
               value={formData.company}
               onChange={handleChange}
               errors={errors}
               idPrefix={ID_PREFIX}
               autoComplete="organization"
-              placeholder="اختياري"
             />
             <FormField
               type="email"
               name="email"
-              label="البريد الإلكتروني"
+              label={LEAD_LABELS.email}
               value={formData.email}
               onChange={handleChange}
               errors={errors}
               idPrefix={ID_PREFIX}
               autoComplete="email"
-              placeholder="اختياري"
             />
           </div>
 
           <FormField
             type="textarea"
             name="note"
-            label="ملاحظات"
+            label={LEAD_LABELS.detailsOptional}
             value={formData.note}
             onChange={handleChange}
             errors={errors}
             idPrefix={ID_PREFIX}
             rows={2}
-            placeholder="ألوان الطباعة، مكان الشعار، موعد تحتاجه…"
+            placeholder={LEAD_PLACEHOLDERS.details}
           />
 
-          <div className="pt-2 space-y-3">
+          {/* Sticky so the submit button stays in reach on phones, where the form is taller than the screen. */}
+          <div className="sticky -bottom-5 sm:-bottom-6 z-10 -mx-5 sm:-mx-6 -mb-5 sm:-mb-6 space-y-3 border-t border-border bg-background px-5 sm:px-6 pt-3 pb-5 sm:pb-6">
             <button type="submit" className="btn-cta w-full" disabled={isSubmitting}>
               {isSubmitting ? (
                 <span className="inline-flex items-center gap-2">
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  جاري الإرسال...
+                  {LEAD_MESSAGES.sending}
                 </span>
               ) : (
                 'أرسل طلب التسعير'

@@ -46,14 +46,14 @@ const MobileDock: React.FC<MobileDockProps> = ({ onQuote }) => {
   ];
 
   const itemClass =
-    "flex-1 min-h-11 flex flex-col items-center justify-center gap-1 text-primary/80 hover:text-primary active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-lg";
+    "flex-1 min-h-11 flex flex-col items-center justify-center gap-1 text-primary/80 hover:text-primary active:scale-95 transition-all motion-reduce:transition-none motion-reduce:active:scale-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-lg";
 
   const renderItem = (item: DockItem) => {
     const Icon = item.icon;
     const content = (
       <>
         <Icon className="w-5 h-5" aria-hidden="true" />
-        <span className="text-xs font-semibold">{item.label}</span>
+        <span className="text-xs font-bold">{item.label}</span>
       </>
     );
     return item.href ? (
@@ -75,7 +75,7 @@ const MobileDock: React.FC<MobileDockProps> = ({ onQuote }) => {
   return (
     <nav
       role="navigation"
-      aria-label="التنقل السفلي"
+      aria-label="اختصارات التواصل"
       className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-border shadow-[0_-4px_20px_-8px_rgba(15,27,61,0.15)] print:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
@@ -93,7 +93,7 @@ const MobileDock: React.FC<MobileDockProps> = ({ onQuote }) => {
               "-mt-6 w-14 h-14 rounded-full bg-cta text-primary hover:bg-cta-hover",
               "shadow-lg shadow-primary/20 border-4 border-white",
               "flex flex-col items-center justify-center gap-0.5",
-              "active:scale-95 hover:shadow-xl transition-all",
+              "active:scale-95 hover:shadow-xl transition-all motion-reduce:transition-none motion-reduce:active:scale-100",
               "focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
             )}
           >
@@ -106,7 +106,7 @@ const MobileDock: React.FC<MobileDockProps> = ({ onQuote }) => {
       </div>
       {/* Label under elevated CTA */}
       <div className="absolute left-1/2 -translate-x-1/2 bottom-1 pointer-events-none">
-        <span className="text-xs font-semibold text-primary" aria-hidden="true" style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>عرض سعر</span>
+        <span className="text-xs font-bold text-primary" aria-hidden="true" style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>عرض سعر</span>
       </div>
     </nav>
   );

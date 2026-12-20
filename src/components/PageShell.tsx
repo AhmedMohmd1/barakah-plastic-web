@@ -1,11 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FloatingButtons from '@/components/FloatingButtons';
 import MobileDock from '@/components/MobileDock';
-import { Button } from '@/components/ui/button';
+import { MessageCircle } from 'lucide-react';
+import RequestQuoteModal from '@/components/LazyRequestQuoteModal';
+import { WHATSAPP_URL } from '@/constants/company';
 import { SITE_NAME } from '@/utils/seo';
 
 /** Shared chrome for pages other than the landing page: header, footer, contact shortcuts. */
@@ -18,7 +20,7 @@ export const PageShell = ({ children, dock = true }: { children: React.ReactNode
       تخطَّ إلى المحتوى
     </a>
     <Navbar />
-    <main id="main-content" className="container-custom pt-6 pb-28 md:pt-8 md:pb-24">
+    <main id="main-content" className="container-custom pt-6 pb-16 md:pt-8 md:pb-24">
       {children}
     </main>
     <Footer />
@@ -27,24 +29,35 @@ export const PageShell = ({ children, dock = true }: { children: React.ReactNode
   </div>
 );
 
-/** A page that doesn't exist: never a dead end, and kept out of search results (noindex). */
-export const NotFoundState = ({ title, text }: { title: string; text: string }) => (
-  <PageShell>
-    <Helmet>
-      <title>{`${title} | ${SITE_NAME}`}</title>
-      <meta name="robots" content="noindex" />
-    </Helmet>
-    <div className="text-center py-16">
-      <h1 className="text-2xl font-bold text-primary mb-4">{title}</h1>
-      <p className="text-muted-foreground mb-6">{text}</p>
-      <div className="flex flex-wrap justify-center gap-3">
-        <Button asChild>
-          <Link to="/#products">تصفح منتجاتنا</Link>
-        </Button>
-        <Button asChild variant="outline">
-          <Link to="/">العودة للرئيسية</Link>
-        </Button>
+/** A page that doesn't exist: never a dead end, and kept out of search results (noindex).
+ *  It mounts its own quote modal: `requestQuote()` only reaches the one in Products, which
+ *  isn't on this page. */
+export const NotFoundState = ({ title, text }: { title: string; text: string }) => {
+  const [quoteOpen, setQuoteOpen] = useState(false);
+  return (
+    <PageShell>
+      <Helmet>
+        <title>{`${title} | ${SITE_NAME}`}</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
+      <div className="max-w-2xl py-16 md:py-24">
+        <span className="eyebrow">خطأ 404</span>
+        <h1 className="heading-2 text-primary mb-4">{title}</h1>
+        <p className="mb-8 text-lg leading-relaxed text-muted-foreground">{text}</p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <button type="button" onClick={() => setQuoteOpen(true)} className="btn-cta">
+            أطلب عرض سعر
+          </button>
+          <Link to="/#products" className="btn-outline">
+            تصفح المنتجات
+          </Link>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-outline">
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            راسلنا على واتساب
+          </a>
+        </div>
       </div>
-    </div>
-  </PageShell>
-);
+      <RequestQuoteModal isOpen={quoteOpen} onClose={() => setQuoteOpen(false)} />
+    </PageShell>
+  );
+};

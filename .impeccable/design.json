@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T12:00:00Z",
+  "generatedAt": "2026-12-20T18:00:00Z",
   "title": "Design System: البركة بلاست (Baraka Plast)",
   "extensions": {
     "colorMeta": {
@@ -218,7 +218,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Hero H1 only. 2.25rem, 3rem at md, 3.15rem at lg."
+        "purpose": "Hero H1 only (.display). 2.25rem, 3rem at md, 2.75rem at lg, 3.15rem at xl; line-height 1.25 at every size."
       },
       "headline": {
         "displayName": "Headline",
@@ -374,8 +374,8 @@
       "kind": "input",
       "refersTo": "input-field",
       "description": "White field, hairline stroke, 14px corners; blue focus ring.",
-      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">الاسم الكامل *</span><input class=\"ds-input\" placeholder=\"أدخل اسمك الكامل\" /></label>",
-      "css": ".ds-field { direction: rtl; display: grid; gap: 8px; width: 320px; } .ds-field-label { font: 400 14px/20px Tajawal, sans-serif; color: hsl(224 61% 15%); } .ds-input { height: 44px; padding: 8px 12px; border: 1px solid hsl(213 15% 54%); border-radius: 14px; background: #fff; color: hsl(224 61% 15%); font: 400 14px Tajawal, sans-serif; text-align: right; outline: none; transition: border-color 200ms, box-shadow 200ms; } .ds-input::placeholder { color: hsl(213 18% 40%); } .ds-input:focus { border-color: hsl(210 46% 43%); box-shadow: 0 0 0 2px hsl(210 46% 43% / 0.3); }"
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">الاسم *</span><input class=\"ds-input\" /></label>",
+      "css": ".ds-field { direction: rtl; display: grid; gap: 8px; width: 320px; } .ds-field-label { font: 700 14px/20px Tajawal, sans-serif; color: hsl(224 61% 15%); } .ds-input { height: 44px; padding: 8px 12px; border: 1px solid hsl(213 15% 54%); border-radius: 14px; background: #fff; color: hsl(224 61% 15%); font: 400 14px Tajawal, sans-serif; text-align: right; outline: none; transition: border-color 200ms, box-shadow 200ms; } .ds-input::placeholder { color: hsl(213 18% 40%); } .ds-input:focus { border-color: hsl(210 46% 43%); box-shadow: 0 0 0 2px hsl(210 46% 43% / 0.3); }"
     },
     {
       "name": "Navbar",
@@ -425,7 +425,7 @@
       },
       {
         "name": "The Blue Ink Rule",
-        "body": "Any blue text under 18px uses `secondary-ink`. Raw `secondary` is for large text, icons, borders and rings only.",
+        "body": "Any blue text under 18px uses `secondary-ink`. This is a house choice, not a contrast fix: Press Blue passes AA (5.4:1 on white, 4.9:1 on Mist), but at small sizes it reads lighter than the navy around it. Raw `secondary` is for large text, icons, borders and rings.",
         "section": "colors"
       },
       {
@@ -461,7 +461,7 @@
       "**Don't** letter-space or uppercase Arabic labels.",
       "**Don't** use `font-medium` or `font-semibold` on Tajawal and expect a different weight; only 400 and 700 are loaded.",
       "**Don't** centre section headings or put the hero text on the left. Text starts at the right.",
-      "**Don't** set small text in raw `secondary` (Press Blue) on white; it fails AA.",
+      "**Don't** set small text in raw `secondary` (Press Blue); use `secondary-ink` (the Blue Ink Rule).",
       "**Don't** invent proof (numbers, certifications, testimonials, client logos) to fill a layout.",
       "**Don't** use raw Tailwind palette colours (`gray-*`, `blue-*`). Use the tokens above."
     ]

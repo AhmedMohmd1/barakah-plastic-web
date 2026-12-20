@@ -42,7 +42,9 @@ const Footer = () => {
 
   return (
     <footer className="bg-primary-dark text-white">
-      <div className="container-custom pt-16 pb-8 md:pt-20">
+      {/* The footer owns the clearance for the fixed mobile dock (64px + safe area), so the
+          navy runs to the bottom of the page and the last row is never covered. */}
+      <div className="container-custom pt-16 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pt-20 md:pb-8">
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-4">
@@ -51,16 +53,16 @@ const Footer = () => {
               <img src="/logo.png" alt="البركة بلاست — الصفحة الرئيسية" width={1200} height={518} className="h-11 w-auto" loading="lazy" />
             </a>
             <p className="mt-6 max-w-sm leading-relaxed text-white/70">
-              مصنع أكياس وطباعة في قليوب منذ {FOUNDED_YEAR}. نصنع لمحلك أكياسًا تحمل شعارك: بلاستيك، سوفت، قماش، سلوفان وزيبلوك، بالجملة ومن مصنع واحد.
+              مصنع شنط وأكياس وطباعة في قليوب منذ {FOUNDED_YEAR}. نصنع لمحلك شنطًا وأكياسًا تحمل شعارك: بلاستيك، سوفت، قماش، سلوفان وزيبلوك، بالجملة ومن مصنع واحد.
             </p>
             <div className="mt-6 flex gap-3">
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={iconButton} aria-label="واتساب">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={iconButton} aria-label="راسلنا على واتساب">
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
               </a>
-              <a href={COMPANY_PHONE_TEL} className={iconButton} aria-label={`اتصل بنا ${COMPANY_PHONE_DISPLAY}`}>
+              <a href={COMPANY_PHONE_TEL} className={iconButton} aria-label={`اتصل بنا: ${COMPANY_PHONE_DISPLAY}`}>
                 <Phone className="h-5 w-5" aria-hidden="true" />
               </a>
-              <a href={`mailto:${COMPANY_EMAIL}`} className={iconButton} aria-label="البريد الإلكتروني">
+              <a href={`mailto:${COMPANY_EMAIL}`} className={iconButton} aria-label="راسلنا بالبريد الإلكتروني">
                 <Mail className="h-5 w-5" aria-hidden="true" />
               </a>
             </div>
@@ -111,7 +113,7 @@ const Footer = () => {
                 <span className="leading-relaxed">
                   {COMPANY_ADDRESS}
                   <br />
-                  <a href={COMPANY_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4 decoration-white/30 hover:decoration-white rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                  <a href={COMPANY_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-bold text-white underline underline-offset-4 decoration-white/30 hover:decoration-white rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
                     افتح الموقع على الخريطة
                   </a>
                 </span>
@@ -130,7 +132,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col-reverse items-center gap-4 border-t border-white/10 pt-6 text-sm text-white/60 md:flex-row md:justify-between">
+        <div className="mt-14 flex flex-col-reverse items-center gap-4 border-t border-white/10 pt-6 text-sm text-white/60 md:flex-row md:justify-between md:pe-20">
           <p>&copy; {BUILD_YEAR} البركة بلاست. جميع الحقوق محفوظة.</p>
           <button
             type="button"

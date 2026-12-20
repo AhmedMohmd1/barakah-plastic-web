@@ -121,5 +121,24 @@ export const PRODUCTS = [
 
 export type ProductType = (typeof PRODUCTS)[number];
 
+/**
+ * What each gallery photo shows, for its alt text. Describe the bag, not the client:
+ * the logos on these samples belong to customers. Add an entry for every new photo.
+ */
+export const PRODUCT_IMAGE_ALTS: Record<string, string> = {
+  "/images/plasticbag2.webp": "شنطة بلاستيك بيضاء بيد مقصوصة، مطبوع عليها شعار محل بالبنفسجي",
+  "/images/صيدليات_الصيرفي_النسخة_النهائية.jpg": "شنطة بلاستيك بيضاء مطبوع عليها شعار صيدلية بالأخضر والأزرق",
+  "/images/softbagsCover.webp": "شنطة سوفت صفراء بيد سوداء، مطبوع عليها شعار محل",
+  "/images/softbag2.webp": "شنطة سوفت شفافة بيد سوداء، مطبوع عليها شعار محل أحذية بالأسود",
+  "/images/ROJADA_النسخة_النهائية.jpg": "شنطة سوفت بيضاء بيد مدمجة، مطبوع عليها شعار محل ملابس",
+  "/images/canvas.webp": "شنطة قماش بيضاء بيد مقصوصة، مطبوع عليها شعار شركة",
+  "/images/canvas2.webp": "شنطة قماش بيضاء من الأمام، مطبوع عليها شعار شركة وبيانات التواصل",
+  "/images/solfan1.webp": "أكياس سلوفان شفافة بشريط لاصق، أحدها يغلّف قميصًا",
+  "/images/solfan2.webp": "رصة أكياس سلوفان شفافة وقميص مغلّف في كيس منها",
+  "/images/ziplock-bag-2.webp": "كيس زيبلوك أبيض بسحاب",
+  "/images/ziplockBag.webp": "ملابس مطوية داخل أكياس زيبلوك شفافة بسحاب",
+  "/images/ziplockBag1.webp": "أكياس زيبلوك شفافة بسحاب",
+};
+
 /** Picker value for "other / several products", shared by the quote modal and the Contact form. */
 export const PRODUCT_OTHER_OPTION = "أخرى / أكثر من منتج";

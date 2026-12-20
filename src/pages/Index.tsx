@@ -19,7 +19,7 @@ const Index = () => {
   useScrollToSectionOnArrival();
 
   return (
-    <div className="min-h-screen font-tajawal bg-background pb-20 md:pb-0">
+    <div className="min-h-screen font-tajawal bg-background">
       {/* Set explicitly so in-app navigation back from a product page resets the head tags. */}
       <Helmet>
         <title>{HOME_TITLE}</title>

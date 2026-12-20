@@ -26,7 +26,8 @@ const ProductCardLink = ({ product, surface = 'muted' }: ProductCardLinkProps) =
     <div className={`overflow-hidden rounded-2xl aspect-[4/3] ${surface === 'muted' ? 'bg-white' : 'bg-muted'}`}>
       <LazyImage
         src={product.image}
-        alt={product.name}
+        // Decorative here: the heading below already names the card, and the whole card is one link.
+        alt=""
         fallbackSrc={PRODUCT_IMAGE_FALLBACK}
         className="h-full w-full"
         imgClassName="h-full w-full object-cover object-bottom transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"

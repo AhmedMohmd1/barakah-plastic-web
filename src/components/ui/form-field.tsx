@@ -50,7 +50,7 @@ export const FormField: React.FC<FormFieldProps> = ({
 
   return (
     <div className="space-y-2">
-      <Label htmlFor={id} className="block font-medium">
+      <Label htmlFor={id} className="block">
         {label}
         {required && <span className="text-destructive" aria-hidden="true"> *</span>}
       </Label>
