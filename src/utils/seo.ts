@@ -43,7 +43,8 @@ export const homeJsonLd = () => ({
       '@type': 'LocalBusiness',
       '@id': ORG_ID,
       name: SITE_NAME,
-      alternateName: 'Al Baraka Plast',
+      // Primary Latin name matches the domain; the others keep older spellings findable.
+      alternateName: ['El Baraka Plast', 'Al Baraka Plast', 'Baraka Plast'],
       description: HOME_DESCRIPTION,
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/logo.png`,

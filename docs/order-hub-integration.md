@@ -67,15 +67,16 @@ of whitespace collapsed to one space; a value cut at its limit ends with `…`.
 | `phone` | string, 1–30 | Never empty. Usually Egyptian `01xxxxxxxxx`; may be international `+…` |
 | `company` | string ≤ 80, may be `""` | |
 | `email` | string ≤ 100, may be `""` | |
-| `product` | string ≤ 80, may be `""` | Arabic catalog product name, or `منتج آخر` ("other"). Always filled for `quote` |
+| `product` | string ≤ 80, may be `""` | Arabic catalog product name, or `أخرى / أكثر من منتج` ("other or several", `PRODUCT_OTHER_OPTION` in `src/constants/products.ts`). Always filled for `quote` |
 | `quantity` | string ≤ 40, may be `""` | Free text, e.g. `200 كجم`, `1000 قطعة` |
 | `size` | string ≤ 60, may be `""` | Size or thickness, free text |
-| `message` | string ≤ 600, may be `""` | Always filled for `contact` |
+| `message` | string ≤ 600, may be `""` | Optional in both forms (since 2026-12-20, the contact form no longer requires it) |
 | `pagePath` | string ≤ 200, may be `""` | Page the form was sent from: `/` or `/products/<id>` |
 | `submittedAt` | ISO-8601 UTC | When the website's server received the lead |
 
 Minimum orders the site states (for context when quoting): 50 kg for plastic
-bags, 100 pieces for cloth bags.
+bags (soft bags included), 100 pieces for cloth bags, 100 kg for cellophane
+bags and 100 pieces for ziplock bags.
 
 ## What order-hub must answer
 

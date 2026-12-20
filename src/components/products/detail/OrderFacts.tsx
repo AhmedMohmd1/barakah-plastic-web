@@ -15,6 +15,7 @@ const OrderFacts: React.FC<OrderFactsProps> = ({ minOrder }) => {
     { label: 'أقل كمية', value: minOrder ?? ORDER_TERMS.minOrderFallback },
     { label: 'مدة التنفيذ', value: ORDER_TERMS.leadTime },
     { label: 'الدفع', value: ORDER_TERMS.payment },
+    { label: 'التوصيل', value: ORDER_TERMS.delivery },
     { label: 'التصميم', value: ORDER_TERMS.design },
   ];
 

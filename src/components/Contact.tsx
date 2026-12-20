@@ -14,7 +14,7 @@ import { LEAD_LABELS, LEAD_MESSAGES, LEAD_PLACEHOLDERS } from '@/constants/leadF
 // Same names as the catalog, so leads in order-hub match the product pages.
 const PRODUCT_OPTIONS = [...PRODUCTS.map((p) => p.name), PRODUCT_OTHER_OPTION];
 
-const FIELD_ORDER = ['name', 'phone', 'email', 'message'] as const;
+const FIELD_ORDER = ['name', 'phone', 'email'] as const;
 
 /** Form label in the Label style; the asterisk is visual only (the input carries `required`). */
 const FieldLabel = ({ htmlFor, required, children }: { htmlFor: string; required?: boolean; children: React.ReactNode }) => (
@@ -57,7 +57,6 @@ const Contact = () => {
     if (phoneError) newErrors.phone = phoneError;
     const emailError = validateEmail(formData.email);
     if (emailError) newErrors.email = emailError;
-    if (!formData.message.trim()) newErrors.message = LEAD_MESSAGES.detailsRequired;
     setErrors(newErrors);
     // Focus the first invalid field so keyboard and screen-reader users land on the problem.
     const firstInvalid = FIELD_ORDER.find((key) => newErrors[key]);
@@ -224,9 +223,8 @@ const Contact = () => {
               </div>
 
               <div className="space-y-2">
-                <FieldLabel htmlFor="message" required>{LEAD_LABELS.details}</FieldLabel>
-                <Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder={LEAD_PLACEHOLDERS.details} rows={4} maxLength={600} className={`modern-input resize-none ${errors.message ? 'border-destructive' : ''}`} required aria-invalid={errors.message ? true : undefined} aria-describedby={errors.message ? 'message-error' : undefined} />
-                {errors.message && <p id="message-error" role="alert" className="text-sm text-destructive">{errors.message}</p>}
+                <FieldLabel htmlFor="message">{LEAD_LABELS.details}</FieldLabel>
+                <Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder={LEAD_PLACEHOLDERS.details} rows={4} maxLength={600} className="modern-input resize-none" />
               </div>
 
               <button type="submit" className="btn-cta w-full" disabled={isSubmitting}>
@@ -237,7 +235,7 @@ const Contact = () => {
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-2">
-                    أرسل الطلب
+                    {LEAD_MESSAGES.submit}
                     <Send className="h-4 w-4 -scale-x-100" aria-hidden="true" />
                   </span>
                 )}

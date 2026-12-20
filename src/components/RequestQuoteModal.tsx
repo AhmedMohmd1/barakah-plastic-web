@@ -282,7 +282,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
           <FormField
             type="textarea"
             name="note"
-            label={LEAD_LABELS.detailsOptional}
+            label={LEAD_LABELS.details}
             value={formData.note}
             onChange={handleChange}
             errors={errors}
@@ -300,7 +300,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
                   {LEAD_MESSAGES.sending}
                 </span>
               ) : (
-                'أرسل طلب التسعير'
+                LEAD_MESSAGES.submit
               )}
             </button>
             <a

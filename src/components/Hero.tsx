@@ -7,7 +7,7 @@ import HeroProductSlider from "@/components/HeroProductSlider";
 const PROOF = [
   `مصنع منذ ${FOUNDED_YEAR}`,
   "طلبك يبدأ من 50 كيلو",
-  "تسليم خلال 7–10 أيام",
+  "تجهيز خلال 7 إلى 10 أيام",
 ] as const;
 
 const Hero = () => {
@@ -34,8 +34,8 @@ const Hero = () => {
 
           <p className="text-lg md:text-xl text-muted-foreground max-w-xl mb-9 leading-relaxed">
             نصنع ونطبع الشنط البلاستيك والقماش والسوفت بشعارك، مباشرة من
-            مصنعنا. واستلم طلبك في أي محافظة خلال 7 إلى 10
-            أيام من اعتماد التصميم.
+            مصنعنا. نجهّز طلبك خلال 7 إلى 10 أيام بعد اعتماد التصميم ودفع
+            العربون، ونوصّله لكل المحافظات.
           </p>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -44,7 +44,7 @@ const Hero = () => {
               onClick={requestQuote}
               className="btn-cta group"
             >
-              أطلب عرض سعر
+              اطلب عرض سعر
               <ArrowLeft
                 className="h-5 w-5 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none"
                 aria-hidden="true"

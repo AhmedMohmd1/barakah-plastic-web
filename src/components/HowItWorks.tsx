@@ -9,7 +9,7 @@ const STEPS = [
   { title: 'استلم عرض السعر', text: 'نراجع طلبك ونرسل لك عرض سعر واضحًا بكل التفاصيل.' },
   { title: 'أكّد الطلب', text: 'توافق على التصميم وتدفع 50% عربونًا، ونحدد معك موعد التسليم.' },
   { title: 'الإنتاج والطباعة', text: 'يدخل طلبك خط الإنتاج ونطبع شعارك داخل المصنع.' },
-  { title: 'التسليم', text: 'خلال 7 إلى 10 أيام لأغلب المنتجات، نوصّل طلبك لأي محافظة وتدفع الباقي عند الاستلام.' },
+  { title: 'التسليم', text: 'بعد 7 إلى 10 أيام من التجهيز لأغلب المنتجات، نوصّل طلبك لأي محافظة (التكلفة حسب المحافظة)، وتدفع الباقي عند الاستلام.' },
 ] as const;
 
 const HowItWorks = () => {
@@ -24,7 +24,7 @@ const HowItWorks = () => {
           intro="خمس خطوات واضحة، ولا يبدأ الإنتاج قبل أن توافق على التصميم والسعر."
           action={
             <button type="button" onClick={requestQuote} className="btn-cta group">
-              ابدأ بطلب عرض سعر
+              اطلب عرض سعر
               <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
             </button>
           }

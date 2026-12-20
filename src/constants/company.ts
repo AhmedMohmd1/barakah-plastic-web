@@ -20,7 +20,7 @@ export const COMPANY_PHONE_TEL = 'tel:+201009923040';
 export const COMPANY_EMAIL = 'info@elbarakaplast.com';
 export const WHATSAPP_URL = 'https://wa.me/201009923040';
 
-export const COMPANY_ADDRESS = 'قليوب - طريق مصر اسكندرية الزراعي، المنطقة الصناعية الأولى';
+export const COMPANY_ADDRESS = 'قليوب - طريق مصر الإسكندرية الزراعي، المنطقة الصناعية الأولى';
 export const COMPANY_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('قليوب المنطقة الصناعية الأولى')}`;
 export const COMPANY_HOURS = [
   { days: 'السبت - الخميس', time: '8:00 ص - 5:00 م' },
@@ -35,6 +35,7 @@ export const ORDER_TERMS = {
   minOrderFallback: 'حسب المنتج، اسألنا',
   leadTime: '7 إلى 10 أيام لأغلب المنتجات، بعد اعتماد التصميم ودفع العربون',
   payment: 'عربون 50% والباقي عند الاستلام (نقدًا، إنستاباي، فودافون كاش)',
+  delivery: 'لكل المحافظات، وتكلفته على العميل حسب المحافظة',
   design: 'نصمم لك أو نعدّل تصميمك',
 } as const;
 

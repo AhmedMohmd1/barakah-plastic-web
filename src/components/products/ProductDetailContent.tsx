@@ -83,7 +83,7 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
           <div>
             <div className="flex flex-col gap-3 sm:flex-row">
               <button type="button" onClick={handleQuoteRequest} className="btn-cta sm:flex-1">
-                أطلب عرض سعر لهذا المنتج
+                اطلب عرض سعر لهذا المنتج
               </button>
               <a
                 href={`${WHATSAPP_URL}?text=${encodeURIComponent(`مرحبًا، أريد عرض سعر لـ ${product.name}`)}`}

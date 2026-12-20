@@ -46,7 +46,7 @@ export const NotFoundState = ({ title, text }: { title: string; text: string }) 
         <p className="mb-8 text-lg leading-relaxed text-muted-foreground">{text}</p>
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <button type="button" onClick={() => setQuoteOpen(true)} className="btn-cta">
-            أطلب عرض سعر
+            اطلب عرض سعر
           </button>
           <Link to="/#products" className="btn-outline">
             تصفح المنتجات

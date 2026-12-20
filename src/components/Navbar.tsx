@@ -107,7 +107,7 @@ const Navbar = () => {
           <div className="flex items-center gap-2">
             {/* From md the quote action is always in the header (the mobile dock covers phones). */}
             <button type="button" onClick={openQuoteModal} className="btn-cta btn-sm hidden md:inline-flex lg:min-h-11 lg:px-6 lg:text-base">
-              أطلب عرض سعر
+              اطلب عرض سعر
             </button>
 
             {/* Mobile menu button */}
@@ -158,7 +158,7 @@ const Navbar = () => {
           ))}
           <div className="pt-3">
             <button type="button" onClick={() => { openQuoteModal(); closeMenu(); }} className="btn-cta w-full">
-              أطلب عرض سعر
+              اطلب عرض سعر
             </button>
             <div className="mt-3 grid grid-cols-2 gap-3">
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-outline px-4">

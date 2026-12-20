@@ -12,10 +12,8 @@ export const LEAD_LABELS = {
   size: 'المقاس أو السماكة (اختياري)',
   company: 'اسم الشركة أو المحل (اختياري)',
   email: 'البريد الإلكتروني (اختياري)',
-  /** The Contact form's details field: required until order-hub accepts an empty message. */
-  details: 'تفاصيل الطلب',
-  /** The quote modal's details field, which is optional. */
-  detailsOptional: 'تفاصيل إضافية (اختياري)',
+  /** Free-text details; optional in both forms. */
+  details: 'تفاصيل إضافية (اختياري)',
 } as const;
 
 export const LEAD_PLACEHOLDERS = {
@@ -30,9 +28,10 @@ export const LEAD_MESSAGES = {
   requiredNote: 'الحقول المعلَّمة بـ * مطلوبة.',
   nameRequired: 'يرجى إدخال الاسم',
   productRequired: 'يرجى اختيار المنتج',
-  detailsRequired: 'اكتب تفاصيل طلبك: النوع والكمية والطباعة',
   validation: 'بعض الحقول تحتاج تصحيحًا. راجع الرسالة تحت كل حقل.',
   success: 'وصلنا طلبك. سنتواصل معك بعرض السعر خلال ساعات العمل.',
   failure: 'تعذّر إرسال الطلب. أرسله لنا على واتساب بضغطة واحدة.',
   sending: 'جاري الإرسال…',
+  /** Both forms' submit button: one name for one action. */
+  submit: 'أرسل طلب عرض السعر',
 } as const;

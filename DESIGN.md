@@ -241,7 +241,7 @@ The shapes are soft and friendly, with one round shape for actions and one gentl
 ### Buttons
 Tactile and friendly: big pill targets, bold Tajawal labels and short colour transitions.
 - **Shape:** full pill, at least 48px tall, 28px side padding, with an icon gap of 8px. `.btn-sm` is the compact size for the header: 44px tall, 20px side padding, 14px type.
-- **Quote CTA (`.btn-cta`):** Logo Orange fill with Navy Ink text. Use it for "أطلب عرض سعر" and its variants only. A trailing left arrow slides 4px left on hover.
+- **Quote CTA (`.btn-cta`):** Logo Orange fill with Navy Ink text. Use it for "اطلب عرض سعر" and its variants only. A trailing left arrow slides 4px left on hover.
 - **Outline (`.btn-outline`):** transparent, with a navy border at 25% and navy text. On hover the border goes solid and a 5% navy tint appears. Use it for secondary actions such as "تصفح المنتجات" and WhatsApp.
 - **Outline on navy (`.btn-outline-light`):** a white border at 30% with white text, and a 10% white tint on hover.
 - **Focus:** a 2px ring offset by 2px, navy on light grounds and white on navy. Disabled buttons drop to 60% opacity.
@@ -262,7 +262,7 @@ A Navy Ink tile with 16px corners and 32px padding that fills the sixth grid slo
 FactoryProof's facts are set as a definition list: a big Cairo numeral, a bold label under it and a small 70% white note, separated by white hairlines. Real facts only.
 
 ### Order Facts
-On product pages, a Mist panel with 16px corners (20px padding, 24px from sm) under an `h2` "معلومات الطلب" with the orange triangle. It is a definition list of four rows (أقل كمية, مدة التنفيذ, الدفع, التصميم) separated by 10% navy hairlines: the label in Slate Text at regular weight, the value in bold Navy Ink. The spec list under it uses the same label/value emphasis. Values come only from `ORDER_TERMS` and each product's `minOrder`; a product without a confirmed minimum says "حسب المنتج، اسألنا".
+On product pages, a Mist panel with 16px corners (20px padding, 24px from sm) under an `h2` "معلومات الطلب" with the orange triangle. It is a definition list of five rows (أقل كمية, مدة التنفيذ, الدفع, التوصيل, التصميم) separated by 10% navy hairlines: the label in Slate Text at regular weight, the value in bold Navy Ink. The spec list under it uses the same label/value emphasis. Values come only from `ORDER_TERMS` and each product's `minOrder` (every product has one now; "حسب المنتج، اسألنا" is the fallback for a new product without one).
 
 ### Inputs / Fields
 - **Style:** white fill, 1px Field Stroke, 14px corners, 44px tall, with 14px Tajawal text. Labels sit above the field in Label style; required fields end with `*`.

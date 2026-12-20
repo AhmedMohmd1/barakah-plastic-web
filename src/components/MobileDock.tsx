@@ -83,12 +83,12 @@ const MobileDock: React.FC<MobileDockProps> = ({ onQuote }) => {
         {/* First two items */}
         {items.slice(0, 2).map(renderItem)}
 
-        {/* Elevated central CTA: طلب عرض سعر */}
+        {/* Elevated central CTA: اطلب عرض سعر */}
         <div className="flex-1 flex items-start justify-center">
           <button
             type="button"
             onClick={openQuote}
-            aria-label="طلب عرض سعر"
+            aria-label="اطلب عرض سعر"
             className={cn(
               "-mt-6 w-14 h-14 rounded-full bg-cta text-primary hover:bg-cta-hover",
               "shadow-lg shadow-primary/20 border-4 border-white",
@@ -106,7 +106,7 @@ const MobileDock: React.FC<MobileDockProps> = ({ onQuote }) => {
       </div>
       {/* Label under elevated CTA */}
       <div className="absolute left-1/2 -translate-x-1/2 bottom-1 pointer-events-none">
-        <span className="text-xs font-bold text-primary" aria-hidden="true" style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>عرض سعر</span>
+        <span className="text-xs font-bold text-primary" aria-hidden="true" style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>اطلب سعرًا</span>
       </div>
     </nav>
   );
