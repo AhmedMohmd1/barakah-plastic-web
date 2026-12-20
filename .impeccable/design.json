@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T23:47:46Z",
+  "generatedAt": "2026-12-20T10:25:19Z",
   "title": "Design System: البركة بلاست (Baraka Plast)",
   "extensions": {
     "colorMeta": {
@@ -238,7 +238,7 @@
       {
         "name": "header-lift",
         "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
-        "purpose": "Navbar after scroll; hero caption chip."
+        "purpose": "Navbar after scroll."
       },
       {
         "name": "float",
@@ -331,12 +331,12 @@
       "css": ".ds-sh { direction: rtl; text-align: right; max-width: 42rem; } .ds-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; font: 700 14px/20px Tajawal, sans-serif; color: hsl(213 52% 25%); } .ds-eyebrow::before { content: \"\"; width: 8px; height: 9.6px; background: hsl(30 100% 48%); clip-path: polygon(100% 0, 0 50%, 100% 100%); } .ds-h2 { margin: 0; font: 700 2.75rem/1.35 Cairo, sans-serif; color: hsl(224 61% 15%); text-wrap: balance; } .ds-intro { margin: 16px 0 0; font: 400 18px/1.625 Tajawal, sans-serif; color: hsl(213 18% 40%); }"
     },
     {
-      "name": "Hero Product Slider",
+      "name": "Hero Product Slider (press proof)",
       "kind": "custom",
       "refersTo": "product-card-media",
-      "description": "The hero visual: auto-advancing 4:3 product slides (4.5s, 700ms slide) with orange crop marks, a white caption chip linking to the product, navy pill dots and a pause button. No autoplay with reduced motion.",
-      "html": "<div class=\"ds-slider\"><div class=\"ds-slide\"><span class=\"ds-crop ds-crop-a\"></span><span class=\"ds-crop ds-crop-b\"></span><span class=\"ds-chip\">شنط سوفت لمحلات الملابس ←</span></div><div class=\"ds-dots\"><i></i><i class=\"on\"></i><i></i><i></i><i></i></div></div>",
-      "css": ".ds-slider { direction: rtl; width: 360px; } .ds-slide { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; background: linear-gradient(135deg, #fff, hsl(213 20% 88%)); } .ds-crop { position: absolute; width: 32px; height: 32px; border: 0 solid hsl(30 100% 48%); } .ds-crop-a { top: -12px; right: -12px; border-top-width: 2px; border-right-width: 2px; } .ds-crop-b { bottom: -12px; left: -12px; border-bottom-width: 2px; border-left-width: 2px; } .ds-chip { position: absolute; bottom: 16px; right: 16px; padding: 8px 16px; border-radius: 9999px; background: rgb(255 255 255 / 0.95); box-shadow: 0 1px 2px rgb(0 0 0 / 0.05); font: 700 14px/20px Tajawal, sans-serif; color: hsl(224 61% 15%); } .ds-dots { display: flex; gap: 24px; margin-top: 28px; align-items: center; } .ds-dots i { width: 6px; height: 6px; border-radius: 9999px; background: hsl(224 61% 15% / 0.25); } .ds-dots i.on { width: 28px; background: hsl(224 61% 15%); }"
+      "description": "The hero visual as a printer's proof sheet: square hairline sheet with four orange crop marks, the product name in Cairo 800 navy at the top right, a transparent bag cutout standing in front of it toward the left, and a ruled footer with the details link, square progress bars that fill over 5s, a 01 / 05 counter and a pause button. Crossfades; no autoplay with reduced motion.",
+      "html": "<div class=\"ds-proof\"><span class=\"ds-cm a\"></span><span class=\"ds-cm b\"></span><span class=\"ds-cm c\"></span><span class=\"ds-cm d\"></span><div class=\"ds-stage\"><p class=\"ds-pn\">شُنط مطبوعة بشعارك</p><div class=\"ds-bag\"></div></div><div class=\"ds-foot\"><span class=\"ds-lk\">المواصفات والتفاصيل ←</span><span class=\"ds-bars\"><i></i><i></i><i></i><i></i><i class=\"on\"></i></span><span class=\"ds-n\"><b>01</b> / 05</span></div></div>",
+      "css": ".ds-proof { direction: rtl; position: relative; width: 380px; border: 1px solid hsl(213 20% 88%); background: #fff; } .ds-cm { position: absolute; width: 22px; height: 22px; border: 0 solid hsl(30 100% 48%); } .ds-cm.a { top: -10px; right: -10px; border-top-width: 2px; border-right-width: 2px; } .ds-cm.b { top: -10px; left: -10px; border-top-width: 2px; border-left-width: 2px; } .ds-cm.c { bottom: -10px; right: -10px; border-bottom-width: 2px; border-right-width: 2px; } .ds-cm.d { bottom: -10px; left: -10px; border-bottom-width: 2px; border-left-width: 2px; } .ds-stage { position: relative; aspect-ratio: 4 / 3; background: radial-gradient(ellipse 70% 55% at 50% 64%, hsl(213 30% 96%), #fff 72%); } .ds-pn { position: absolute; top: 6%; right: 7%; left: 7%; margin: 0; font: 800 34px/1.2 Cairo, sans-serif; color: hsl(224 61% 15%); } .ds-bag { position: absolute; bottom: 6%; left: 40%; width: 30%; height: 56%; transform: translateX(-50%); background: linear-gradient(160deg, #fff, hsl(213 20% 88%)); box-shadow: 0 22px 22px -12px hsl(224 61% 15% / .18); } .ds-foot { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 16px; border-top: 1px solid hsl(213 20% 88%); } .ds-lk { margin-inline-end: auto; font: 700 14px Tajawal, sans-serif; color: hsl(213 52% 25%); } .ds-bars { display: flex; } .ds-bars i { width: 30px; height: 10px; border: 1px solid hsl(213 20% 88%); background: hsl(213 30% 96%); margin-inline-start: -1px; } .ds-bars i.on { background: hsl(224 61% 15%); border-color: hsl(224 61% 15%); } .ds-n { font: 700 14px Cairo, sans-serif; color: hsl(213 18% 40%); } .ds-n b { color: hsl(224 61% 15%); }"
     },
     {
       "name": "Product Card",
@@ -388,7 +388,7 @@
   ],
   "narrative": {
     "northStar": "The Print Shop Floor",
-    "overview": "The site reads like the floor of a working print-and-bag shop: navy ink on clean white stock, hairline rules, plain facts, and a few orange marks that a printer would recognise. The orange triangle beside every section label is the arrow from the logo. The orange corners around the hero photo are crop marks, and the orange line under \"بشعارك الخاص\" is an ink stroke drawn in from the right. These marks are the system's signature. They tell a buyer that this company prints, and they are small enough that the page still feels sober and trustworthy.\n\nThe surfaces are friendly and tactile: pill buttons, softly rounded 16px cards and photos, generous padding, and white space between sections. Density is low and calm, because two kinds of visitor read it at once: a purchasing manager checking a supplier, and a small brand owner who wants a logo on a bag. Everything leads to one action, a quote request. Proof comes from real facts (founded 2011, 5+ lines, five categories, 27 governorates) set as big Cairo numerals, not from decoration.\n\nThe whole experience is Arabic and right-to-left. Reading starts at the right edge, \"forward\" points left, and the layout uses logical (start/end) spacing so it reads naturally in RTL.",
+    "overview": "The site reads like the floor of a working print-and-bag shop: navy ink on clean white stock, hairline rules, plain facts, and a few orange marks that a printer would recognise. The orange triangle beside every section label is the arrow from the logo. The orange corners around the hero's product proof sheet are crop marks, and the orange line under \"بشعارك الخاص\" is an ink stroke drawn in from the right. These marks are the system's signature. They tell a buyer that this company prints, and they are small enough that the page still feels sober and trustworthy.\n\nThe surfaces are friendly and tactile: pill buttons, softly rounded 16px cards and photos, generous padding, and white space between sections. Density is low and calm, because two kinds of visitor read it at once: a purchasing manager checking a supplier, and a small brand owner who wants a logo on a bag. Everything leads to one action, a quote request. Proof comes from real facts (founded 2011, 5+ lines, five categories, 27 governorates) set as big Cairo numerals, not from decoration.\n\nThe whole experience is Arabic and right-to-left. Reading starts at the right edge, \"forward\" points left, and the layout uses logical (start/end) spacing so it reads naturally in RTL.",
     "keyCharacteristics": [
       "Navy-on-white ground, with one alternate pale band and one deep navy band per page.",
       "One orange: it marks the quote action and the print marks, and nothing else.",
