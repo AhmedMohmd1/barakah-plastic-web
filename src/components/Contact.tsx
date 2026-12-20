@@ -10,7 +10,7 @@ import { PRODUCTS, PRODUCT_OTHER_OPTION } from '@/constants/products';
 import { COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL, COMPANY_EMAIL, WHATSAPP_URL, COMPANY_ADDRESS, COMPANY_MAPS_URL, COMPANY_HOURS } from '@/constants/company';
 import { validatePhone, validateEmail, normalizePhone } from '@/utils/validation';
 
-// Same names as the catalog, so leads in the sheet match the product pages.
+// Same names as the catalog, so leads in order-hub match the product pages.
 const PRODUCT_OPTIONS = [...PRODUCTS.map((p) => p.name), PRODUCT_OTHER_OPTION];
 
 const FIELD_ORDER = ['name', 'phone', 'email', 'message'] as const;

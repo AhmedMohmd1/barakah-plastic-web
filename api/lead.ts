@@ -1,13 +1,11 @@
 /**
  * POST /api/lead — receives a lead from the site's forms (contact form, quote
- * modal) and sends it to order-hub (the internal order system) when
- * ORDER_HUB_ENDPOINT is set, and appends it to the Google Sheet when
- * SHEETDB_ENDPOINT is set. The lead counts as delivered if either accepts it;
- * otherwise the visitor is offered a prefilled WhatsApp message instead.
+ * modal) and sends it to order-hub (the internal order system). The lead
+ * counts as delivered only if order-hub accepts it; otherwise the visitor is
+ * offered a prefilled WhatsApp message instead.
  *
  * Environment (Vercel project settings):
- *   SHEETDB_ENDPOINT    optional — e.g. https://sheetdb.io/api/v1/<id>
- *   ORDER_HUB_ENDPOINT  optional — order-hub's receiver,
+ *   ORDER_HUB_ENDPOINT  required — order-hub's receiver,
  *                       e.g. https://<order-hub-domain>/api/website-leads
  *   ORDER_HUB_TOKEN     required with ORDER_HUB_ENDPOINT — shared secret, sent
  *                       as "Authorization: Bearer <token>"
@@ -62,40 +60,12 @@ const clean = (value: unknown, max: number): string => {
   return v.length > max ? `${v.slice(0, max)}…` : v;
 };
 
-const saveToSheet = async (lead: Lead): Promise<boolean> => {
-  const endpoint = process.env.SHEETDB_ENDPOINT;
-  if (!endpoint) return false;
-  try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        data: [
-          {
-            'الأسم': lead.name,
-            'اسم الشركة': lead.company,
-            'رقم التليفون': lead.phone,
-            'البريد الالكتروني': lead.email,
-            'الموضوع': lead.product,
-            'الكمية المطلوبة': lead.quantity,
-            'المقاس أو السماكة': lead.size,
-            'الرسالة': lead.message,
-          },
-        ],
-      }),
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!res.ok) console.error('[lead] SheetDB rejected the row', res.status, (await res.text()).slice(0, 300));
-    return res.ok;
-  } catch (error) {
-    console.error('[lead] SheetDB request failed', error);
-    return false;
-  }
-};
-
 const sendToOrderHub = async (lead: Lead): Promise<boolean> => {
   const endpoint = process.env.ORDER_HUB_ENDPOINT;
-  if (!endpoint) return false;
+  if (!endpoint) {
+    console.error('[lead] ORDER_HUB_ENDPOINT is not set');
+    return false;
+  }
   const token = process.env.ORDER_HUB_TOKEN;
   if (!token) {
     console.error('[lead] ORDER_HUB_ENDPOINT is set but ORDER_HUB_TOKEN is not');
@@ -155,7 +125,6 @@ export async function POST(request: Request): Promise<Response> {
 
   if (!lead.name || !lead.phone) return json(400, { ok: false, error: 'missing_fields' });
 
-  const [sheet, orderHub] = await Promise.all([saveToSheet(lead), sendToOrderHub(lead)]);
-  if (!sheet && !orderHub) return json(502, { ok: false, error: 'delivery_failed' });
-  return json(200, { ok: true, sheet, orderHub });
+  if (!(await sendToOrderHub(lead))) return json(502, { ok: false, error: 'delivery_failed' });
+  return json(200, { ok: true });
 }

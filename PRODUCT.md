@@ -26,7 +26,7 @@ Own, vertically-integrated factory (not a broker/reseller) operating continuousl
 ## Operating Context
 
 - No online checkout: every path (hero CTA, product detail pages, contact form) leads to a quote request, not a purchase.
-- Quote requests land in Google Sheets via SheetDB (contact form and product quote modal use separate hardcoded endpoints).
+- Quote requests from the contact form and the product quote modal go to `/api/lead`, which forwards them to order-hub (the owner's internal order system).
 - WhatsApp is a first-class contact channel alongside the form.
 - Factory location: قليوب - طريق مصر اسكندرية الزراعي، المنطقة الصناعية الأولى. Delivery claimed to all Egypt governorates.
 - Entire experience is Arabic/RTL; no other locale exists.
