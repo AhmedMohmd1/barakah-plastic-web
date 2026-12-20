@@ -12,10 +12,8 @@ projects: change both sides together.
 2. The browser POSTs it to the website's own Vercel function `/api/lead`
    ([api/lead.ts](../api/lead.ts)).
 3. `/api/lead` drops bots (hidden `website` honeypot), trims and shortens the
-   fields, and sends the lead **in parallel** to:
-   - the Google Sheet (SheetDB), if `SHEETDB_ENDPOINT` is set,
-   - **order-hub**, if `ORDER_HUB_ENDPOINT` is set.
-4. The visitor sees success if either accepted it. If both fail, the
+   fields, and sends the lead to **order-hub** (`ORDER_HUB_ENDPOINT`).
+4. The visitor sees success only if order-hub accepted it. Otherwise the
    visitor is offered a prefilled WhatsApp message instead.
 
 order-hub is called only by the website's server, never by a browser, so it
@@ -115,7 +113,8 @@ token → `401`; without `phone` → `400`.
 1. Website change deployed (this repo); does nothing until the variables are set.
 2. Build the receiver and the "طلبات الموقع" section in order-hub.
 3. Set the variables for Preview, send a test lead from a preview deploy, check it in order-hub.
-4. Set them for Production. The Sheet keeps running alongside.
+4. Set them for Production.
 
 The CallMeBot WhatsApp alert was removed on 2026-12-19: new leads are announced
-by order-hub's own notification bell.
+by order-hub's own notification bell. The Google Sheet (SheetDB) copy was
+removed on 2026-12-20: order-hub is now the only destination.

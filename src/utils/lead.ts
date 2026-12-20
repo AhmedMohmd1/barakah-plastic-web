@@ -31,7 +31,7 @@ export const newLeadId = (): string => {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 };
 
-/** Sends a lead to /api/lead (WhatsApp, Google Sheet, order-hub). Throws when it was not delivered. */
+/** Sends a lead to /api/lead, which forwards it to order-hub. Throws when it was not delivered. */
 export const sendLead = async (lead: Lead): Promise<void> => {
   const response = await fetch(LEAD_FORM_ENDPOINT, {
     method: 'POST',
