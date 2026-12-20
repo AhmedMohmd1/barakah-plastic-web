@@ -137,7 +137,7 @@ components:
 
 **Creative North Star: "The Print Shop Floor"**
 
-The site reads like the floor of a working print-and-bag shop: navy ink on clean white stock, hairline rules, plain facts, and a few orange marks that a printer would recognise. The orange triangle beside every section label is the arrow from the logo. The orange corners around the hero's product proof sheet are crop marks, and the orange line under "بشعارك الخاص" is an ink stroke drawn in from the right. These marks are the system's signature. They tell a buyer that this company prints, and they are small enough that the page still feels sober and trustworthy.
+The site reads like the floor of a working print-and-bag shop: navy ink on clean white stock, hairline rules, plain facts, and a few orange marks that a printer would recognise. The orange triangle beside every section label is the arrow from the logo. The orange corners around the hero photo are crop marks, and the orange line under "بشعارك الخاص" is an ink stroke drawn in from the right. These marks are the system's signature. They tell a buyer that this company prints, and they are small enough that the page still feels sober and trustworthy.
 
 The surfaces are friendly and tactile: pill buttons, softly rounded 16px cards and photos, generous padding, and white space between sections. Density is low and calm, because two kinds of visitor read it at once: a purchasing manager checking a supplier, and a small brand owner who wants a logo on a bag. Everything leads to one action, a quote request. Proof comes from real facts (founded 2011, 5+ lines, five categories, 27 governorates) set as big Cairo numerals, not from decoration.
 
@@ -214,7 +214,7 @@ A navy-and-white industrial palette, kept calm by restraint, with one hot orange
 
 ## Elevation & Depth
 
-The system is flat by default. Depth comes from tonal bands (white, Mist, navy) and hairline rules, not from shadows. Product cards, the contact panel, stats and steps have no shadow. Shadows appear only on things that float above the page: the navbar after scroll (`shadow-sm`), the open mobile menu, dialogs and the floating WhatsApp button (`shadow-lg`), and the mobile dock (a soft navy shadow cast upward, with an orange centre button lifted 24px above it).
+The system is flat by default. Depth comes from tonal bands (white, Mist, navy) and hairline rules, not from shadows. Product cards, the contact panel, stats and steps have no shadow. Shadows appear only on things that float above the page: the navbar after scroll (`shadow-sm`), the hero photo caption chip (`shadow-sm`), the open mobile menu, dialogs and the floating WhatsApp button (`shadow-lg`), and the mobile dock (a soft navy shadow cast upward, with an orange centre button lifted 24px above it).
 
 ### Shadow Vocabulary
 - **Header lift** (`shadow-sm`): the navbar once the page scrolls more than 10px, together with its hairline bottom border.
@@ -228,11 +228,11 @@ The system is flat by default. Depth comes from tonal bands (white, Mist, navy) 
 
 The shapes are soft and friendly, with one round shape for actions and one gentle curve for surfaces.
 
-- **Pills** (`rounded-full`): every button, the floating WhatsApp button, footer icon buttons and the ink underline.
-- **Soft corners** (16px): product photos, cards, the custom-request tile, the contact panel and the quote dialog.
+- **Pills** (`rounded-full`): every button, the floating WhatsApp button, footer icon buttons, the hero caption chip and the ink underline.
+- **Soft corners** (16px): product photos, cards, the custom-request tile, the contact panel, the quote dialog and the hero photo.
 - **Small corners** (12–14px): inputs (14px as rendered), the contact icon chips, mobile menu links and gallery thumbnails.
 - **Hairlines:** 1px rules in `border` (or `primary` at 15% on light grounds and white at 15% on navy) divide stats, FAQ items and spec rows. HowItWorks uses a dashed navy line at 25% after each step number.
-- **Print marks:** the eyebrow triangle is a small 8×9.6px clip-path pointing left, the same arrow as the logo. The hero's proof sheet has 22px L-shaped crop marks in 2px orange at all four corners.
+- **Print marks:** the eyebrow triangle is a small 8×9.6px clip-path pointing left, the same arrow as the logo. The hero photo has two 32px L-shaped crop marks in 2px orange at opposite corners.
 
 ## Components
 
@@ -250,10 +250,8 @@ Tactile and friendly: big pill targets, bold Tajawal labels and short colour tra
 ### Product Card
 The whole card is one link. It has a 4:3 photo with 16px corners on a white well (on a Mist band) that zooms to 1.04× over 500ms on hover, then a Cairo title, a two-line clamped description in Slate Text, and a Blue Ink "المواصفات والتفاصيل" link with an arrow. There is no border and no shadow. Photos are cropped from the bottom (`object-bottom`) because the source images have a printed title band at the top. On product pages below 640px, the other-products cards sit in one sideways swipe row (16rem cards, snapping) instead of a stacked list.
 
-### Hero Product Slider (press proof)
-The hero's visual is an auto-advancing slider of the five products (`HeroProductSlider`), set as a printer's proof sheet. The sheet is a square-cornered white panel with a 1px Hairline border and 22px orange crop marks at all four corners (the only square-cornered surface on the site: it is a sheet of stock, not a card). Its 4:3 stage has a faint Mist glow behind the product. Each product's name is set in Cairo 800 Navy Ink, right-aligned at the top (about 4.2vw on desktop, up to 4.25rem), and the product itself is a transparent cutout (`public/images/slides/product-<id>.webp`, made by `scripts/make-slide-cutouts.py`) standing in front of the name toward the left, tucked just under its last line, with a soft navy floor shadow and drop shadow. No photo backdrop and no caption chip.
-
-Under the stage, a ruled footer row carries the Blue Ink "المواصفات والتفاصيل" link (it names the product for screen readers), five square progress bars (10px tall, Hairline border, Mist fill; the active one fills with navy from the right over the 5s interval), the "01 / 05" counter in Cairo bold with tabular numerals, and a 44px pause/play button. Below 640px the bars and counter move to their own ruled row, full width. Slides crossfade over 500ms while the bag rises 16px on the house easing. It pauses on hover, keyboard focus, a hidden tab or the pause button, and swipes on touch (RTL: swiping right brings the next product). With reduced motion it does not autoplay, does not animate, and hides the pause button.
+### Hero Product Slider
+The hero's visual is an auto-advancing slider of the five products (`HeroProductSlider`), not a static photo. Each slide is a 4:3 crop of the product's card image (from `public/images/slides/`) with 16px corners and the two orange crop marks, and the whole slide links to its product page. A white caption chip (pill, `shadow-sm`, Navy Ink bold label with a left arrow) names the product at the bottom right. Under the photo sit pill dots (active: a 28px navy bar; others: 6px navy at 25%) and a small pause/play button. It advances every 4.5s with a 700ms slide on the house easing, pauses on hover, focus, a hidden tab or the pause button, and swipes on touch (RTL: the next slide comes from the left). With reduced motion it does not autoplay and does not animate.
 
 ### Custom-Request Tile
 A Navy Ink tile with 16px corners and 32px padding that fills the sixth grid slot. It has a white-toned eyebrow, a title, a short line of copy and an orange CTA. It is the only navy card on a light band.
