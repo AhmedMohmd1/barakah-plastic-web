@@ -278,3 +278,23 @@
   .stamp-press, .stamp-ripple, .ink-line { animation: none; }
   .stamp-ripple { opacity: 0; }
 }
+
+/* Hero slider, styled as a press proof (HeroProductSlider). */
+.proof-crop {
+  position: absolute;
+  z-index: 1;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-color: hsl(var(--cta));
+  pointer-events: none;
+}
+.proof-stage {
+  background: radial-gradient(ellipse 70% 55% at 50% 64%, hsl(var(--muted)) 0%, hsl(var(--background)) 72%);
+}
+/* The active bar fills over one interval; paused, it shows full. */
+.proof-progress { transform-origin: right; }
+.proof-progress.is-running { animation: proofFill linear both; }
+@keyframes proofFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .proof-progress.is-running { animation: none; }
+}

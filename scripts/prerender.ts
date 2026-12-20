@@ -20,7 +20,7 @@ type CreateApp = (url: string) => {
 
 const DIST = resolve("dist");
 const ROOT_EMPTY = '<div id="root"></div>';
-const HERO_PRELOAD = /\s*<link rel="preload" as="image" href="\/images\/slides\/product-1-800\.webp"[^>]*>/;
+const HERO_PRELOAD = /\s*<link rel="preload" as="image" href="\/images\/slides\/product-1\.webp"[^>]*>/;
 
 const routes = [
   { url: "/", file: "index.html", hydrate: true },
