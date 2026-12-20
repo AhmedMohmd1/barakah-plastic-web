@@ -1,7 +1,7 @@
 /**
  * Custom hook for managing product quote requests.
  * Owns only the modal open/close state and the selected product — the actual
- * submission (POST to SheetDB) lives inside RequestQuoteModal.
+ * submission (POST to /api/lead) lives inside RequestQuoteModal.
  */
 
 import { useState } from 'react';

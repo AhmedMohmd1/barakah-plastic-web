@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'barakah-static-v4';
-const DYNAMIC_CACHE = 'barakah-dynamic-v4';
+const STATIC_CACHE = 'barakah-static-v5';
+const DYNAMIC_CACHE = 'barakah-dynamic-v5';
 const LEGACY_CACHES = ['static-v1', 'static-v2', 'dynamic-v1'];
 
 const STATIC_ASSETS = [
@@ -73,31 +73,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Handle API requests
-  if (request.url.includes('sheetdb.io')) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          // Clone the response before using it
-          const responseClone = response.clone();
-          
-          // Cache successful API responses
-          if (response.status === 200) {
-            caches.open(DYNAMIC_CACHE).then((cache) => {
-              cache.put(request, responseClone);
-            });
-          }
-          
-          return response;
-        })
-        .catch(() => {
-          // Return cached response if network fails
-          return caches.match(request);
-        })
-    );
-    return;
-  }
-
   // Handle same-origin assets with network-first caching to avoid stale app code
   event.respondWith(
     fetch(request)
@@ -119,30 +94,3 @@ self.addEventListener('fetch', (event) => {
       })
   );
 });
-
-// Background sync for offline form submissions
-self.addEventListener('sync', (event) => {
-  if (event.tag === 'background-sync') {
-    event.waitUntil(doBackgroundSync());
-  }
-});
-
-async function doBackgroundSync() {
-  try {
-    const cache = await caches.open(DYNAMIC_CACHE);
-    const requests = await cache.keys();
-    
-    for (const request of requests) {
-      if (request.url.includes('sheetdb.io')) {
-        try {
-          await fetch(request);
-          await cache.delete(request);
-        } catch (error) {
-          console.log('Background sync failed for:', request.url);
-        }
-      }
-    }
-  } catch (error) {
-    console.log('Background sync failed:', error);
-  }
-} 
