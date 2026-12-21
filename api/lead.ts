@@ -34,7 +34,7 @@ type Lead = Record<Field, string> & {
   source: string;
   /** UUID made by the browser per submission (kept across retries), so order-hub can skip duplicates. */
   leadId: string;
-  /** Page the form was sent from, e.g. /products/3. */
+  /** Page the form was sent from, e.g. /products/cloth-bags. */
   pagePath: string;
   /** When this function received the lead (ISO-8601, UTC). */
   submittedAt: string;

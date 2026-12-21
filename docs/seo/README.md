@@ -30,6 +30,19 @@ Details: [listings-and-local.md §6](listings-and-local.md).
 6. **IndexNow is done.** Bing and Yandex are notified after each production deploy (see `scripts/indexnow.mjs`).
 
 ### Step 2: quick code fixes (developer, needs no owner input)
+**Done 2026-12-21**, together with step 3:
+- Titles, descriptions and H1s are rewritten.
+- Every product photo has alt text.
+- The home page has `FAQPage` markup.
+- The sitemap has `<lastmod>` and image entries.
+- `vercel.json` has `trailingSlash: false` and cache headers.
+- Card images use the WebP crops, and the gallery photo is fetched first. The JPEGs are WebP, the thumbnails are 160 px, and the logo is 5 KB.
+
+Still open:
+- **`sameAs`, `geo` and `priceRange`** wait on the owner's social links, Google Business Profile and prices.
+- **Per-product `og:image` was left out on purpose.** It would replace the banner preview with square product photos.
+
+The original list:
 - **New titles, descriptions and H1s.** The home H1 should contain the keyword. Product 1's title should contain "بلاستيك". Product 4's description is cut off mid-sentence, and the home description is too long. The exact copy is in [keywords-and-content.md §4](keywords-and-content.md).
 - **Descriptive alt text** on the home product cards and the gallery thumbnails (`ImageGallery.tsx`).
 - **LocalBusiness JSON-LD:** add `sameAs` (social and Google profile links), `geo` and `priceRange` in `src/utils/seo.ts`. Add `FAQPage` markup for the FAQ.
@@ -45,6 +58,8 @@ Details: [listings-and-local.md §6](listings-and-local.md).
 - **Per-product link-preview image** (`og:image`), so a shared product link shows that product.
 
 ### Step 3: keyword URLs (developer, do early or not at all)
+**Done 2026-12-21.** The old numeric URLs 308-redirect to the new ones.
+
 Move `/products/1`–`5` to `/products/printed-plastic-bags`, `/products/soft-bags`, `/products/cloth-bags`, `/products/cellophane-bags` and `/products/ziplock-bags`, with 301 redirects from the old URLs.
 
 ### Step 4: facts from the owner (one message)

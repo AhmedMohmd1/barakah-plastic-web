@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Pause, Play } from "lucide-react";
 import { PRODUCTS } from "@/constants/products";
+import { cardSrcSet, productPath } from "@/utils/productUtils";
 
 /**
  * Hero slides: one per product, 4:3 crops of each product's card image (bottom of the
@@ -10,10 +11,9 @@ import { PRODUCTS } from "@/constants/products";
  * Keep the first slide in sync with the hero preload in index.html (same srcset and sizes).
  */
 const SLIDE_SIZES = "(min-width: 1024px) 45vw, 100vw";
-const slideSrcSet = (id: number) =>
-  `/images/slides/product-${id}-480.webp 480w, /images/slides/product-${id}-800.webp 800w`;
+const slideSrcSet = cardSrcSet;
 
-const SLIDES = PRODUCTS.map(({ id, name }) => ({ id, name }));
+const SLIDES = PRODUCTS.map((p) => ({ id: p.id, name: p.name, path: productPath(p) }));
 const INTERVAL_MS = 4500;
 const SWIPE_PX = 40;
 
@@ -102,7 +102,7 @@ const HeroProductSlider = () => {
               return (
                 <Link
                   key={slide.id}
-                  to={`/products/${slide.id}`}
+                  to={slide.path}
                   role="group"
                   aria-roledescription="slide"
                   aria-label={`${i + 1} من ${count}: ${slide.name}`}

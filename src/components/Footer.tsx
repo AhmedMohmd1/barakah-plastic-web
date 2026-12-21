@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUp, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PRODUCTS } from "@/constants/products";
+import { productPath } from "@/utils/productUtils";
 import {
   BUILD_YEAR,
   FOUNDED_YEAR,
@@ -50,7 +51,7 @@ const Footer = () => {
           <div className="col-span-2 lg:col-span-4">
             {/* The logo file has a white background, so it sits on a white plate instead of being recoloured. */}
             <a href="/" onClick={onSectionClick("top")} className="inline-block rounded-xl bg-white px-4 py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary-dark">
-              <img src="/logo.png" alt="البركة بلاست — الصفحة الرئيسية" width={1200} height={518} className="h-11 w-auto" loading="lazy" />
+              <img src="/logo-320.webp" alt="البركة بلاست — الصفحة الرئيسية" width={320} height={138} className="h-11 w-auto" loading="lazy" />
             </a>
             <p className="mt-6 max-w-sm leading-relaxed text-white/70">
               مصنع شنط وأكياس وطباعة في قليوب منذ {FOUNDED_YEAR}. نصنع لمحلك شنطًا وأكياسًا تحمل شعارك: بلاستيك، سوفت، قماش، سلوفان وزيبلوك، بالجملة ومن مصنع واحد.
@@ -88,7 +89,7 @@ const Footer = () => {
             <ul>
               {PRODUCTS.map((product) => (
                 <li key={product.id}>
-                  <Link to={`/products/${product.id}`} className={linkClass}>
+                  <Link to={productPath(product)} className={linkClass}>
                     {product.name}
                   </Link>
                 </li>

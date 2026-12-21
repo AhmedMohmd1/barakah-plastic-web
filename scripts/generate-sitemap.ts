@@ -1,15 +1,55 @@
 // Runs before dev and build; writes public/sitemap.xml from the static product catalog.
+// Each URL lists its photos (Google image sitemap extension) and a <lastmod> taken from the
+// last commit that changed the site's content. If git history isn't available, lastmod is
+// left out rather than guessed: Google ignores lastmod values that aren't accurate.
+import { execSync } from "child_process";
 import { writeFileSync } from "fs";
 import { resolve } from "path";
 import { PRODUCTS } from "../src/constants/products";
 
 const BASE_URL = "https://elbarakaplast.com";
-const paths = ["/", ...PRODUCTS.map((p) => `/products/${p.id}`)];
+
+const lastModified = (): string | null => {
+  try {
+    const date = execSync("git log -1 --format=%cs -- src public/images index.html", {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
+  } catch {
+    return null;
+  }
+};
+
+const xmlEscape = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// Image filenames include Arabic: percent-encode them so the sitemap holds valid URLs.
+const absolute = (path: string) => xmlEscape(`${BASE_URL}${encodeURI(path)}`);
+
+const pages = [
+  { path: "/", images: ["/og-image.jpg", ...PRODUCTS.map((p) => p.image)] },
+  ...PRODUCTS.map((p) => ({
+    path: `/products/${p.slug}`,
+    images: [...new Set([p.image, ...(p.images ?? [])])],
+  })),
+];
+
+const lastmod = lastModified();
 const xml = [
   `<?xml version="1.0" encoding="UTF-8"?>`,
-  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-  ...paths.map((p) => `  <url>\n    <loc>${BASE_URL}${p}</loc>\n  </url>`),
+  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">`,
+  ...pages.map((page) =>
+    [
+      `  <url>`,
+      `    <loc>${absolute(page.path)}</loc>`,
+      ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
+      ...[...new Set(page.images)].map(
+        (src) => `    <image:image>\n      <image:loc>${absolute(src)}</image:loc>\n    </image:image>`,
+      ),
+      `  </url>`,
+    ].join("\n"),
+  ),
   `</urlset>`,
 ].join("\n");
-writeFileSync(resolve("public/sitemap.xml"), xml);
-console.log(`sitemap.xml written (${paths.length} entries)`);
+writeFileSync(resolve("public/sitemap.xml"), xml + "\n");
+console.log(`sitemap.xml written (${pages.length} URLs${lastmod ? `, lastmod ${lastmod}` : ""})`);

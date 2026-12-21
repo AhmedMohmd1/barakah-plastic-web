@@ -83,7 +83,8 @@ const Navbar = () => {
         <div className="flex h-[4.5rem] md:h-20 items-center justify-between">
           <div className="flex items-center gap-6 md:gap-12">
             <a href="/" onClick={onNavClick('top')} className={cn("flex min-h-11 items-center rounded-lg shrink-0", focusRing)}>
-              <img src="/logo.png" alt="البركة بلاست — الصفحة الرئيسية" className="h-10 md:h-12" />
+              {/* 320px copy of logo.png (keep logo.png for structured data and icons). */}
+              <img src="/logo-320.webp" alt="البركة بلاست — الصفحة الرئيسية" width={320} height={138} className="h-10 w-auto md:h-12" />
             </a>
 
             {/* Desktop Navigation */}

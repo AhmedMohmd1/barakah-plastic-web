@@ -15,11 +15,11 @@
 
 ## المنتجات (Products)
 
-- [شنط مطبوعة بشعارك](https://elbarakaplast.com/products/1): شنط بلاستيك متينة بطباعة الشعار على وجه أو وجهين.
-- [شنط سوفت لمحلات الملابس](https://elbarakaplast.com/products/2): شنط ناعمة بمظهر راقٍ لمحلات الملابس.
-- [شنط قماش](https://elbarakaplast.com/products/3): شنط قطن 100% قابلة للغسيل وإعادة الاستخدام.
-- [أكياس سلوفان بشريط لاصق](https://elbarakaplast.com/products/4): أكياس شفافة للهدايا والمنتجات الصغيرة.
-- [أكياس زيبلوك بسحاب](https://elbarakaplast.com/products/5): أكياس بسحاب لحفظ الطعام والمنتجات.
+- [شنط بلاستيك مطبوعة بشعارك](https://elbarakaplast.com/products/printed-plastic-bags): شنط بلاستيك متينة بطباعة الشعار على وجه أو وجهين.
+- [شنط سوفت لمحلات الملابس](https://elbarakaplast.com/products/soft-bags): شنط ناعمة بمظهر راقٍ لمحلات الملابس.
+- [شنط قماش قطن مطبوعة](https://elbarakaplast.com/products/cloth-bags): شنط قطن 100% قابلة للغسيل وإعادة الاستخدام.
+- [أكياس سلوفان بشريط لاصق](https://elbarakaplast.com/products/cellophane-bags): أكياس شفافة لتغليف الملابس والهدايا والمنتجات الصغيرة.
+- [أكياس زيبلوك بسحاب](https://elbarakaplast.com/products/ziplock-bags): أكياس بسحاب لحفظ الطعام والملابس والمنتجات.
 
 ## التواصل (Contact)
 

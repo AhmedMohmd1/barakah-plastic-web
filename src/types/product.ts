@@ -6,7 +6,12 @@ export interface Specification {
 
 export interface Product {
   id: number;
+  /** Keyword URL segment: the page lives at /products/<slug>. The old /products/<id> URLs 308 to it (vercel.json). */
+  slug: string;
   name: string;
+  /** Search-result title (≤60 characters) and meta description (≤155). */
+  seoTitle: string;
+  seoDescription: string;
   description: string;
   image: string;
   images?: string[];

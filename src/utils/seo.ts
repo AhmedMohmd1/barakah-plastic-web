@@ -13,12 +13,14 @@ import {
 } from '@/constants/company';
 import { PRODUCTS } from '@/constants/products';
 import type { Product } from '@/types/product';
+import { productPath } from '@/utils/productUtils';
 
 export const SITE_NAME = 'البركة بلاست';
 
-export const HOME_TITLE = 'مصنع شنط وأكياس بلاستيك مطبوعة بالجملة | البركة بلاست';
+export const HOME_TITLE = 'مصنع شنط بلاستيك مطبوعة بالجملة في قليوب | البركة بلاست';
+// Keep under ~155 characters, or search results cut it off.
 export const HOME_DESCRIPTION =
-  `البركة بلاست مصنع في قليوب منذ ${FOUNDED_YEAR} لإنتاج وطباعة الشنط البلاستيك والسوفت والقماش وأكياس السلوفان والزيبلوك بشعارك بالجملة. ابدأ من 50 كيلو، وتوصيل لكل المحافظات.`;
+  `مصنع شنط وأكياس بلاستيك مطبوعة بشعارك منذ ${FOUNDED_YEAR}: شنط بلاستيك وسوفت وقماش وأكياس سلوفان وزيبلوك بالجملة. من 50 كيلو، عينة مجانية، وتوصيل لكل المحافظات.`;
 
 const PHONE_INTL = '+20-100-992-3040';
 const ORG_ID = `${SITE_URL}/#organization`;
@@ -30,10 +32,9 @@ export const clip = (text: string, max = 158) => {
   return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
 };
 
-export const productUrl = (product: Pick<Product, 'id'>) => `${SITE_URL}/products/${product.id}`;
-export const productTitle = (product: Product) => `${product.name} بالجملة | ${SITE_NAME}`;
-export const productDescription = (product: Product) =>
-  clip(`${product.description} اطلب عرض سعر من مصنع البركة بلاست في قليوب، مع توصيل لكل المحافظات.`);
+export const productUrl = (product: Pick<Product, 'slug'>) => `${SITE_URL}${productPath(product)}`;
+export const productTitle = (product: Product) => product.seoTitle;
+export const productDescription = (product: Product) => clip(product.seoDescription);
 
 /** The business, the site, and the catalog: used on the home page. */
 export const homeJsonLd = () => ({

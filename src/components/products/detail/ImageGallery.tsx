@@ -3,6 +3,7 @@ import React from 'react';
 import { ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PRODUCT_IMAGE_ALTS } from '@/constants/products';
+import { thumbPath } from '@/utils/productUtils';
 
 interface ImageGalleryProps {
   images: string[];
@@ -40,6 +41,10 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
         <img
           src={images[selectedImage]}
           alt={PRODUCT_IMAGE_ALTS[images[selectedImage]] ?? `${productName}: صورة ${selectedImage + 1}`}
+          // The main photo is the page's largest element (LCP): fetch it first.
+          {...{ fetchpriority: 'high' }}
+          width={1024}
+          height={1024}
           className="w-full h-full object-contain lg:object-cover transition-transform duration-300"
           onError={handleImageError}
         />
@@ -99,10 +104,17 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
                 }`}
               >
                 <img
-                  src={img}
-                  alt=""
+                  src={thumbPath(img)}
+                  alt={PRODUCT_IMAGE_ALTS[img] ?? `${productName}: صورة ${index + 1}`}
+                  width={160}
+                  height={160}
+                  loading="lazy"
                   className="w-full h-full object-cover"
-                  onError={handleImageError}
+                  // A missing thumbnail falls back to the full photo before the placeholder.
+                  onError={(event) => {
+                    if (event.currentTarget.src.includes('/images/thumbs/')) event.currentTarget.src = img;
+                    else handleImageError(event);
+                  }}
                 />
               </button>
             ))}

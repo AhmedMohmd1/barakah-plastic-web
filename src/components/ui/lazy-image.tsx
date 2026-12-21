@@ -7,6 +7,10 @@ interface LazyImageProps {
   className?: string;
   imgClassName?: string;
   fallbackSrc?: string;
+  srcSet?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
   onLoad?: () => void;
   onError?: () => void;
 }
@@ -17,6 +21,10 @@ const LazyImage: React.FC<LazyImageProps> = ({
   className,
   imgClassName,
   fallbackSrc,
+  srcSet,
+  sizes,
+  width,
+  height,
   onLoad,
   onError,
 }) => {
@@ -63,6 +71,11 @@ const LazyImage: React.FC<LazyImageProps> = ({
         <img
           ref={imgRef}
           src={currentSrc}
+          // Drop the srcset once we fall back, or the browser keeps picking the broken candidates.
+          srcSet={currentSrc === src ? srcSet : undefined}
+          sizes={currentSrc === src ? sizes : undefined}
+          width={width}
+          height={height}
           alt={alt}
           className={cn(
             'transition-opacity duration-300',

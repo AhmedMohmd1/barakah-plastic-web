@@ -1,7 +1,7 @@
 // Runs after `vite build` (client, into dist/) and `vite build --ssr` (into dist-ssr/).
 // Renders every route to static HTML so crawlers and link previews get the real page:
 //   /              -> dist/index.html
-//   /products/:id  -> dist/products/:id.html   (served at /products/:id via cleanUrls)
+//   /products/:slug -> dist/products/:slug.html (served at /products/:slug via cleanUrls)
 //   anything else  -> dist/404.html            (Vercel serves it with a 404 status)
 // The browser hydrates the prerendered markup (see src/main.tsx).
 import { mkdirSync, readFileSync, writeFileSync } from "fs";
@@ -24,7 +24,7 @@ const HERO_PRELOAD = /\s*<link rel="preload" as="image" href="\/images\/slides\/
 
 const routes = [
   { url: "/", file: "index.html", hydrate: true },
-  ...PRODUCTS.map((p) => ({ url: `/products/${p.id}`, file: `products/${p.id}.html`, hydrate: true })),
+  ...PRODUCTS.map((p) => ({ url: `/products/${p.slug}`, file: `products/${p.slug}.html`, hydrate: true })),
   // Rendered for a path no route matches, so it shows the NotFound page. Not hydrated:
   // the browser renders it fresh for whatever URL was requested.
   { url: "/404", file: "404.html", hydrate: false },

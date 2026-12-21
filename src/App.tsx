@@ -51,7 +51,7 @@ const App = () => {
       {/* The router comes from outside: BrowserRouter in main.tsx, StaticRouter in entry-server.tsx. */}
       <Routes>
         <Route path="/" element={<Index />} />
-        <Route path="/products/:productId" element={<Suspense fallback={pageFallback}><ProductDetails /></Suspense>} />
+        <Route path="/products/:slug" element={<Suspense fallback={pageFallback}><ProductDetails /></Suspense>} />
         <Route path="*" element={<Suspense fallback={pageFallback}><NotFound /></Suspense>} />
       </Routes>
     </ErrorBoundary>

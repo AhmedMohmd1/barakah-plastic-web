@@ -7,6 +7,7 @@ import Products from '@/components/Products';
 import HowItWorks from '@/components/HowItWorks';
 import FactoryProof from '@/components/FactoryProof';
 import Faq from '@/components/Faq';
+import { faqJsonLd } from '@/components/faqData';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import FloatingButtons from '@/components/FloatingButtons';
@@ -32,6 +33,7 @@ const Index = () => {
         <meta name="twitter:title" content={HOME_TITLE} />
         <meta name="twitter:description" content={HOME_DESCRIPTION} />
         <script type="application/ld+json">{JSON.stringify(homeJsonLd())}</script>
+        <script type="application/ld+json">{JSON.stringify(faqJsonLd())}</script>
       </Helmet>
       <a
         href="#main-content"

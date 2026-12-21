@@ -18,9 +18,9 @@ const Hero = () => {
     <section id="hero" className="bg-background pt-10 pb-20 md:pt-16 md:pb-28">
       <div className="container-custom grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div className="mount-fade-in-up">
-          <span className="eyebrow">مصنع شنط وأكياس وطباعة · قليوب</span>
-
+          {/* The eyebrow is part of the H1 so the heading carries the search phrase; it keeps its small style. */}
           <h1 className="display text-primary text-balance mb-6">
+            <span className="eyebrow flex w-fit font-tajawal">مصنع شنط وأكياس بلاستيك مطبوعة · قليوب</span>{" "}
             كل شنطة بتخرج من محلك
             <br />
             <span className="relative inline-block">

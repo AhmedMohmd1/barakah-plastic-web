@@ -51,7 +51,7 @@ Content-Type: application/json; charset=utf-8
   "quantity": "1000 قطعة",
   "size": "30×40 سم",
   "message": "",
-  "pagePath": "/products/3",
+  "pagePath": "/products/cloth-bags",
   "submittedAt": "2026-12-15T10:30:00.000Z"
 }
 ```
@@ -71,7 +71,7 @@ of whitespace collapsed to one space; a value cut at its limit ends with `…`.
 | `quantity` | string ≤ 40, may be `""` | Free text, e.g. `200 كجم`, `1000 قطعة` |
 | `size` | string ≤ 60, may be `""` | Size or thickness, free text |
 | `message` | string ≤ 600, may be `""` | Optional in both forms (since 2026-12-20, the contact form no longer requires it) |
-| `pagePath` | string ≤ 200, may be `""` | Page the form was sent from: `/` or `/products/<id>` |
+| `pagePath` | string ≤ 200, may be `""` | Page the form was sent from: `/` or `/products/<slug>` (e.g. `/products/cloth-bags`; leads sent before 2026-12-21 have `/products/<id>`) |
 | `submittedAt` | ISO-8601 UTC | When the website's server received the lead |
 
 Minimum orders the site states (for context when quoting): 50 kg for plastic
@@ -103,7 +103,7 @@ Run these against order-hub with the token set there:
 curl -i -X POST "$ORDER_HUB_ENDPOINT" \
   -H "Authorization: Bearer $ORDER_HUB_TOKEN" \
   -H "Content-Type: application/json; charset=utf-8" \
-  --data '{"leadId":"3f2b8c1e-7a4d-4e0b-9c55-1b2d3e4f5a6b","source":"quote","name":"أحمد محمد","phone":"01012345678","company":"مخبز النور","email":"","product":"شنط قماش","quantity":"1000 قطعة","size":"30×40 سم","message":"","pagePath":"/products/3","submittedAt":"2026-12-15T10:30:00.000Z"}'
+  --data '{"leadId":"3f2b8c1e-7a4d-4e0b-9c55-1b2d3e4f5a6b","source":"quote","name":"أحمد محمد","phone":"01012345678","company":"مخبز النور","email":"","product":"شنط قماش","quantity":"1000 قطعة","size":"30×40 سم","message":"","pagePath":"/products/cloth-bags","submittedAt":"2026-12-15T10:30:00.000Z"}'
 ```
 
 Expect `201`; the same command again → `200` with `"duplicate": true`; a wrong

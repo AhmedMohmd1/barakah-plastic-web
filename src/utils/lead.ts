@@ -17,7 +17,7 @@ export interface Lead {
   website?: string;
   /** Per-submission UUID from newLeadId(); reuse it when the visitor retries, so order-hub can skip duplicates. */
   leadId?: string;
-  /** Page the form was sent from, e.g. /products/3. Read at submit time only (never during render). */
+  /** Page the form was sent from, e.g. /products/cloth-bags. Read at submit time only (never during render). */
   pagePath?: string;
 }
 

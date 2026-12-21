@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { NotFoundState, PageShell } from '@/components/PageShell';
 
 import ProductDetailContent from '@/components/products/ProductDetailContent';
@@ -12,18 +12,23 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { getProductById } from '@/utils/productUtils';
+import { getProductById, getProductBySlug, productPath } from '@/utils/productUtils';
 import { PRODUCTS } from '@/constants/products';
 import { productDescription, productJsonLd, productTitle, productUrl } from '@/utils/seo';
 
 const ProductDetails = () => {
-  const { productId } = useParams();
+  const { slug } = useParams();
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [productId]);
+  }, [slug]);
 
-  const product = productId && /^\d+$/.test(productId) ? getProductById(PRODUCTS, parseInt(productId, 10)) : undefined;
+  // Old numeric URLs (/products/1). In production vercel.json redirects them before
+  // the app loads; this covers the dev server and any in-app link left behind.
+  const legacy = slug && /^\d+$/.test(slug) ? getProductById(PRODUCTS, parseInt(slug, 10)) : undefined;
+  if (legacy) return <Navigate to={productPath(legacy)} replace />;
+
+  const product = slug ? getProductBySlug(PRODUCTS, slug) : undefined;
 
   if (!product) {
     return (

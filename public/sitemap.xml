@@ -1,21 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://elbarakaplast.com/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/og-image.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/01_%D8%B4%D9%86%D8%B7_%D9%85%D8%B7%D8%A8%D9%88%D8%B9%D8%A9_%D8%A8%D8%B4%D8%B9%D8%A7%D8%B1%D9%83_1x1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/softbagsCover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/canvas.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/solfan1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/ziplock-bag-2.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://elbarakaplast.com/products/1</loc>
+    <loc>https://elbarakaplast.com/products/printed-plastic-bags</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/01_%D8%B4%D9%86%D8%B7_%D9%85%D8%B7%D8%A8%D9%88%D8%B9%D8%A9_%D8%A8%D8%B4%D8%B9%D8%A7%D8%B1%D9%83_1x1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/plasticbag2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A7%D8%AA_%D8%A7%D9%84%D8%B5%D9%8A%D8%B1%D9%81%D9%8A_%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9_%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://elbarakaplast.com/products/2</loc>
+    <loc>https://elbarakaplast.com/products/soft-bags</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/softbagsCover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/softbag2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/ROJADA_%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9_%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://elbarakaplast.com/products/3</loc>
+    <loc>https://elbarakaplast.com/products/cloth-bags</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/canvas.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/canvas2.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://elbarakaplast.com/products/4</loc>
+    <loc>https://elbarakaplast.com/products/cellophane-bags</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/solfan1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/solfan2.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://elbarakaplast.com/products/5</loc>
+    <loc>https://elbarakaplast.com/products/ziplock-bags</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/ziplock-bag-2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/ziplockBag.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://elbarakaplast.com/images/ziplockBag1.webp</image:loc>
+    </image:image>
   </url>
 </urlset>
