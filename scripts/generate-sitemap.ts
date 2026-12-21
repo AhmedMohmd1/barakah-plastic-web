@@ -1,7 +1,8 @@
 // Runs before dev and build; writes public/sitemap.xml from the static product catalog.
 // Each URL lists its photos (Google image sitemap extension) and a <lastmod> taken from the
-// last commit that changed the site's content. If git history isn't available, lastmod is
-// left out rather than guessed: Google ignores lastmod values that aren't accurate.
+// last commit that changed the site's content. On a Vercel build without git history it is the
+// build date (every deploy follows a push). Otherwise it is left out rather than guessed:
+// Google ignores lastmod values that aren't accurate.
 import { execSync } from "child_process";
 import { writeFileSync } from "fs";
 import { resolve } from "path";
@@ -15,10 +16,11 @@ const lastModified = (): string | null => {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     }).trim();
-    return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) return date;
   } catch {
-    return null;
+    // no git: fall through
   }
+  return process.env.VERCEL ? new Date().toISOString().slice(0, 10) : null;
 };
 
 const xmlEscape = (s: string) =>
