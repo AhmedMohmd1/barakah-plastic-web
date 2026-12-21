@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Arabic-language marketing/catalog site for البركة بلاست (Baraka Plast), a plastic bag manufacturer. Single-page landing plus product detail pages. Originally generated with Lovable (see `lovable-tagger` plugin and the `gptengineer.js` script in `index.html` — that script tag has a comment saying not to remove it).
+Arabic-language marketing/catalog site for البركة بلاست (Baraka Plast), a plastic bag manufacturer. Single-page landing plus product detail pages. Originally generated with Lovable (see the `lovable-tagger` plugin, dev only). The Lovable `gptengineer.js` script was removed from `index.html` on 2026-12-21 at the owner's request; don't re-add it.
 
 The entire UI is Arabic and the document is RTL (`<html lang="ar" dir="rtl">` in `index.html`). Keep new UI text in Arabic and layout RTL-aware. Fonts are Cairo/Tajawal (Tailwind `font-cairo` / `font-tajawal`).
 
@@ -50,7 +50,7 @@ Vite + React 18 + TypeScript + Tailwind + shadcn/ui (Radix primitives in `src/co
 - Colours: `primary` #0f1b3d (navy, also the text colour), `primary-light` #1e3a5f, `primary-dark` (footer), `secondary` #3b6fa0 (blue accent), `secondary-ink` #1e3a5f (the blue for text under 18px; raw `text-secondary` does pass AA, at 5.4:1 on white, but DESIGN.md's Blue Ink Rule keeps small blue text in `secondary-ink`). `--accent*` is a legacy alias of the same blue; `sidebar-*` tokens are unused shadcn leftovers.
 - `cta` (#f47a00, the logo orange) is used for two things only: the quote-request action (`.btn-cta`, always with navy text; white fails AA) and the small print marks (the eyebrow triangle `::before`, the hero crop marks, the hero ink underline). Secondary actions use `.btn-outline` (`.btn-outline-light` on navy).
 - Bands: white page, `bg-muted` alternate band, and `bg-primary` as the one navy band (FactoryProof). Content is flat: shadows only on floating chrome (navbar after scroll, dialogs, the dock, the WhatsApp button).
-- Type: `font-cairo` for headings and numbers, Tajawal for body. `index.html` loads Cairo 400/600/700/800 and Tajawal 400/700 only, so `font-medium`/`font-semibold` on Tajawal render as 400/700. No letter-spacing or uppercase on Arabic.
+- Type: `font-cairo` for headings and numbers, Tajawal for body. The fonts are self-hosted in `public/fonts/` (`@font-face` at the top of `src/index.css`, no Google Fonts request): Cairo is a variable font covering 400–800, Tajawal has 400 and 700 only, so `font-medium`/`font-semibold` on Tajawal render as 400/700. `index.html` preloads the three Arabic files. `/fonts/*` is cached for a year, so a replaced font file needs a new filename (they carry the Google Fonts version, e.g. `-v31`). No letter-spacing or uppercase on Arabic.
 - Shared classes: `section-padding` (vertical only), `container-custom`, `display` (hero H1), `heading-2`/`heading-3`, `eyebrow`, `tri-mark`, `btn-cta`/`btn-outline`/`btn-outline-light` (plus `btn-sm`, the compact header size), `modern-input`, and scroll reveal (`scroll-animate` + `useScrollAnimation`). Every animation has a `prefers-reduced-motion` fallback; keep it that way.
 - The old dead styles (`.stamp-*`, `.dot-pattern-overlay`, `.card-shadow`, `.heading-1`, `.nav-link-underline`, `.mount-fade-in`, `.mount-delay-*`, and the `sora`/`manrope` fonts) were deleted in 2026-12. `.mount-fade-in-up` (hero entrance) and the `premium` easing (`ease-premium`, the hero slider) are live.
 

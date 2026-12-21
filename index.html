@@ -5,12 +5,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preload" as="image" href="/images/slides/product-1-800.webp" imagesrcset="/images/slides/product-1-480.webp 480w, /images/slides/product-1-800.webp 800w" imagesizes="(min-width: 1024px) 45vw, 100vw" fetchpriority="high" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;700&display=swap"
-    />
+    <!-- Self-hosted fonts (@font-face in src/index.css): preload the Arabic files every page uses. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/cairo-arabic-v31.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/tajawal-arabic-400-v12.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/tajawal-arabic-700-v12.woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -37,8 +35,6 @@
 
   <body>
     <div id="root"></div>
-    <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
-    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

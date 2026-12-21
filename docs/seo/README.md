@@ -101,5 +101,5 @@ After 4–6 weeks, review the Search Console queries for each page. Strengthen p
 
 ## What the audits could not check
 - **Search location:** keyword research ran on a US search engine, not google.com.eg, with no volume data. Confirm priorities in Search Console and Google Trends.
-- **`gptengineer.js`:** this Lovable script was blocked during the speed test, so its cost wasn't measured. Removing it is the owner's call.
+- **`gptengineer.js`:** this Lovable script was blocked during the speed test, so its cost wasn't measured. It was removed on 2026-12-21 at the owner's request.
 - **Hosts this session couldn't reach:** `www.elbarakaplast.com` and the lovable.app copy.
