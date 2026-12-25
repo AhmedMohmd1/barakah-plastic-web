@@ -1,6 +1,7 @@
 import { toast } from 'sonner';
 import { LEAD_FORM_ENDPOINT } from '@/constants/contact';
 import { WHATSAPP_URL } from '@/constants/company';
+import { trackEvent } from '@/utils/analytics';
 
 /** Payload accepted by api/lead.ts. Keep the keys in step with that file. */
 export interface Lead {
@@ -66,7 +67,10 @@ export const toastLeadFailed = (message: string, lead: Lead) => {
     duration: 20000,
     action: {
       label: 'أرسله على واتساب',
-      onClick: () => window.open(leadWhatsAppUrl(lead), '_blank', 'noopener,noreferrer'),
+      onClick: () => {
+        trackEvent('whatsapp_click');
+        window.open(leadWhatsAppUrl(lead), '_blank', 'noopener,noreferrer');
+      },
     },
   });
 };

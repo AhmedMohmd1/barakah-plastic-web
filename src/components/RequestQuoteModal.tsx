@@ -7,6 +7,7 @@ import { FormField } from '@/components/ui/form-field';
 import { useForm } from '@/hooks/useForm';
 import { PRODUCTS, PRODUCT_IMAGE_FALLBACK, PRODUCT_OTHER_OPTION } from "@/constants/products";
 import { LEAD_FORM_ENDPOINT } from "@/constants/contact";
+import { trackEvent } from "@/utils/analytics";
 import { leadWhatsAppUrl, newLeadId, toastLeadFailed, type Lead } from "@/utils/lead";
 import { normalizePhone } from "@/utils/validation";
 import { LEAD_LABELS, LEAD_MESSAGES, LEAD_PLACEHOLDERS } from "@/constants/leadForm";
@@ -62,6 +63,8 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
     errorMessage: LEAD_MESSAGES.failure,
     errorToast: (message, submitted) => toastLeadFailed(message, submitted as unknown as Lead),
     onSuccess: () => {
+      // Bots that fill the honeypot get a success reply too; don't count them.
+      if (!honeypot.trim()) trackEvent('generate_lead');
       leadIdRef.current = null;
       setHoneypot('');
       onClose();
