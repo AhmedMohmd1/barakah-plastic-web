@@ -18,7 +18,7 @@ Date: 2026-12-21. Scope: keyword targeting and on-page content only (technical, 
 5. **Some meta descriptions are too long or cut off.** Home is 162 characters (over 155). Product 4 is cut by `clip()` and ends in "…توصيل لكل…". Product 3 is 158.
 6. **The URLs carry no keywords:** `/products/1`…`/products/5`.
 7. **Directories and marketplaces own the results.** Almost every Arabic query I ran (مصنع شنط بلاستيك مطبوعة، أكياس بلاستيك بالجملة، طباعة شنط، شبرا الخيمة…) returned **yellowpages.com.eg** keyword pages. Next came Jumia/Amazon.eg/OpenSooq retail listings, then small packaging shops (ikhlaspack.com, elsalhia.com, saheb-elsaada.com) and one content page (palastic.com). I found **no strong specialist manufacturer website** ranking for these queries, so a factory site with deep, specific content is competing against weak pages. A search for "البركة بلاست قليوب شنط" returned **nothing about the business**: the brand isn't visible in search yet.
-8. **"شنط قماش" is ambiguous.** The site sells **100% cotton** bags. Many Egyptian searches for شنط قماش mean **non-woven (سبونبوند / غير منسوج)** bags. The page should say "قطن / كانفاس" clearly, and the owner should say whether they also make non-woven bags (see §5).
+8. **"شنط قماش" is ambiguous.** The site sells **100% cotton** bags. Many Egyptian searches for شنط قماش mean **non-woven (سبونبوند / غير منسوج)** bags. The page should say "قطن / كانفاس" clearly, and the owner should say whether they also make non-woven bags (see §5). **Updated 2026-12-25:** the owner's price list and photos show the cloth bags are non-woven (غير منسوج), not cotton. The page now says so; ignore the cotton/canvas wording and keywords in this report.
 
 ---
 
