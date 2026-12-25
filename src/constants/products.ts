@@ -77,7 +77,11 @@ export const PRODUCTS = [
     description:
       "شنط قطن 100% قابلة للغسيل وإعادة الاستخدام، يحتفظ بها عميلك فيبقى شعارك أمامه لفترة طويلة.",
     image: "/images/canvas.webp",
-    images: ["/images/canvas.webp", "/images/canvas2.webp"],
+    images: [
+      "/images/canvas.webp",
+      "/images/canvas2.webp",
+      "/images/cloth-bags-price-list-2026-12.webp",
+    ],
     specifications: [
       { name: "المادة", value: "قماش قطني 100%" },
       { name: "المقاسات", value: "متوسط وكبير" },
@@ -155,12 +159,22 @@ export const PRODUCT_IMAGE_ALTS: Record<string, string> = {
   "/images/ROJADA_النسخة_النهائية.webp": "شنطة سوفت بيضاء بيد مدمجة، مطبوع عليها شعار محل ملابس",
   "/images/canvas.webp": "شنطة قماش بيضاء بيد مقصوصة، مطبوع عليها شعار شركة",
   "/images/canvas2.webp": "شنطة قماش بيضاء من الأمام، مطبوع عليها شعار شركة وبيانات التواصل",
+  "/images/cloth-bags-price-list-2026-12.webp":
+    "قائمة مقاسات وأسعار شنط القماش غير المنسوج بمقبض مفرغ، مطبوعة لون واحد على وجه واحد: من 2.85 للقطعة مقاس 16×23 إلى 11.50 للقطعة مقاس 50×60",
   "/images/solfan1.webp": "أكياس سلوفان شفافة بشريط لاصق، أحدها يغلّف قميصًا",
   "/images/solfan2.webp": "رصة أكياس سلوفان شفافة وقميص مغلّف في كيس منها",
   "/images/ziplock-bag-2.webp": "كيس زيبلوك أبيض بسحاب",
   "/images/ziplockBag.webp": "ملابس مطوية داخل أكياس زيبلوك شفافة بسحاب",
   "/images/ziplockBag1.webp": "أكياس زيبلوك شفافة بسحاب",
 };
+
+/**
+ * Gallery images with text that must stay whole (price lists). The desktop gallery crops
+ * photos to a square; these are fitted inside it instead.
+ */
+export const UNCROPPED_IMAGES: ReadonlySet<string> = new Set([
+  "/images/cloth-bags-price-list-2026-12.webp",
+]);
 
 /** Picker value for "other / several products", shared by the quote modal and the Contact form. */
 export const PRODUCT_OTHER_OPTION = "أخرى / أكثر من منتج";

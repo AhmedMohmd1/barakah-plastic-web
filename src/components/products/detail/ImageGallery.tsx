@@ -2,7 +2,7 @@
 import React from 'react';
 import { ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { PRODUCT_IMAGE_ALTS } from '@/constants/products';
+import { PRODUCT_IMAGE_ALTS, UNCROPPED_IMAGES } from '@/constants/products';
 import { thumbPath } from '@/utils/productUtils';
 
 interface ImageGalleryProps {
@@ -45,7 +45,9 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
           {...{ fetchpriority: 'high' }}
           width={1024}
           height={1024}
-          className="w-full h-full object-contain lg:object-cover transition-transform duration-300"
+          className={`w-full h-full object-contain transition-transform duration-300 ${
+            UNCROPPED_IMAGES.has(images[selectedImage]) ? '' : 'lg:object-cover'
+          }`}
           onError={handleImageError}
         />
         
