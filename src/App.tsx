@@ -4,6 +4,7 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import Index from "./pages/Index";
 import { lazy, Suspense, useEffect } from "react";
 import { preloadCriticalResources } from "@/utils/preloader";
+import { trackWhatsAppClicks } from "@/utils/analytics";
 
 // Index is the landing page and stays in the main bundle; the other routes load on demand.
 const ProductDetails = lazy(() => import("./pages/ProductDetails"));
@@ -12,6 +13,8 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const pageFallback = <div className="min-h-screen bg-background" />;
 
 const App = () => {
+  useEffect(() => trackWhatsAppClicks(), []);
+
   useEffect(() => {
     preloadCriticalResources();
 
