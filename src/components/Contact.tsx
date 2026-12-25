@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import SectionHeader from './SectionHeader';
 import { toast } from 'sonner';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { trackEvent } from '@/utils/analytics';
 import { newLeadId, sendLead, toastLeadFailed, type Lead } from '@/utils/lead';
 import { PRODUCTS, PRODUCT_OTHER_OPTION } from '@/constants/products';
 import { COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL, COMPANY_EMAIL, WHATSAPP_URL, COMPANY_ADDRESS, COMPANY_MAPS_URL, COMPANY_HOURS } from '@/constants/company';
@@ -85,6 +86,8 @@ const Contact = () => {
     };
     try {
       await sendLead(lead);
+      // Bots that fill the honeypot get a success reply too; don't count them.
+      if (!honeypot.trim()) trackEvent('generate_lead');
       leadIdRef.current = null;
       toast.success(LEAD_MESSAGES.success);
       setFormData({ name: '', company: '', phone: '', email: '', product: '', quantity: '', size: '', message: '' });
