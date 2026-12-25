@@ -35,10 +35,10 @@ Rules:
 ### Short descriptions to reuse
 
 **Arabic (≈ 600 characters, fits Google Business Profile's 750 limit):**
-> البركة بلاست مصنع في قليوب بالقليوبية منذ 2011، متخصص في تصنيع وطباعة الشنط والأكياس بالجملة بشعارك: شنط بلاستيك مطبوعة، شنط سوفت لمحلات الملابس، شنط قماش قطن، أكياس سلوفان بشريط لاصق، وأكياس زيبلوك بسحاب. الطباعة بلون واحد أو أكثر على وجه أو وجهين، ونصمم لك الشعار أو نعدّل تصميمك، مع عينة مجانية قبل التنفيذ. أقل كمية 50 كيلو للشنط البلاستيك و100 قطعة للشنط القماش. التجهيز من 7 إلى 10 أيام، والتوصيل لكل محافظات مصر. اطلب عرض سعر على واتساب 01009923040.
+> البركة بلاست مصنع في قليوب بالقليوبية منذ 2011، متخصص في تصنيع وطباعة الشنط والأكياس بالجملة بشعارك: شنط بلاستيك مطبوعة، شنط سوفت لمحلات الملابس، شنط قماش غير منسوج، أكياس سلوفان بشريط لاصق، وأكياس زيبلوك بسحاب. الطباعة بلون واحد أو أكثر على وجه أو وجهين، ونصمم لك الشعار أو نعدّل تصميمك، مع عينة مجانية قبل التنفيذ. أقل كمية 50 كيلو للشنط البلاستيك و100 قطعة للشنط القماش. التجهيز من 7 إلى 10 أيام، والتوصيل لكل محافظات مصر. اطلب عرض سعر على واتساب 01009923040.
 
 **English (for B2B / international directories):**
-> El Baraka Plast is a bag factory in Qalyub, Egypt, operating since 2011. We manufacture and print custom-logo bags for wholesale: printed plastic (HDPE/LDPE) bags, soft bags for clothing stores, 100% cotton canvas bags, cellophane bags with adhesive tape, and ziplock bags. One- or multi-colour printing on one or both sides, free design help and a free sample before production. MOQ from 50 kg (plastic bags). Lead time 7–10 days. Delivery to every governorate in Egypt. Quotes via WhatsApp +20 100 992 3040.
+> El Baraka Plast is a bag factory in Qalyub, Egypt, operating since 2011. We manufacture and print custom-logo bags for wholesale: printed plastic (HDPE/LDPE) bags, soft bags for clothing stores, non-woven fabric bags, cellophane bags with adhesive tape, and ziplock bags. One- or multi-colour printing on one or both sides, free design help and a free sample before production. MOQ from 50 kg (plastic bags). Lead time 7–10 days. Delivery to every governorate in Egypt. Quotes via WhatsApp +20 100 992 3040.
 
 Before you publish either text, check the HDPE/LDPE wording and any other spec against `src/constants/products.ts`. Don't add capacity figures or certifications: none are verified yet (PRODUCT.md).
 
@@ -218,7 +218,7 @@ Best value first:
    - "إزاي تحسب كمية الشنط بالكيلو؟ كام شنطة في الكيلو حسب المقاس والسمك"
    - "مقاسات شنط البلاستيك المطبوعة الشائعة للمحلات"
    - "خطوات طباعة شعارك على الشنط: التصميم، العينة، التنفيذ"
-   - "بدائل الأكياس البلاستيك: شنط القماش القطن"
+   - "بدائل الأكياس البلاستيك: شنط القماش غير المنسوج"
    Each with real photos and a quote CTA. Share each in Facebook groups for shop owners and on LinkedIn.
 6. **Egyptian press / PR:** a short Arabic story (a family factory since 2011 in Qalyub, local manufacturing, jobs) pitched to local news sites (for example Qalyubia news pages, business sections of Youm7/Masrawy/Al-Mal). Only if there's a real hook: a new production line, a new product, a sustainability step (cloth bags).
 7. **Community answers:** helpful answers in Arabic Facebook groups for clothing-shop and online-store owners and on Quora Arabic, mentioning the site only where relevant. These are mostly nofollow but drive leads and brand searches.

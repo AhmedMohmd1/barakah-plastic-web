@@ -1,6 +1,7 @@
 /** Neutral image shown if a product photo fails to load — never leave a broken tile. */
 export const PRODUCT_IMAGE_FALLBACK = "/placeholder.svg";
 
+// \u200E (left-to-right mark) around × keeps sizes reading 16×23 in RTL text instead of 23×16.
 export const PRODUCTS = [
   {
     id: 1,
@@ -69,21 +70,29 @@ export const PRODUCTS = [
   {
     id: 3,
     slug: "cloth-bags",
-    seoTitle: "شنط قماش قطن مطبوعة بشعارك بالجملة | البركة بلاست",
+    seoTitle: "شنط قماش غير منسوج مطبوعة بالجملة | البركة بلاست",
     seoDescription:
-      "شنط قماش قطن 100% مطبوع عليها شعارك، تتحمل من 10 إلى 15 كيلو وتُغسل وتُستخدم أكثر من مرة. اطلب من 100 قطعة، مع توصيل لكل محافظات مصر.",
+      "شنط قماش غير منسوج بمقبض مفرغ مطبوع عليها شعارك، بمقاسات من 16\u200E×\u200E23 إلى 50\u200E×\u200E60 سم. اطلب من 100 قطعة، مع توصيل لكل محافظات مصر.",
     minOrder: "100 قطعة",
-    name: "شنط قماش قطن مطبوعة",
+    name: "شنط قماش غير منسوج مطبوعة",
     description:
-      "شنط قطن 100% قابلة للغسيل وإعادة الاستخدام، يحتفظ بها عميلك فيبقى شعارك أمامه لفترة طويلة.",
+      "شنط قماش غير منسوج بمقبض مفرغ، يستخدمها عميلك أكثر من مرة فيبقى شعارك أمامه لفترة طويلة.",
     image: "/images/canvas.webp",
-    images: ["/images/canvas.webp", "/images/canvas2.webp"],
+    images: [
+      "/images/canvas.webp",
+      "/images/canvas2.webp",
+      "/images/cloth-bags-price-list-2026-12.webp",
+    ],
     specifications: [
-      { name: "المادة", value: "قماش قطني 100%" },
-      { name: "المقاسات", value: "متوسط وكبير" },
-      { name: "السعة", value: "من 10 إلى 15 كيلو" },
-      { name: "الطباعة", value: "طباعة شعارك بلون واحد أو عدة ألوان، على وجه أو وجهين" },
-      { name: "إعادة الاستخدام", value: "قابلة للغسيل وإعادة الاستخدام" },
+      { name: "المادة", value: "قماش غير منسوج" },
+      { name: "المقبض", value: "مقبض مفرغ" },
+      { name: "المقاسات", value: "15 مقاسًا، من 16\u200E×\u200E23 إلى 50\u200E×\u200E60 سم" },
+      {
+        name: "الطباعة",
+        value:
+          "طباعة شعارك بلون واحد أو عدة ألوان، على وجه أو وجهين. أسعار القائمة للون واحد على وجه واحد",
+      },
+      { name: "إعادة الاستخدام", value: "تُستخدم أكثر من مرة" },
       { name: "الاستخدام المقترح", value: "التسوق اليومي وحمل المشتريات" },
     ],
     // rating: 4.9,
@@ -155,12 +164,22 @@ export const PRODUCT_IMAGE_ALTS: Record<string, string> = {
   "/images/ROJADA_النسخة_النهائية.webp": "شنطة سوفت بيضاء بيد مدمجة، مطبوع عليها شعار محل ملابس",
   "/images/canvas.webp": "شنطة قماش بيضاء بيد مقصوصة، مطبوع عليها شعار شركة",
   "/images/canvas2.webp": "شنطة قماش بيضاء من الأمام، مطبوع عليها شعار شركة وبيانات التواصل",
+  "/images/cloth-bags-price-list-2026-12.webp":
+    "قائمة مقاسات وأسعار شنط القماش غير المنسوج بمقبض مفرغ، مطبوعة لون واحد على وجه واحد: من 7.85 للقطعة مقاس 16×23 إلى 16.50 للقطعة مقاس 50×60",
   "/images/solfan1.webp": "أكياس سلوفان شفافة بشريط لاصق، أحدها يغلّف قميصًا",
   "/images/solfan2.webp": "رصة أكياس سلوفان شفافة وقميص مغلّف في كيس منها",
   "/images/ziplock-bag-2.webp": "كيس زيبلوك أبيض بسحاب",
   "/images/ziplockBag.webp": "ملابس مطوية داخل أكياس زيبلوك شفافة بسحاب",
   "/images/ziplockBag1.webp": "أكياس زيبلوك شفافة بسحاب",
 };
+
+/**
+ * Gallery images with text that must stay whole (price lists). The desktop gallery crops
+ * photos to a square; these are fitted inside it instead.
+ */
+export const UNCROPPED_IMAGES: ReadonlySet<string> = new Set([
+  "/images/cloth-bags-price-list-2026-12.webp",
+]);
 
 /** Picker value for "other / several products", shared by the quote modal and the Contact form. */
 export const PRODUCT_OTHER_OPTION = "أخرى / أكثر من منتج";
