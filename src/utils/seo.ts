@@ -12,7 +12,6 @@ import {
   SITE_URL,
   WHATSAPP_URL,
 } from '@/constants/company';
-import { PRODUCTS } from '@/constants/products';
 import { CLOTH_BAG_MIN_PIECES, CLOTH_BAG_PRICES, formatPrice } from '@/constants/clothBagPrices';
 import type { SitePage } from '@/constants/pages';
 import type { ContentFaq } from '@/content/types';
@@ -84,14 +83,9 @@ export const homeJsonLd = () => ({
         availableLanguage: ['Arabic'],
         url: WHATSAPP_URL,
       },
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'منتجات البركة بلاست',
-        itemListElement: PRODUCTS.map((p) => ({
-          '@type': 'Offer',
-          itemOffered: { '@type': 'Product', name: p.name, url: productUrl(p) },
-        })),
-      },
+      // No OfferCatalog of Product items here: Google checks every Product it finds for
+      // offers, review or aggregateRating, and these have no public price (Search Console
+      // flagged it on 2026-12-26). The products are linked from the page itself.
     },
     {
       '@type': 'WebSite',
@@ -126,36 +120,52 @@ const clothBagOffers = (url: string) =>
     seller: { '@id': ORG_ID },
   }));
 
-/** The product, its breadcrumb trail and its questions: used on product pages. */
-export const productJsonLd = (product: Product, faqs: ContentFaq[] = []) => ({
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Product',
-      name: product.name,
-      description: product.description,
-      image: (product.images?.length ? product.images : [product.image]).map((src) => `${SITE_URL}${src}`),
-      url: productUrl(product),
-      brand: { '@type': 'Brand', name: SITE_NAME },
-      manufacturer: { '@id': ORG_ID },
-      ...(product.slug === 'cloth-bags' ? { offers: clothBagOffers(productUrl(product)) } : {}),
-      additionalProperty: (product.specifications ?? []).map((s) => ({
-        '@type': 'PropertyValue',
-        name: s.name,
-        value: s.value,
-      })),
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE_URL}/` },
-        // No "المنتجات" step: it is a section of the home page (#products), not its own URL.
-        { '@type': 'ListItem', position: 2, name: product.name, item: productUrl(product) },
-      ],
-    },
-    ...(faqs.length ? [faqPage(faqs)] : []),
-  ],
-});
+/** Real offers (a price shown on the page) for a product, or none. Only cloth bags have public prices. */
+const productOffers = (product: Product) =>
+  product.slug === 'cloth-bags' ? clothBagOffers(productUrl(product)) : [];
+
+/**
+ * The product, its breadcrumb trail and its questions: used on product pages.
+ * Google requires a Product to carry offers, review or aggregateRating, so a product with
+ * no public price and no real reviews gets no Product item at all (never a made-up price
+ * or rating). Give it one only when the owner publishes its price.
+ */
+export const productJsonLd = (product: Product, faqs: ContentFaq[] = []) => {
+  const offers = productOffers(product);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...(offers.length
+        ? [
+            {
+              '@type': 'Product',
+              name: product.name,
+              description: product.description,
+              image: (product.images?.length ? product.images : [product.image]).map((src) => `${SITE_URL}${src}`),
+              url: productUrl(product),
+              brand: { '@type': 'Brand', name: SITE_NAME },
+              manufacturer: { '@id': ORG_ID },
+              offers,
+              additionalProperty: (product.specifications ?? []).map((s) => ({
+                '@type': 'PropertyValue',
+                name: s.name,
+                value: s.value,
+              })),
+            },
+          ]
+        : []),
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE_URL}/` },
+          // No "المنتجات" step: it is a section of the home page (#products), not its own URL.
+          { '@type': 'ListItem', position: 2, name: product.name, item: productUrl(product) },
+        ],
+      },
+      ...(faqs.length ? [faqPage(faqs)] : []),
+    ],
+  };
+};
 
 /** A use-case page or guide: breadcrumb and questions, plus Article data for guides. */
 export const sitePageJsonLd = (page: SitePage, content: { title: string; faqs: ContentFaq[] }) => ({
