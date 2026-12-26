@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowUp, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUp, Clock, Facebook, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { GUIDE_PAGES, USE_PAGES } from "@/constants/pages";
 import { PRODUCTS } from "@/constants/products";
 import { productPath } from "@/utils/productUtils";
@@ -9,6 +9,7 @@ import {
   FOUNDED_YEAR,
   COMPANY_ADDRESS,
   COMPANY_EMAIL,
+  COMPANY_FACEBOOK_URL,
   COMPANY_HOURS,
   COMPANY_MAPS_URL,
   COMPANY_PHONE_DISPLAY,
@@ -66,6 +67,9 @@ const Footer = () => {
               </a>
               <a href={`mailto:${COMPANY_EMAIL}`} className={iconButton} aria-label="راسلنا بالبريد الإلكتروني">
                 <Mail className="h-5 w-5" aria-hidden="true" />
+              </a>
+              <a href={COMPANY_FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className={iconButton} aria-label="صفحتنا على فيسبوك">
+                <Facebook className="h-5 w-5" aria-hidden="true" />
               </a>
             </div>
           </div>
