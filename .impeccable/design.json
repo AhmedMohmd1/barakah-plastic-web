@@ -399,6 +399,22 @@
       "description": "Product-page panel answering a buyer's first questions: minimum order, lead time, payment, design help. Owner facts only.",
       "html": "<section class=\"ds-order-facts\"><h2>معلومات الطلب</h2><dl><div><dt>أقل كمية</dt><dd>50 كيلو</dd></div><div><dt>مدة التنفيذ</dt><dd>7 إلى 10 أيام لأغلب المنتجات، بعد اعتماد التصميم ودفع العربون</dd></div><div><dt>الدفع</dt><dd>عربون 50% والباقي عند الاستلام</dd></div><div><dt>التوصيل</dt><dd>لكل المحافظات، وتكلفته على العميل حسب المحافظة</dd></div><div><dt>التصميم</dt><dd>نصمم لك أو نعدّل تصميمك</dd></div></dl></section>",
       "css": ".ds-order-facts { direction: rtl; border-radius: 16px; background: hsl(213 30% 96%); padding: 24px; font: 400 16px/1.625 Tajawal, sans-serif; } .ds-order-facts h2 { margin: 0 0 8px; font: 700 18px/1.5 Cairo, sans-serif; color: hsl(224 61% 15%); } .ds-order-facts h2::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-inline-end: 8px; background: hsl(30 100% 48%); clip-path: polygon(100% 0, 100% 100%, 0 50%); } .ds-order-facts dl { margin: 0; } .ds-order-facts dl > div { display: grid; grid-template-columns: 8rem 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid hsl(224 61% 15% / 0.1); } .ds-order-facts dl > div:last-child { border-bottom: 0; padding-bottom: 0; } .ds-order-facts dt { color: hsl(213 18% 40%); } .ds-order-facts dd { margin: 0; font-weight: 700; color: hsl(224 61% 15%); }"
+    },
+    {
+      "name": "Page Links",
+      "kind": "list",
+      "refersTo": "page-links",
+      "description": "Hairline-divided links to use-case pages and guides: Cairo title, one line of Slate Text, Blue Ink left arrow.",
+      "html": "<ul class=\"ds-page-links\"><li><a href=\"#\"><span><b>شنط الصيدليات</b><small>اسم الصيدلية ورقم التوصيل على كل شنطة</small></span><i aria-hidden=\"true\">←</i></a></li><li><a href=\"#\"><span><b>شنط محلات الملابس</b><small>شنط سوفت وقماش، وأكياس لتغليف القطع</small></span><i aria-hidden=\"true\">←</i></a></li></ul>",
+      "css": ".ds-page-links { direction: rtl; list-style: none; margin: 0; padding: 0; border-top: 1px solid hsl(224 61% 15% / .15); } .ds-page-links li { border-bottom: 1px solid hsl(224 61% 15% / .15); } .ds-page-links a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; text-decoration: none; } .ds-page-links b { display: block; font: 700 18px/1.5 Cairo, sans-serif; color: hsl(224 61% 15%); } .ds-page-links small { display: block; margin-top: 4px; font: 400 16px/1.625 Tajawal, sans-serif; color: hsl(213 18% 40%); } .ds-page-links i { font-style: normal; color: hsl(213 52% 25%); transition: transform .15s; } .ds-page-links a:hover i { transform: translateX(-4px); }"
+    },
+    {
+      "name": "Content Table",
+      "kind": "table",
+      "refersTo": "content-sections",
+      "description": "Table in the long text sections: 16px corners, Hairline border, Mist caption bar, bold row headings. 14px type on phones.",
+      "html": "<table class=\"ds-content-table\"><caption>أسعار شنط القماش غير المنسوج المطبوعة</caption><thead><tr><th>المقاس (سم)</th><th>سعر القطعة بالجنيه</th></tr></thead><tbody><tr><th>16‎×‎23</th><td>7.85</td></tr><tr><th>20‎×‎25</th><td>8.35</td></tr></tbody></table>",
+      "css": ".ds-content-table { direction: rtl; width: 100%; border: 1px solid hsl(213 20% 88%); border-radius: 16px; border-spacing: 0; overflow: hidden; text-align: right; font: 400 16px/1.625 Tajawal, sans-serif; color: hsl(213 18% 40%); } .ds-content-table caption { padding: 12px 16px; background: hsl(213 30% 96%); text-align: right; font-size: 14px; font-weight: 700; color: hsl(213 52% 25%); } .ds-content-table th, .ds-content-table td { padding: 12px 16px; border-bottom: 1px solid hsl(224 61% 15% / .1); } .ds-content-table th { color: hsl(224 61% 15%); }"
     }
   ],
   "narrative": {

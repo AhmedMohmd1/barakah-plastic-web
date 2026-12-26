@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUp, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { GUIDE_PAGES, USE_PAGES } from "@/constants/pages";
 import { PRODUCTS } from "@/constants/products";
 import { productPath } from "@/utils/productUtils";
 import {
@@ -81,6 +82,16 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
+            <h2 className={`${headingClass} mt-8`}>حسب نشاطك</h2>
+            <ul>
+              {USE_PAGES.map((page) => (
+                <li key={page.path}>
+                  <Link to={page.path} className={linkClass}>
+                    {page.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
 
           {/* Products */}
@@ -91,6 +102,16 @@ const Footer = () => {
                 <li key={product.id}>
                   <Link to={productPath(product)} className={linkClass}>
                     {product.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <h2 className={`${headingClass} mt-8`}>أدلة الشراء</h2>
+            <ul>
+              {GUIDE_PAGES.map((page) => (
+                <li key={page.path}>
+                  <Link to={page.path} className={linkClass}>
+                    {page.label}
                   </Link>
                 </li>
               ))}

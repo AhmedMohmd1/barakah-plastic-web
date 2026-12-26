@@ -3,8 +3,10 @@ import RequestQuoteModal from "./LazyRequestQuoteModal";
 import ErrorBoundary from "./ErrorBoundary";
 import SectionHeader from "./SectionHeader";
 import ProductCardLink from "./products/ProductCardLink";
+import PageLinks from "./PageLinks";
 import { useProductQuote } from "@/hooks/useProductQuote";
 import { PRODUCTS } from "@/constants/products";
+import { USE_PAGES } from "@/constants/pages";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { QUOTE_EVENT, requestQuote } from "@/utils/quote";
 
@@ -53,6 +55,11 @@ const Products = () => {
               </div>
             </li>
           </ul>
+
+          <div className="scroll-animate mt-16">
+            <h3 className="font-cairo text-xl font-bold text-foreground">اختر حسب نشاطك</h3>
+            <PageLinks pages={USE_PAGES} className="mt-4 lg:grid lg:grid-cols-3 lg:gap-x-6" />
+          </div>
         </div>
 
         <RequestQuoteModal isOpen={isModalOpen} onClose={closeQuoteModal} productName={selectedProduct.name} productImage={selectedProduct.image} />

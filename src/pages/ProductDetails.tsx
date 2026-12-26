@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { getProductById, getProductBySlug, productPath } from '@/utils/productUtils';
 import { PRODUCTS } from '@/constants/products';
+import { PRODUCT_CONTENT } from '@/content/products';
 import { productDescription, productJsonLd, productTitle, productUrl } from '@/utils/seo';
 
 const ProductDetails = () => {
@@ -55,7 +56,7 @@ const ProductDetails = () => {
         <meta property="og:type" content="product" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
-        <script type="application/ld+json">{JSON.stringify(productJsonLd(product))}</script>
+        <script type="application/ld+json">{JSON.stringify(productJsonLd(product, PRODUCT_CONTENT[product.slug]?.faqs))}</script>
       </Helmet>
       <div className="mb-6">
         <Breadcrumb>
