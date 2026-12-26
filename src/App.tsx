@@ -8,6 +8,7 @@ import { trackWhatsAppClicks } from "@/utils/analytics";
 
 // Index is the landing page and stays in the main bundle; the other routes load on demand.
 const ProductDetails = lazy(() => import("./pages/ProductDetails"));
+const ContentPage = lazy(() => import("./pages/ContentPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const pageFallback = <div className="min-h-screen bg-background" />;
@@ -55,6 +56,8 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/products/:slug" element={<Suspense fallback={pageFallback}><ProductDetails /></Suspense>} />
+        <Route path="/uses/:slug" element={<Suspense fallback={pageFallback}><ContentPage /></Suspense>} />
+        <Route path="/guides/:slug" element={<Suspense fallback={pageFallback}><ContentPage /></Suspense>} />
         <Route path="*" element={<Suspense fallback={pageFallback}><NotFound /></Suspense>} />
       </Routes>
     </ErrorBoundary>

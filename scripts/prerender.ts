@@ -2,6 +2,7 @@
 // Renders every route to static HTML so crawlers and link previews get the real page:
 //   /              -> dist/index.html
 //   /products/:slug -> dist/products/:slug.html (served at /products/:slug via cleanUrls)
+//   /uses/:slug, /guides/:slug -> dist/uses/:slug.html, dist/guides/:slug.html
 //   anything else  -> dist/404.html            (Vercel serves it with a 404 status)
 // The browser hydrates the prerendered markup (see src/main.tsx).
 import { mkdirSync, readFileSync, writeFileSync } from "fs";
@@ -11,6 +12,7 @@ import { pathToFileURL } from "url";
 import type { ReactElement } from "react";
 import { renderToPipeableStream, renderToString } from "react-dom/server";
 import type { HelmetServerState } from "react-helmet-async";
+import { SITE_PAGES } from "../src/constants/pages";
 import { PRODUCTS } from "../src/constants/products";
 
 type CreateApp = (url: string) => {
@@ -25,6 +27,7 @@ const HERO_PRELOAD = /\s*<link rel="preload" as="image" href="\/images\/slides\/
 const routes = [
   { url: "/", file: "index.html", hydrate: true },
   ...PRODUCTS.map((p) => ({ url: `/products/${p.slug}`, file: `products/${p.slug}.html`, hydrate: true })),
+  ...SITE_PAGES.map((p) => ({ url: p.path, file: `${p.path.slice(1)}.html`, hydrate: true })),
   // Rendered for a path no route matches, so it shows the NotFound page. Not hydrated:
   // the browser renders it fresh for whatever URL was requested.
   { url: "/404", file: "404.html", hydrate: false },

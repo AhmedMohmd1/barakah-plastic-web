@@ -78,6 +78,8 @@ Most of the remaining ranking gains depend on real data. The full list is in [ke
 A published price also fixes the `Product` structured data. Google currently treats it as invalid because it has no `offers`.
 
 ### Step 5: more content (developer, after step 4)
+**Partly done 2026-12-26.** Built from facts already on the site: three use-case pages (pharmacies, clothing stores, online stores), three guides (prices, bags per kilo, soft vs plastic vs cloth), and a longer section with questions on every product page. The bags-per-kilo guide uses calculated figures, not factory data. Cloth bags now have `offers` in their structured data, from the owner's published price list. Restaurant and supermarket pages still wait for the owner's confirmation, and the other four products still have no public price.
+
 - Expand each product page to 400–700 words of its own, with a spec table and product FAQ.
 - **Use-case pages:**
   - Can be built now: pharmacies, clothing stores, online stores.

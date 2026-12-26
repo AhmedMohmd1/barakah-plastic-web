@@ -7,6 +7,8 @@ import ProductSpecifications from './detail/ProductSpecifications';
 import ImageLightbox from './detail/ImageLightbox';
 import OrderFacts from './detail/OrderFacts';
 import ProductCardLink from './ProductCardLink';
+import ContentSections from '@/components/content/ContentSections';
+import { PRODUCT_CONTENT } from '@/content/products';
 import SectionHeader from '@/components/SectionHeader';
 import RequestQuoteModal from '@/components/LazyRequestQuoteModal';
 import MobileDock from '@/components/MobileDock';
@@ -44,6 +46,7 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
   const images = getProductImages(product);
   const related = PRODUCTS.filter((p) => p.id !== product.id);
   const specs = getProductSpecs(product);
+  const content = PRODUCT_CONTENT[product.slug];
 
   const handleZoom = (image: string) => {
     setZoomedImage(image);
@@ -103,6 +106,12 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
           </div>
         </div>
       </div>
+
+      {content && (
+        <div className="mt-20 border-t border-border pt-16">
+          <ContentSections content={content} />
+        </div>
+      )}
 
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="mt-24 border-t border-border pt-16">
