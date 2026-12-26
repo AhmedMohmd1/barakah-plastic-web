@@ -7,11 +7,15 @@ import {
   COMPANY_ADDRESS,
   COMPANY_EMAIL,
   COMPANY_MAPS_URL,
+  COMPANY_PROFILES,
   FOUNDED_YEAR,
   SITE_URL,
   WHATSAPP_URL,
 } from '@/constants/company';
 import { PRODUCTS } from '@/constants/products';
+import { CLOTH_BAG_MIN_PIECES, CLOTH_BAG_PRICES, formatPrice } from '@/constants/clothBagPrices';
+import type { SitePage } from '@/constants/pages';
+import type { ContentFaq } from '@/content/types';
 import type { Product } from '@/types/product';
 import { productPath } from '@/utils/productUtils';
 
@@ -61,6 +65,7 @@ export const homeJsonLd = () => ({
         addressCountry: 'EG',
       },
       hasMap: COMPANY_MAPS_URL,
+      sameAs: COMPANY_PROFILES,
       areaServed: { '@type': 'Country', name: 'مصر' },
       knowsLanguage: 'ar',
       openingHoursSpecification: [
@@ -99,8 +104,30 @@ export const homeJsonLd = () => ({
   ],
 });
 
-/** The product and its breadcrumb trail: used on product pages. */
-export const productJsonLd = (product: Product) => ({
+/** Questions shown on the page. The caller must render the same questions and answers. */
+const faqPage = (faqs: ContentFaq[]) => ({
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+});
+
+/** The published price list, one offer per size. Only cloth bags have public prices. */
+const clothBagOffers = (url: string) =>
+  CLOTH_BAG_PRICES.map((p) => ({
+    '@type': 'Offer',
+    name: `${p.width}×${p.height} سم`,
+    url,
+    price: formatPrice(p.price),
+    priceCurrency: 'EGP',
+    eligibleQuantity: { '@type': 'QuantitativeValue', minValue: CLOTH_BAG_MIN_PIECES, unitCode: 'C62' },
+    seller: { '@id': ORG_ID },
+  }));
+
+/** The product, its breadcrumb trail and its questions: used on product pages. */
+export const productJsonLd = (product: Product, faqs: ContentFaq[] = []) => ({
   '@context': 'https://schema.org',
   '@graph': [
     {
@@ -111,6 +138,7 @@ export const productJsonLd = (product: Product) => ({
       url: productUrl(product),
       brand: { '@type': 'Brand', name: SITE_NAME },
       manufacturer: { '@id': ORG_ID },
+      ...(product.slug === 'cloth-bags' ? { offers: clothBagOffers(productUrl(product)) } : {}),
       additionalProperty: (product.specifications ?? []).map((s) => ({
         '@type': 'PropertyValue',
         name: s.name,
@@ -125,5 +153,37 @@ export const productJsonLd = (product: Product) => ({
         { '@type': 'ListItem', position: 2, name: product.name, item: productUrl(product) },
       ],
     },
+    ...(faqs.length ? [faqPage(faqs)] : []),
+  ],
+});
+
+/** A use-case page or guide: breadcrumb and questions, plus Article data for guides. */
+export const sitePageJsonLd = (page: SitePage, content: { title: string; faqs: ContentFaq[] }) => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...(page.kind === 'guide'
+      ? [
+          {
+            '@type': 'Article',
+            headline: content.title,
+            description: page.seoDescription,
+            image: `${SITE_URL}/og-image.jpg`,
+            datePublished: page.published,
+            dateModified: page.modified,
+            inLanguage: 'ar',
+            mainEntityOfPage: `${SITE_URL}${page.path}`,
+            author: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: `${SITE_URL}/` },
+            publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: `${SITE_URL}/` },
+          },
+        ]
+      : []),
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: page.label, item: `${SITE_URL}${page.path}` },
+      ],
+    },
+    faqPage(content.faqs),
   ],
 });

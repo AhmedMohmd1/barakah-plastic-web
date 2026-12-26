@@ -278,6 +278,12 @@ On product pages, a Mist panel with 16px corners (20px padding, 24px from sm) un
 - **Bottom dock (mobile):** white at 95% with a backdrop blur, four items (navy at 80%) around a raised 56px orange circle with a white 4px ring. That circle is the quote action.
 - **Floating WhatsApp (desktop):** a 56px Navy Ink circle with a white ring, at bottom left. It is deliberately navy, not WhatsApp green.
 
+### Page Links
+Links to use-case pages and guides (`PageLinks`): hairline-divided rows with a Cairo title, one line of Slate Text and a Blue Ink left arrow that slides 4px on hover. Three columns from lg under the product grid; one column elsewhere. No cards and no icons.
+
+### Content Sections
+The long text on product pages, use-case pages and guides (`ContentSections`), at most 48rem wide and starting at the right. Section titles are Heading 3 in Cairo 700, and titled points use the orange triangle. Tables have 16px corners, a Hairline border and a Mist caption bar, with bold row headings and Slate Text values; they drop to 14px type on phones so they fit without scrolling. The bags-per-kilo calculator is a Mist panel with standard inputs and a big Cairo numeral as its result.
+
 ### Image Lightbox
 Tapping the zoom button on a product photo opens it full screen on Navy Ink at 90%, with a 44px white close button at the top left. Focus moves to the close button and returns to the zoom button; Escape, a tap anywhere or the button closes it, and the page behind does not scroll. Gallery photos carry descriptive alt text from `PRODUCT_IMAGE_ALTS` (describe the bag, not the client); card images are decorative (`alt=""`) because the card's heading names them.
 

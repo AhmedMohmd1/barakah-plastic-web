@@ -21,7 +21,13 @@ export const COMPANY_EMAIL = 'info@elbarakaplast.com';
 export const WHATSAPP_URL = 'https://wa.me/201009923040';
 
 export const COMPANY_ADDRESS = 'قليوب - طريق مصر الإسكندرية الزراعي، المنطقة الصناعية الأولى';
-export const COMPANY_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('قليوب المنطقة الصناعية الأولى')}`;
+/** The factory's Google Business Profile on Maps (the id from its review link, g.page/r/Cdt2CnxBldviEBM). */
+export const COMPANY_MAPS_URL = 'https://www.google.com/maps?cid=16346823380957820635';
+/** Pages about this business elsewhere: `sameAs` in the structured data. Add social pages once the owner confirms them. */
+export const COMPANY_PROFILES = [
+  COMPANY_MAPS_URL,
+  'https://yellowpages.com.eg/en/profile/el-baraka-plast/691602',
+] as const;
 export const COMPANY_HOURS = [
   { days: 'السبت - الخميس', time: '8:00 ص - 5:00 م' },
   { days: 'الجمعة', time: 'مغلق' },
