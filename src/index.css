@@ -75,7 +75,6 @@
 
 @layer base {
   html {
-    direction: rtl;
     font-family: 'Tajawal', sans-serif;
     scroll-behavior: smooth;
     /* keep anchored sections clear of the sticky navbar */
@@ -210,6 +209,11 @@
     flex-shrink: 0;
     background: hsl(var(--cta));
     clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  }
+  /* English page: the triangle points the way the text runs. */
+  [lang='en'] .eyebrow::before,
+  [lang='en'] .tri-mark::before {
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
   .tri-mark {
     @apply inline-flex items-center gap-2;

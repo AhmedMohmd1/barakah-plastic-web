@@ -6,7 +6,7 @@
 import { execSync } from "child_process";
 import { writeFileSync } from "fs";
 import { resolve } from "path";
-import { SITE_PAGES } from "../src/constants/pages";
+import { ENGLISH_PATH, SITE_PAGES } from "../src/constants/pages";
 import { PRODUCTS } from "../src/constants/products";
 
 const BASE_URL = "https://elbarakaplast.com";
@@ -36,6 +36,7 @@ const pages = [
     images: [...new Set([p.image, ...(p.images ?? [])])],
   })),
   ...SITE_PAGES.map((p) => ({ path: p.path, images: p.image ? [p.image] : [] })),
+  { path: ENGLISH_PATH, images: [] },
 ];
 
 const lastmod = lastModified();

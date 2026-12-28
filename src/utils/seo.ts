@@ -13,7 +13,7 @@ import {
   WHATSAPP_URL,
 } from '@/constants/company';
 import { CLOTH_BAG_MIN_PIECES, CLOTH_BAG_PRICES, formatPrice } from '@/constants/clothBagPrices';
-import type { SitePage } from '@/constants/pages';
+import { ENGLISH_PATH, type SitePage } from '@/constants/pages';
 import type { ContentFaq } from '@/content/types';
 import type { Product } from '@/types/product';
 import { productPath } from '@/utils/productUtils';
@@ -39,54 +39,61 @@ export const productUrl = (product: Pick<Product, 'slug'>) => `${SITE_URL}${prod
 export const productTitle = (product: Product) => product.seoTitle;
 export const productDescription = (product: Product) => clip(product.seoDescription);
 
+/**
+ * The business itself. Every page carries the whole node, so its `#organization` references
+ * resolve there and a crawler or assistant that opens only that page still learns who, where
+ * and how to call.
+ */
+const organization = () => ({
+  '@type': 'LocalBusiness',
+  '@id': ORG_ID,
+  name: SITE_NAME,
+  // Primary Latin name matches the domain; the others keep older spellings findable.
+  alternateName: ['El Baraka Plast', 'Al Baraka Plast', 'Baraka Plast'],
+  description: HOME_DESCRIPTION,
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/logo.png`,
+  image: [`${SITE_URL}/og-image.jpg`],
+  foundingDate: String(FOUNDED_YEAR),
+  telephone: PHONE_INTL,
+  email: COMPANY_EMAIL,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: COMPANY_ADDRESS,
+    addressLocality: 'قليوب',
+    addressRegion: 'القليوبية',
+    addressCountry: 'EG',
+  },
+  hasMap: COMPANY_MAPS_URL,
+  sameAs: COMPANY_PROFILES,
+  areaServed: { '@type': 'Country', name: 'مصر' },
+  knowsLanguage: 'ar',
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+      opens: '08:00',
+      closes: '17:00',
+    },
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: PHONE_INTL,
+    contactType: 'sales',
+    areaServed: 'EG',
+    availableLanguage: ['Arabic'],
+    url: WHATSAPP_URL,
+  },
+  // No OfferCatalog of Product items here: Google checks every Product it finds for
+  // offers, review or aggregateRating, and these have no public price (Search Console
+  // flagged it on 2026-12-26). The products are linked from the page itself.
+});
+
 /** The business, the site, and the catalog: used on the home page. */
 export const homeJsonLd = () => ({
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'LocalBusiness',
-      '@id': ORG_ID,
-      name: SITE_NAME,
-      // Primary Latin name matches the domain; the others keep older spellings findable.
-      alternateName: ['El Baraka Plast', 'Al Baraka Plast', 'Baraka Plast'],
-      description: HOME_DESCRIPTION,
-      url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/logo.png`,
-      image: [`${SITE_URL}/og-image.jpg`],
-      foundingDate: String(FOUNDED_YEAR),
-      telephone: PHONE_INTL,
-      email: COMPANY_EMAIL,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: COMPANY_ADDRESS,
-        addressLocality: 'قليوب',
-        addressRegion: 'القليوبية',
-        addressCountry: 'EG',
-      },
-      hasMap: COMPANY_MAPS_URL,
-      sameAs: COMPANY_PROFILES,
-      areaServed: { '@type': 'Country', name: 'مصر' },
-      knowsLanguage: 'ar',
-      openingHoursSpecification: [
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-          opens: '08:00',
-          closes: '17:00',
-        },
-      ],
-      contactPoint: {
-        '@type': 'ContactPoint',
-        telephone: PHONE_INTL,
-        contactType: 'sales',
-        areaServed: 'EG',
-        availableLanguage: ['Arabic'],
-        url: WHATSAPP_URL,
-      },
-      // No OfferCatalog of Product items here: Google checks every Product it finds for
-      // offers, review or aggregateRating, and these have no public price (Search Console
-      // flagged it on 2026-12-26). The products are linked from the page itself.
-    },
+    organization(),
     {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
@@ -135,6 +142,7 @@ export const productJsonLd = (product: Product, faqs: ContentFaq[] = []) => {
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      organization(),
       ...(offers.length
         ? [
             {
@@ -171,6 +179,7 @@ export const productJsonLd = (product: Product, faqs: ContentFaq[] = []) => {
 export const sitePageJsonLd = (page: SitePage, content: { title: string; faqs: ContentFaq[] }) => ({
   '@context': 'https://schema.org',
   '@graph': [
+    organization(),
     ...(page.kind === 'guide'
       ? [
           {
@@ -195,5 +204,30 @@ export const sitePageJsonLd = (page: SitePage, content: { title: string; faqs: C
       ],
     },
     faqPage(content.faqs),
+  ],
+});
+
+/** The home page in each language, for hreflang. Both pages must list the same set. */
+export const languageAlternates = [
+  { lang: 'ar', href: `${SITE_URL}/` },
+  { lang: 'en', href: `${SITE_URL}${ENGLISH_PATH}` },
+  { lang: 'x-default', href: `${SITE_URL}/` },
+];
+
+/** The English page: the business and the questions shown on it. */
+export const englishJsonLd = (page: { title: string; description: string; faqs: ContentFaq[] }) => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    organization(),
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}${ENGLISH_PATH}`,
+      url: `${SITE_URL}${ENGLISH_PATH}`,
+      name: page.title,
+      description: page.description,
+      inLanguage: 'en',
+      about: { '@id': ORG_ID },
+    },
+    faqPage(page.faqs),
   ],
 });

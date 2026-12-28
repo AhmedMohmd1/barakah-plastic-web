@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUp, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { GUIDE_PAGES, USE_PAGES } from "@/constants/pages";
+import { ENGLISH_PATH, GUIDE_PAGES, USE_PAGES } from "@/constants/pages";
 import { PRODUCTS } from "@/constants/products";
 import { productPath } from "@/utils/productUtils";
 import {
@@ -156,6 +156,9 @@ const Footer = () => {
 
         <div className="mt-14 flex flex-col-reverse items-center gap-4 border-t border-white/10 pt-6 text-sm text-white/60 md:flex-row md:justify-between md:pe-20">
           <p>&copy; {BUILD_YEAR} البركة بلاست. جميع الحقوق محفوظة.</p>
+          <Link to={ENGLISH_PATH} lang="en" hrefLang="en" className={linkClass}>
+            English
+          </Link>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

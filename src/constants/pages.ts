@@ -98,3 +98,6 @@ export const USE_PAGES = SITE_PAGES.filter((p) => p.kind === 'use');
 export const GUIDE_PAGES = SITE_PAGES.filter((p) => p.kind === 'guide');
 
 export const getSitePage = (path: string): SitePage | undefined => SITE_PAGES.find((p) => p.path === path);
+
+/** The one English page (src/pages/English.tsx). Not in SITE_PAGES, whose readers are all Arabic. */
+export const ENGLISH_PATH = '/en';

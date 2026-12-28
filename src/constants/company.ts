@@ -17,10 +17,16 @@ export const yearsInBusiness = () => BUILD_YEAR - FOUNDED_YEAR;
 
 export const COMPANY_PHONE_DISPLAY = '01009923040';
 export const COMPANY_PHONE_TEL = 'tel:+201009923040';
+/** International form, for the English page and structured data. */
+export const COMPANY_PHONE_INTL = '+20 100 992 3040';
 export const COMPANY_EMAIL = 'info@elbarakaplast.com';
 export const WHATSAPP_URL = 'https://wa.me/201009923040';
 
 export const COMPANY_ADDRESS = 'قليوب - طريق مصر الإسكندرية الزراعي، المنطقة الصناعية الأولى';
+/** COMPANY_ADDRESS and COMPANY_HOURS in English, for /en: change them together. */
+export const COMPANY_ADDRESS_EN =
+  'First Industrial Zone, Cairo-Alexandria Agricultural Road, Qalyub, Qalyubia, Egypt';
+export const COMPANY_HOURS_EN = 'Saturday to Thursday, 8:00 AM to 5:00 PM. Closed Friday.';
 /** The factory's Google Business Profile on Maps (the id from its review link, g.page/r/Cdt2CnxBldviEBM). */
 export const COMPANY_MAPS_URL = 'https://www.google.com/maps?cid=16346823380957820635';
 /** Pages about this business elsewhere: `sameAs` in the structured data. Add social pages once the owner confirms them. */

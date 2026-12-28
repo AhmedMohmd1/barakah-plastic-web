@@ -14,7 +14,7 @@ import FloatingButtons from '@/components/FloatingButtons';
 import MobileDock from '@/components/MobileDock';
 import { useScrollToSectionOnArrival } from '@/hooks/useSectionNav';
 import { SITE_URL } from '@/constants/company';
-import { HOME_DESCRIPTION, HOME_TITLE, homeJsonLd } from '@/utils/seo';
+import { HOME_DESCRIPTION, HOME_TITLE, homeJsonLd, languageAlternates } from '@/utils/seo';
 
 const Index = () => {
   useScrollToSectionOnArrival();
@@ -26,6 +26,9 @@ const Index = () => {
         <title>{HOME_TITLE}</title>
         <meta name="description" content={HOME_DESCRIPTION} />
         <link rel="canonical" href={`${SITE_URL}/`} />
+        {languageAlternates.map((l) => (
+          <link key={l.lang} rel="alternate" hrefLang={l.lang} href={l.href} />
+        ))}
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/`} />
         <meta property="og:title" content={HOME_TITLE} />
