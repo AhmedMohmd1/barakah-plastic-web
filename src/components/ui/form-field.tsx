@@ -3,6 +3,7 @@ import { Input } from './input';
 import { Textarea } from './textarea';
 import { Label } from './label';
 import { ValidationError } from '@/utils/validation';
+import { useLocale } from '@/i18n/useLocale';
 
 interface FormFieldProps {
   type: 'text' | 'email' | 'tel' | 'textarea';
@@ -15,6 +16,7 @@ interface FormFieldProps {
   errors?: ValidationError;
   className?: string;
   rows?: number;
+  /** Defaults to the page's direction. */
   dir?: 'rtl' | 'ltr';
   disabled?: boolean;
   /** Prefix for the DOM id. Required whenever two forms with the same field
@@ -35,14 +37,15 @@ export const FormField: React.FC<FormFieldProps> = ({
   errors,
   className = '',
   rows = 3,
-  dir = 'rtl',
+  dir,
   disabled = false,
   idPrefix = '',
   autoComplete,
   inputMode,
 }) => {
+  const { t, dir: pageDir } = useLocale();
   const hasError = Boolean(errors && errors[name]);
-  const errorMessage = hasError && errors ? errors[name] : '';
+  const errorMessage = hasError && errors ? errors[name] : undefined;
   const id = `${idPrefix}${name}`;
   const errorId = `${id}-error`;
 
@@ -64,7 +67,7 @@ export const FormField: React.FC<FormFieldProps> = ({
           placeholder={placeholder}
           rows={rows}
           className={`${baseClassName} resize-none`}
-          dir={dir}
+          dir={dir ?? pageDir}
           disabled={disabled}
           required={required}
           aria-invalid={hasError ? true : undefined}
@@ -79,7 +82,7 @@ export const FormField: React.FC<FormFieldProps> = ({
           onChange={onChange}
           placeholder={placeholder}
           className={baseClassName}
-          dir={dir}
+          dir={dir ?? pageDir}
           disabled={disabled}
           required={required}
           autoComplete={autoComplete}
@@ -90,7 +93,7 @@ export const FormField: React.FC<FormFieldProps> = ({
       )}
 
       {errorMessage && (
-        <p id={errorId} className="text-sm text-destructive" role="alert">{errorMessage}</p>
+        <p id={errorId} className="text-sm text-destructive" role="alert">{t(errorMessage)}</p>
       )}
     </div>
   );

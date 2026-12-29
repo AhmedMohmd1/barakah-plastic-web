@@ -8,6 +8,7 @@ import { writeFileSync } from "fs";
 import { resolve } from "path";
 import { SITE_PAGES } from "../src/constants/pages";
 import { PRODUCTS } from "../src/constants/products";
+import { LANGS, hasEnglish, localizePath } from "../src/i18n/config";
 
 const BASE_URL = "https://elbarakaplast.com";
 
@@ -29,14 +30,20 @@ const xmlEscape = (s: string) =>
 // Image filenames include Arabic: percent-encode them so the sitemap holds valid URLs.
 const absolute = (path: string) => xmlEscape(`${BASE_URL}${encodeURI(path)}`);
 
-const pages = [
+const arabicPages: { path: string; images: string[] }[] = [
   { path: "/", images: ["/og-image.jpg", ...PRODUCTS.map((p) => p.image)] },
   ...PRODUCTS.map((p) => ({
     path: `/products/${p.slug}`,
-    images: [...new Set([p.image, ...(p.images ?? [])])],
+    images: [...new Set<string>([p.image, ...p.images])],
   })),
-  ...SITE_PAGES.map((p) => ({ path: p.path, images: p.image ? [p.image] : [] })),
+  ...SITE_PAGES.map((p) => ({ path: p.path, images: "image" in p ? [p.image] : [] })),
 ];
+// Each page in every language it has.
+const pages = LANGS.flatMap((lang) =>
+  arabicPages
+    .filter((page) => lang === "ar" || hasEnglish(page.path))
+    .map((page) => ({ ...page, path: localizePath(page.path, lang) })),
+);
 
 const lastmod = lastModified();
 const xml = [

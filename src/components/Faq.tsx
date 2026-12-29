@@ -1,15 +1,16 @@
 
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
+import FaqAnswer from './FaqAnswer';
 import FaqItem from './FaqItem';
 import PageLinks from './PageLinks';
 import SectionHeader from './SectionHeader';
 import { WHATSAPP_URL } from '@/constants/company';
-import { GUIDE_PAGES } from '@/constants/pages';
-import { FAQS } from './faqData';
+import { useLocale } from '@/i18n/useLocale';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const Faq = () => {
+  const { t, faqs, pages } = useLocale();
   const ref = useScrollAnimation();
 
   return (
@@ -18,22 +19,22 @@ const Faq = () => {
         <div>
           <SectionHeader
             className="!mb-6"
-            eyebrow="قبل أن تطلب"
-            title="أسئلة شائعة عن طباعة الشنط والطلب بالجملة"
-            intro="لم تجد إجابتك؟ اسألنا مباشرة على واتساب."
+            eyebrow={t('faq.eyebrow')}
+            title={t('faq.title')}
+            intro={t('faq.intro')}
           />
           <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-outline scroll-animate">
             <MessageCircle className="h-5 w-5" aria-hidden="true" />
-            اسألنا على واتساب
+            {t('faq.askOnWhatsapp')}
           </a>
-          <h3 className="scroll-animate mt-12 font-cairo text-xl font-bold text-foreground">أدلة تساعدك قبل الطلب</h3>
-          <PageLinks pages={GUIDE_PAGES} className="scroll-animate mt-4" />
+          <h3 className="scroll-animate mt-12 font-cairo text-xl font-bold text-foreground">{t('faq.guidesTitle')}</h3>
+          <PageLinks pages={pages.filter((page) => page.kind === 'guide')} className="scroll-animate mt-4" />
         </div>
 
         <div className="lg:col-span-2 border-t border-primary/15">
-          {FAQS.map((faq, index) => (
+          {faqs.map((faq, index) => (
             <div key={index} className="scroll-animate" style={{ transitionDelay: `${index * 50}ms` }}>
-              <FaqItem question={faq.question} answer={faq.answer} />
+              <FaqItem question={faq.question} answer={<FaqAnswer answer={faq.answer} />} />
             </div>
           ))}
         </div>

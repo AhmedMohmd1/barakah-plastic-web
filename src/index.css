@@ -75,7 +75,6 @@
 
 @layer base {
   html {
-    direction: rtl;
     font-family: 'Tajawal', sans-serif;
     scroll-behavior: smooth;
     /* keep anchored sections clear of the sticky navbar */
@@ -211,6 +210,11 @@
     background: hsl(var(--cta));
     clip-path: polygon(100% 0, 0 50%, 100% 100%);
   }
+  /* The triangle points the way the text runs. */
+  html[dir='ltr'] .eyebrow::before,
+  html[dir='ltr'] .tri-mark::before {
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
   .tri-mark {
     @apply inline-flex items-center gap-2;
   }
@@ -234,11 +238,6 @@
   /* Compact size for the header: 44px tall (still a full touch target), smaller type. */
   .btn-sm {
     @apply min-h-11 px-5 text-sm;
-  }
-
-  .ltr {
-    direction: ltr;
-    text-align: left;
   }
 
   /* Scroll-triggered animation base */
@@ -281,12 +280,13 @@
   }
 }
 
-/* Signature motion: the orange ink line under the hero headline is drawn in from the right. */
+/* Signature motion: the orange ink line under the hero headline is drawn in from the reading start. */
 @keyframes inkLine {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
-.ink-line { transform-origin: right; animation: inkLine 900ms cubic-bezier(.2,.8,.2,1) 300ms both; }
+.ink-line { transform-origin: left; animation: inkLine 900ms cubic-bezier(.2,.8,.2,1) 300ms both; }
+html[dir='rtl'] .ink-line { transform-origin: right; }
 @media (prefers-reduced-motion: reduce) {
   .ink-line { animation: none; }
 }

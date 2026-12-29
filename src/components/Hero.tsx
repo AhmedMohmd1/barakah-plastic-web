@@ -1,16 +1,13 @@
 import React from "react";
-import { ArrowLeft } from "lucide-react";
 import { FOUNDED_YEAR } from "@/constants/company";
 import { requestQuote } from "@/utils/quote";
+import ForwardArrow from "@/components/ForwardArrow";
 import HeroProductSlider from "@/components/HeroProductSlider";
-
-const PROOF = [
-  `مصنع منذ ${FOUNDED_YEAR}`,
-  "طلبك يبدأ من 50 كيلو",
-  "تجهيز خلال 7 إلى 10 أيام",
-] as const;
+import { useLocale } from "@/i18n/useLocale";
 
 const Hero = () => {
+  const { t } = useLocale();
+  const proof = [t("hero.proofSince", { year: FOUNDED_YEAR }), t("hero.proofMinimum"), t("hero.proofLeadTime")];
   const scrollToProducts = () =>
     document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
 
@@ -20,22 +17,20 @@ const Hero = () => {
         <div className="mount-fade-in-up">
           {/* The eyebrow is part of the H1 so the heading carries the search phrase; it keeps its small style. */}
           <h1 className="display text-primary text-balance mb-6">
-            <span className="eyebrow flex w-fit font-tajawal">مصنع شنط وأكياس بلاستيك مطبوعة · قليوب</span>{" "}
-            كل شنطة بتخرج من محلك
+            <span className="eyebrow flex w-fit font-tajawal">{t("hero.eyebrow")}</span>{" "}
+            {t("hero.titleLine1")}
             <br />
             <span className="relative inline-block">
-              إعلان يحمل شعارك
+              {t("hero.titleLine2")}
               <span
-                className="ink-line absolute -bottom-1 right-0 left-0 h-1.5 rounded-full bg-cta"
+                className="ink-line absolute -bottom-1 inset-x-0 h-1.5 rounded-full bg-cta"
                 aria-hidden="true"
               />
             </span>
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground max-w-xl mb-9 leading-relaxed">
-            نصنع ونطبع الشنط البلاستيك والقماش والسوفت بشعارك، مباشرة من
-            مصنعنا. نجهّز طلبك خلال 7 إلى 10 أيام بعد اعتماد التصميم ودفع
-            العربون، ونوصّله لكل المحافظات.
+            {t("hero.intro")}
           </p>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -44,23 +39,20 @@ const Hero = () => {
               onClick={requestQuote}
               className="btn-cta group"
             >
-              اطلب عرض سعر
-              <ArrowLeft
-                className="h-5 w-5 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none"
-                aria-hidden="true"
-              />
+              {t("common.getQuote")}
+              <ForwardArrow className="h-5 w-5" />
             </button>
             <button
               type="button"
               onClick={scrollToProducts}
               className="btn-outline"
             >
-              تصفح المنتجات
+              {t("common.browseProducts")}
             </button>
           </div>
 
           <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-border pt-6 text-sm font-bold text-primary-light">
-            {PROOF.map((item) => (
+            {proof.map((item) => (
               <li key={item} className="tri-mark">
                 {item}
               </li>

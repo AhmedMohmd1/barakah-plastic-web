@@ -29,7 +29,7 @@ Own, vertically-integrated factory (not a broker/reseller) operating continuousl
 - Quote requests from the contact form and the product quote modal go to `/api/lead`, which forwards them to order-hub (the owner's internal order system).
 - WhatsApp is a first-class contact channel alongside the form.
 - Factory location: قليوب - طريق مصر اسكندرية الزراعي، المنطقة الصناعية الأولى. Delivery claimed to all Egypt governorates.
-- Entire experience is Arabic/RTL; no other locale exists.
+- The experience is Arabic/RTL. *(Updated 2026-12: one English page, `/en`, sums up the business for people and AI assistants searching in English.)*
 
 ## Capabilities and Constraints
 
@@ -55,5 +55,5 @@ Own, vertically-integrated factory (not a broker/reseller) operating continuousl
 1. Every path optimizes for a quote request, not a transaction — never design toward an implied cart/checkout.
 2. Don't fabricate numbers or proof (MOQ, capacity, certifications, testimonials) where the business hasn't supplied real ones — deflect to contact instead.
 3. Design for two buyer mindsets at once: a purchasing manager evaluating a bulk supplier, and a small brand owner who just wants their logo on a bag — copy and hierarchy should serve both without forking into separate sites.
-4. Arabic/RTL is the only locale; there is no bilingual requirement.
+4. Arabic/RTL is the main locale. The site is not bilingual: English is one summary page (`/en`), not a second copy of every page.
 5. One factory, five categories, since 2011 — reinforce this as the core credibility story rather than generic "quality" claims.

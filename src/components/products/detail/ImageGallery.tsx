@@ -2,11 +2,12 @@
 import React from 'react';
 import { ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { PRODUCT_IMAGE_ALTS, UNCROPPED_IMAGES } from '@/constants/products';
+import { UNCROPPED_IMAGES } from '@/constants/products';
+import { useLocale } from '@/i18n/useLocale';
 import { thumbPath } from '@/utils/productUtils';
 
 interface ImageGalleryProps {
-  images: string[];
+  images: readonly string[];
   selectedImage: number;
   onImageSelect: (index: number) => void;
   onZoom: (image: string) => void;
@@ -20,6 +21,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
   onZoom,
   productName = 'المنتج',
 }) => {
+  const { imageAlts } = useLocale();
   const handleImageError = (event: React.SyntheticEvent<HTMLImageElement>) => {
     console.log('Image failed to load:', event.currentTarget.src);
     event.currentTarget.src = '/placeholder.svg';
@@ -40,7 +42,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
       <div className="relative overflow-hidden rounded-2xl bg-muted aspect-[4/3] lg:aspect-square">
         <img
           src={images[selectedImage]}
-          alt={PRODUCT_IMAGE_ALTS[images[selectedImage]] ?? `${productName}: صورة ${selectedImage + 1}`}
+          alt={imageAlts[images[selectedImage]] ?? `${productName}: صورة ${selectedImage + 1}`}
           // The main photo is the page's largest element (LCP): fetch it first.
           {...{ fetchpriority: 'high' }}
           width={1024}
@@ -107,7 +109,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
               >
                 <img
                   src={thumbPath(img)}
-                  alt={PRODUCT_IMAGE_ALTS[img] ?? `${productName}: صورة ${index + 1}`}
+                  alt={imageAlts[img] ?? `${productName}: صورة ${index + 1}`}
                   width={160}
                   height={160}
                   loading="lazy"

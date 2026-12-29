@@ -142,7 +142,7 @@ The site reads like the floor of a working print-and-bag shop: navy ink on clean
 
 The surfaces are friendly and tactile: pill buttons, softly rounded 16px cards and photos, generous padding, and white space between sections. Density is low and calm, because two kinds of visitor read it at once: a purchasing manager checking a supplier, and a small brand owner who wants a logo on a bag. Everything leads to one action, a quote request. Proof comes from real facts (founded 2011, 5+ lines, five categories, 27 governorates) set as big Cairo numerals, not from decoration.
 
-The whole experience is Arabic and right-to-left. Reading starts at the right edge, "forward" points left, and the layout uses logical (start/end) spacing so it reads naturally in RTL.
+The experience is Arabic and right-to-left, except the one English page (`/en`), which mirrors it: text starts at the left and the orange triangle points right. Reading starts at the right edge, "forward" points left, and the layout uses logical (start/end) spacing so it reads naturally in RTL.
 
 **Key Characteristics:**
 - Navy-on-white ground, with one alternate pale band and one deep navy band per page.

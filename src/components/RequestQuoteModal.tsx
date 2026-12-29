@@ -5,26 +5,29 @@ import { X, Loader2, MessageCircle } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { FormField } from '@/components/ui/form-field';
 import { useForm } from '@/hooks/useForm';
-import { PRODUCTS, PRODUCT_IMAGE_FALLBACK, PRODUCT_OTHER_OPTION } from "@/constants/products";
+import { useProductNames } from "@/hooks/useProductNames";
+import { useLocale } from "@/i18n/useLocale";
+import type { Product } from "@/types/product";
+import { PRODUCT_IMAGE_FALLBACK } from "@/constants/products";
 import { LEAD_FORM_ENDPOINT } from "@/constants/contact";
 import { trackEvent } from "@/utils/analytics";
 import { leadWhatsAppUrl, newLeadId, toastLeadFailed, type Lead } from "@/utils/lead";
 import { normalizePhone } from "@/utils/validation";
-import { LEAD_LABELS, LEAD_MESSAGES, LEAD_PLACEHOLDERS } from "@/constants/leadForm";
 
 interface RequestQuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
   /** When set, the modal is scoped to a single product: it preselects that
    *  product and shows its thumbnail instead of the product picker. */
-  productName?: string;
-  productImage?: string;
+  product?: Product;
 }
 
 /** Field ids are prefixed so they never collide with the Contact form's ids on the same page. */
 const ID_PREFIX = 'quote-';
 
-const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, productName, productImage }) => {
+const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, product }) => {
+  const { t, dir, company } = useLocale();
+  const { options: productOptions, displayName: productName } = useProductNames();
   const [honeypot, setHoneypot] = useState('');
   // One id per lead: kept while the visitor retries a failed send, cleared on success and on each open.
   const leadIdRef = useRef<string | null>(null);
@@ -55,13 +58,13 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
       phone: 'phone',
       email: 'email',
     },
-    fieldLabels: { name: LEAD_LABELS.name },
-    requiredMessages: { product: LEAD_MESSAGES.productRequired, name: LEAD_MESSAGES.nameRequired },
+    requiredMessages: { product: 'form.errors.productRequired', name: 'form.errors.nameRequired' },
     idPrefix: ID_PREFIX,
     endpoint: LEAD_FORM_ENDPOINT,
-    successMessage: LEAD_MESSAGES.success,
-    errorMessage: LEAD_MESSAGES.failure,
-    errorToast: (message, submitted) => toastLeadFailed(message, submitted as unknown as Lead),
+    successMessage: t('form.success'),
+    errorMessage: t('form.failure'),
+    validationMessage: t('form.validation'),
+    errorToast: (message, submitted) => toastLeadFailed(message, submitted as unknown as Lead, { t, productName }),
     onSuccess: () => {
       // Bots that fill the honeypot get a success reply too; don't count them.
       if (!honeypot.trim()) trackEvent('generate_lead');
@@ -87,10 +90,10 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
   // the generic picker) and clear errors left over from a previous attempt.
   useEffect(() => {
     if (!isOpen) return;
-    updateFormData({ product: productName || '' });
+    updateFormData({ product: product?.leadName ?? '' });
     setErrors({});
     leadIdRef.current = null;
-  }, [isOpen, productName]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isOpen, product?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const onSubmit = (e: React.FormEvent) => {
     leadIdRef.current ??= newLeadId();
@@ -122,12 +125,12 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
     quantity: formData.quantity,
     size: formData.size,
     message: formData.note,
-  });
+  }, { t, productName });
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
       <DialogContent
-        dir="rtl"
+        dir={dir}
         onCloseAutoFocus={(e) => {
           const target = returnFocusRef.current;
           if (target && document.contains(target)) {
@@ -137,11 +140,11 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
         }}
         className="w-[calc(100%-1.5rem)] sm:max-w-lg rounded-2xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain p-5 sm:p-6"
       >
-        <DialogHeader className="text-right sm:text-right space-y-2 pl-10">
-          <span className="eyebrow !mb-0" aria-hidden="true">البركة بلاست</span>
-          <DialogTitle className="font-cairo text-2xl font-bold leading-snug text-foreground">طلب عرض سعر</DialogTitle>
-          <DialogDescription className="text-right text-base leading-relaxed">
-            أخبرنا بالمنتج والكمية، وسنرسل لك عرض سعر مفصلًا.
+        <DialogHeader className="text-start sm:text-start space-y-2 pe-10">
+          <span className="eyebrow !mb-0" aria-hidden="true">{company.name}</span>
+          <DialogTitle className="font-cairo text-2xl font-bold leading-snug text-foreground">{t('quote.title')}</DialogTitle>
+          <DialogDescription className="text-start text-base leading-relaxed">
+            {t('quote.intro')}
           </DialogDescription>
         </DialogHeader>
         <Button
@@ -149,20 +152,20 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
           variant="ghost"
           size="icon"
           onClick={onClose}
-          aria-label="إغلاق"
-          className="absolute left-3 top-3 h-11 w-11 rounded-full"
+          aria-label={t('quote.close')}
+          className="absolute end-3 top-3 h-11 w-11 rounded-full"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </Button>
 
         <form onSubmit={onSubmit} noValidate className="space-y-4">
-          <p className="text-sm text-muted-foreground">{LEAD_MESSAGES.requiredNote}</p>
+          <p className="text-sm text-muted-foreground">{t('form.requiredNote')}</p>
           {/* Honeypot: hidden from people; bots that fill it are dropped by /api/lead. */}
           <input type="text" name="website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-          {productName ? (
+          {product ? (
             <div className="flex items-center gap-4 rounded-xl bg-muted p-3">
               <img
-                src={productImage || PRODUCT_IMAGE_FALLBACK}
+                src={product.image}
                 alt=""
                 className="h-14 w-14 shrink-0 rounded-lg object-cover bg-muted"
                 onError={(e) => {
@@ -171,37 +174,36 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
                 }}
               />
               <div>
-                <p className="font-bold text-primary">{productName}</p>
-                <p className="text-sm text-muted-foreground">طلب عرض سعر لهذا المنتج</p>
+                <p className="font-bold text-primary">{product.name}</p>
+                <p className="text-sm text-muted-foreground">{t('quote.forThisProduct')}</p>
               </div>
             </div>
           ) : (
             <div className="space-y-2">
               <label htmlFor={`${ID_PREFIX}product`} className="block text-sm font-bold">
-                {LEAD_LABELS.product}<span className="text-destructive" aria-hidden="true"> *</span>
+                {t('form.labels.product')}<span className="text-destructive" aria-hidden="true"> *</span>
               </label>
-              <Select value={formData.product} onValueChange={(value) => handleSelectChange(value, 'product')}>
+              <Select dir={dir} value={formData.product} onValueChange={(value) => handleSelectChange(value, 'product')}>
                 <SelectTrigger
                   id={`${ID_PREFIX}product`}
                   aria-required="true"
                   aria-invalid={errors.product ? true : undefined}
                   aria-describedby={errors.product ? `${ID_PREFIX}product-error` : undefined}
-                  className={`modern-input text-right ${errors.product ? 'border-destructive' : ''}`}
-                  dir="rtl"
+                  className={`modern-input text-start ${errors.product ? 'border-destructive' : ''}`}
+                  dir={dir}
                 >
-                  <SelectValue placeholder={LEAD_PLACEHOLDERS.productPicker} />
+                  <SelectValue placeholder={t('form.placeholders.productPicker')} />
                 </SelectTrigger>
-                <SelectContent dir="rtl" className="text-right">
-                  {PRODUCTS.map((product) => (
-                    <SelectItem key={product.id} value={product.name} className="text-right">
-                      {product.name}
+                <SelectContent dir={dir} className="text-start">
+                  {productOptions.map((option) => (
+                    <SelectItem key={option.value} value={option.value} className="text-start">
+                      {option.label}
                     </SelectItem>
                   ))}
-                  <SelectItem value={PRODUCT_OTHER_OPTION} className="text-right">{PRODUCT_OTHER_OPTION}</SelectItem>
                 </SelectContent>
               </Select>
               {errors.product && (
-                <p id={`${ID_PREFIX}product-error`} className="text-sm text-destructive" role="alert">{errors.product}</p>
+                <p id={`${ID_PREFIX}product-error`} className="text-sm text-destructive" role="alert">{t(errors.product)}</p>
               )}
             </div>
           )}
@@ -211,7 +213,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
             <FormField
               type="text"
               name="name"
-              label={LEAD_LABELS.name}
+              label={t('form.labels.name')}
               value={formData.name}
               onChange={handleChange}
               required
@@ -222,7 +224,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
             <FormField
               type="tel"
               name="phone"
-              label={LEAD_LABELS.phone}
+              label={t('form.labels.phone')}
               value={formData.phone}
               onChange={handleChange}
               required
@@ -230,8 +232,8 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
               idPrefix={ID_PREFIX}
               autoComplete="tel"
               inputMode="tel"
-              placeholder={LEAD_PLACEHOLDERS.phone}
-              className="text-left"
+              placeholder={t('form.placeholders.phone')}
+              className="rtl:text-left"
               dir="ltr"
             />
           </div>
@@ -240,22 +242,22 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
             <FormField
               type="text"
               name="quantity"
-              label={LEAD_LABELS.quantity}
+              label={t('form.labels.quantity')}
               value={formData.quantity}
               onChange={handleChange}
               errors={errors}
               idPrefix={ID_PREFIX}
-              placeholder={LEAD_PLACEHOLDERS.quantity}
+              placeholder={t('form.placeholders.quantity')}
             />
             <FormField
               type="text"
               name="size"
-              label={LEAD_LABELS.size}
+              label={t('form.labels.size')}
               value={formData.size}
               onChange={handleChange}
               errors={errors}
               idPrefix={ID_PREFIX}
-              placeholder={LEAD_PLACEHOLDERS.size}
+              placeholder={t('form.placeholders.size')}
             />
           </div>
 
@@ -263,7 +265,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
             <FormField
               type="text"
               name="company"
-              label={LEAD_LABELS.company}
+              label={t('form.labels.company')}
               value={formData.company}
               onChange={handleChange}
               errors={errors}
@@ -273,7 +275,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
             <FormField
               type="email"
               name="email"
-              label={LEAD_LABELS.email}
+              label={t('form.labels.email')}
               value={formData.email}
               onChange={handleChange}
               errors={errors}
@@ -285,13 +287,13 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
           <FormField
             type="textarea"
             name="note"
-            label={LEAD_LABELS.details}
+            label={t('form.labels.details')}
             value={formData.note}
             onChange={handleChange}
             errors={errors}
             idPrefix={ID_PREFIX}
             rows={2}
-            placeholder={LEAD_PLACEHOLDERS.details}
+            placeholder={t('form.placeholders.details')}
           />
 
           {/* Sticky so the submit button stays in reach on phones, where the form is taller than the screen. */}
@@ -300,10 +302,10 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
               {isSubmitting ? (
                 <span className="inline-flex items-center gap-2">
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  {LEAD_MESSAGES.sending}
+                  {t('form.sending')}
                 </span>
               ) : (
-                LEAD_MESSAGES.submit
+                t('form.submit')
               )}
             </button>
             <a
@@ -313,7 +315,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
               className="btn-outline w-full"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
-              أو أرسل طلبك على واتساب
+              {t('quote.orWhatsapp')}
             </a>
           </div>
         </form>

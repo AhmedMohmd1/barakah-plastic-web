@@ -16,19 +16,20 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { SITE_URL, WHATSAPP_URL } from '@/constants/company';
-import { getSitePage } from '@/constants/pages';
-import { PRODUCTS, PRODUCT_IMAGE_ALTS } from '@/constants/products';
+import { WHATSAPP_URL } from '@/constants/company';
+import { basePath } from '@/i18n/config';
+import { useLocale } from '@/i18n/useLocale';
 import { PAGE_CONTENT } from '@/content/pages';
 import { getProductById } from '@/utils/productUtils';
-import { sitePageJsonLd } from '@/utils/seo';
+import { pageUrl, sitePageJsonLd } from '@/utils/seo';
 import type { Product } from '@/types/product';
 
 /** A use-case page (/uses/...) or guide (/guides/...). The copy comes from src/content/pages.ts. */
 const ContentPage = () => {
+  const locale = useLocale();
   const { pathname } = useLocation();
-  const path = pathname.replace(/\/+$/, '');
-  const page = getSitePage(path);
+  const path = basePath(pathname);
+  const page = locale.pages.find((p) => p.path === path);
   const content = PAGE_CONTENT[path];
   const [quoteOpen, setQuoteOpen] = useState(false);
 
@@ -45,9 +46,9 @@ const ContentPage = () => {
     );
   }
 
-  const url = `${SITE_URL}${page.path}`;
+  const url = pageUrl(locale, page.path);
   const products = content.productIds
-    .map((id) => getProductById(PRODUCTS, id))
+    .map((id) => getProductById(locale.products, id))
     .filter((p): p is Product => Boolean(p));
 
   const actions = (
@@ -79,7 +80,7 @@ const ContentPage = () => {
         <meta property="og:type" content={page.kind === 'guide' ? 'article' : 'website'} />
         <meta name="twitter:title" content={page.seoTitle} />
         <meta name="twitter:description" content={page.seoDescription} />
-        <script type="application/ld+json">{JSON.stringify(sitePageJsonLd(page, content))}</script>
+        <script type="application/ld+json">{JSON.stringify(sitePageJsonLd(locale, page, content))}</script>
       </Helmet>
 
       <Breadcrumb className="mb-6">
@@ -106,7 +107,7 @@ const ContentPage = () => {
         {page.image && (
           <img
             src={page.image}
-            alt={PRODUCT_IMAGE_ALTS[page.image] ?? content.title}
+            alt={locale.imageAlts[page.image] ?? content.title}
             width={1024}
             height={1024}
             {...{ fetchpriority: 'high' }}

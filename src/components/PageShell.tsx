@@ -8,16 +8,18 @@ import MobileDock from '@/components/MobileDock';
 import { MessageCircle } from 'lucide-react';
 import RequestQuoteModal from '@/components/LazyRequestQuoteModal';
 import { WHATSAPP_URL } from '@/constants/company';
-import { SITE_NAME } from '@/utils/seo';
+import { useLocale } from '@/i18n/useLocale';
 
 /** Shared chrome for pages other than the landing page: header, footer, contact shortcuts. */
-export const PageShell = ({ children, dock = true }: { children: React.ReactNode; dock?: boolean }) => (
+export const PageShell = ({ children, dock = true }: { children: React.ReactNode; dock?: boolean }) => {
+  const { t } = useLocale();
+  return (
   <div className="min-h-screen font-tajawal bg-background">
     <a
       href="#main-content"
-      className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-secondary"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-secondary"
     >
-      تخطَّ إلى المحتوى
+      {t('common.skipToContent')}
     </a>
     <Navbar />
     <main id="main-content" className="container-custom pt-6 pb-16 md:pt-8 md:pb-24">
@@ -27,33 +29,35 @@ export const PageShell = ({ children, dock = true }: { children: React.ReactNode
     <FloatingButtons />
     {dock && <MobileDock />}
   </div>
-);
+  );
+};
 
 /** A page that doesn't exist: never a dead end, and kept out of search results (noindex).
  *  It mounts its own quote modal: `requestQuote()` only reaches the one in Products, which
  *  isn't on this page. */
 export const NotFoundState = ({ title, text }: { title: string; text: string }) => {
+  const { t, company, path } = useLocale();
   const [quoteOpen, setQuoteOpen] = useState(false);
   return (
     <PageShell>
       <Helmet>
-        <title>{`${title} | ${SITE_NAME}`}</title>
+        <title>{`${title} | ${company.name}`}</title>
         <meta name="robots" content="noindex" />
       </Helmet>
       <div className="max-w-2xl py-16 md:py-24">
-        <span className="eyebrow">خطأ 404</span>
+        <span className="eyebrow">{t('notFound.eyebrow')}</span>
         <h1 className="heading-2 text-primary mb-4">{title}</h1>
         <p className="mb-8 text-lg leading-relaxed text-muted-foreground">{text}</p>
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <button type="button" onClick={() => setQuoteOpen(true)} className="btn-cta">
-            اطلب عرض سعر
+            {t('common.getQuote')}
           </button>
-          <Link to="/#products" className="btn-outline">
-            تصفح المنتجات
+          <Link to={path('/#products')} className="btn-outline">
+            {t('common.browseProducts')}
           </Link>
           <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-outline">
             <MessageCircle className="h-5 w-5" aria-hidden="true" />
-            راسلنا على واتساب
+            {t('common.whatsappUs')}
           </a>
         </div>
       </div>

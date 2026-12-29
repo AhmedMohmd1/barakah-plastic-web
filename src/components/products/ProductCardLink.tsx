@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import ForwardArrow from '@/components/ForwardArrow';
 import LazyImage from '@/components/ui/lazy-image';
-import { PRODUCT_IMAGE_ALTS, PRODUCT_IMAGE_FALLBACK } from '@/constants/products';
+import { PRODUCT_IMAGE_FALLBACK } from '@/constants/products';
+import { useLocale } from '@/i18n/useLocale';
 import type { Product } from '@/types/product';
 import { cardSrcSet, productPath } from '@/utils/productUtils';
 
@@ -18,9 +19,11 @@ interface ProductCardLinkProps {
  * bottom, because the source images carry a printed title band at the top): about 20 KB
  * instead of the full-size poster.
  */
-const ProductCardLink = ({ product, surface = 'muted' }: ProductCardLinkProps) => (
+const ProductCardLink = ({ product, surface = 'muted' }: ProductCardLinkProps) => {
+  const { t, path, imageAlts } = useLocale();
+  return (
   <Link
-    to={productPath(product)}
+    to={path(productPath(product))}
     className={`group block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 ${
       surface === 'muted' ? 'focus-visible:ring-offset-muted' : 'focus-visible:ring-offset-background'
     }`}
@@ -33,7 +36,7 @@ const ProductCardLink = ({ product, surface = 'muted' }: ProductCardLinkProps) =
         width={800}
         height={600}
         // Describes the bag (search engines index it); the heading below names the product.
-        alt={PRODUCT_IMAGE_ALTS[product.image] ?? product.name}
+        alt={imageAlts[product.image] ?? product.name}
         fallbackSrc={PRODUCT_IMAGE_FALLBACK}
         className="h-full w-full"
         imgClassName="h-full w-full object-cover object-bottom transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -42,10 +45,11 @@ const ProductCardLink = ({ product, surface = 'muted' }: ProductCardLinkProps) =
     <h3 className="mt-5 font-cairo text-xl font-bold text-foreground">{product.name}</h3>
     <p className="mt-2 line-clamp-2 leading-relaxed text-muted-foreground">{product.description}</p>
     <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-secondary-ink">
-      المواصفات والتفاصيل
-      <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+      {t('products.details')}
+      <ForwardArrow className="h-4 w-4" />
     </span>
   </Link>
-);
+  );
+};
 
 export default ProductCardLink;

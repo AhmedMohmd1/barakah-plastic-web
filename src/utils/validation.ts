@@ -1,7 +1,10 @@
 // Validation utilities for forms
 
+/** A message in src/i18n/locales (form.errors). Forms keep the key, not the text, so the message follows a language switch. */
+export type FieldError = `form.errors.${'required' | 'nameRequired' | 'productRequired' | 'phoneRequired' | 'phoneFormat' | 'email' | 'number'}`;
+
 export interface ValidationError {
-  [key: string]: string;
+  [field: string]: FieldError;
 }
 
 export type FieldRule = 'required' | 'phone' | 'email' | 'number' | 'optional';
@@ -17,10 +20,9 @@ export const normalizeDigits = (value: string): string =>
     .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
     .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
 
-const PHONE_FORMAT_ERROR =
-  'اكتب رقم موبايل من 11 رقمًا (مثل 01012345678) أو رقمًا أرضيًا بكود المحافظة.';
+const PHONE_FORMAT_ERROR: FieldError = 'form.errors.phoneFormat';
 
-type ParsedPhone = { ok: true; canonical: string } | { ok: false; error: string };
+type ParsedPhone = { ok: true; canonical: string } | { ok: false; error: FieldError };
 
 /**
  * Parse a phone number written by an Egyptian or international buyer.
@@ -34,7 +36,7 @@ type ParsedPhone = { ok: true; canonical: string } | { ok: false; error: string 
 export const parsePhone = (phone: string): ParsedPhone => {
   const raw = normalizeDigits(phone).trim();
   if (!raw) {
-    return { ok: false, error: 'يرجى إدخال رقم الهاتف' };
+    return { ok: false, error: 'form.errors.phoneRequired' };
   }
   if (/[^\d\s+\-().]/.test(raw)) {
     return { ok: false, error: PHONE_FORMAT_ERROR };
@@ -58,7 +60,7 @@ export const parsePhone = (phone: string): ParsedPhone => {
   return isMobile || isLandline ? { ok: true, canonical: digits } : { ok: false, error: PHONE_FORMAT_ERROR };
 };
 
-export const validatePhone = (phone: string): string | null => {
+export const validatePhone = (phone: string): FieldError | null => {
   const parsed = parsePhone(phone);
   // `in` narrowing: the project compiles without strictNullChecks, where `ok` alone does not narrow.
   return 'error' in parsed ? parsed.error : null;
@@ -74,46 +76,41 @@ export const normalizePhone = (phone: string): string => {
 export const validateEgyptianPhone = validatePhone;
 
 // Email validation
-export const validateEmail = (email: string): string | null => {
+export const validateEmail = (email: string): FieldError | null => {
   if (!email.trim()) {
     return null; // Email is optional
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email.trim())) {
-    return 'يرجى إدخال بريد إلكتروني صحيح (مثال: name@company.com)';
+    return 'form.errors.email';
   }
 
   return null;
 };
 
-/** Required field validation. `label` must be the Arabic field label, never a code key. */
-export const validateRequired = (value: string, label?: string): string | null => {
-  if (!value.trim()) {
-    return label ? `يرجى إدخال ${label}` : 'هذا الحقل مطلوب';
-  }
-  return null;
-};
+export const validateRequired = (value: string): FieldError | null =>
+  value.trim() ? null : 'form.errors.required';
 
 // Number validation
-export const validateNumber = (value: string): string | null => {
+export const validateNumber = (value: string): FieldError | null => {
   const v = normalizeDigits(value).trim();
   if (!v) {
     return null; // Number is optional
   }
 
   if (!/^\d+$/.test(v)) {
-    return 'يرجى إدخال رقم صحيح';
+    return 'form.errors.number';
   }
 
   return null;
 };
 
 // Generic validation function
-export const validateField = (value: string, fieldType: FieldRule, label?: string): string | null => {
+export const validateField = (value: string, fieldType: FieldRule): FieldError | null => {
   switch (fieldType) {
     case 'required':
-      return validateRequired(value, label);
+      return validateRequired(value);
     case 'phone':
       return validatePhone(value);
     case 'email':

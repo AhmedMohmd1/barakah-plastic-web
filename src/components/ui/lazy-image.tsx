@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useLocale } from '@/i18n/useLocale';
 import { cn } from '@/lib/utils';
 
 interface LazyImageProps {
@@ -28,6 +29,7 @@ const LazyImage: React.FC<LazyImageProps> = ({
   onLoad,
   onError,
 }) => {
+  const { t } = useLocale();
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [currentSrc, setCurrentSrc] = useState(src);
@@ -63,7 +65,7 @@ const LazyImage: React.FC<LazyImageProps> = ({
 
       {hasError && (
         <div className="absolute inset-0 bg-muted flex items-center justify-center">
-          <span className="text-muted-foreground text-sm">الصورة غير متوفرة</span>
+          <span className="text-muted-foreground text-sm">{t('common.imageUnavailable')}</span>
         </div>
       )}
 

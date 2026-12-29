@@ -7,39 +7,44 @@ import Products from '@/components/Products';
 import HowItWorks from '@/components/HowItWorks';
 import FactoryProof from '@/components/FactoryProof';
 import Faq from '@/components/Faq';
-import { faqJsonLd } from '@/components/faqData';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import FloatingButtons from '@/components/FloatingButtons';
 import MobileDock from '@/components/MobileDock';
 import { useScrollToSectionOnArrival } from '@/hooks/useSectionNav';
-import { SITE_URL } from '@/constants/company';
-import { HOME_DESCRIPTION, HOME_TITLE, homeJsonLd } from '@/utils/seo';
+import { useLocale } from '@/i18n/useLocale';
+import { faqJsonLd, homeJsonLd, languageAlternates, pageUrl } from '@/utils/seo';
 
 const Index = () => {
+  const { t, ...locale } = useLocale();
+  const { homeTitle, homeDescription } = locale.company;
+  const url = pageUrl(locale, '/');
   useScrollToSectionOnArrival();
 
   return (
     <div className="min-h-screen font-tajawal bg-background">
       {/* Set explicitly so in-app navigation back from a product page resets the head tags. */}
       <Helmet>
-        <title>{HOME_TITLE}</title>
-        <meta name="description" content={HOME_DESCRIPTION} />
-        <link rel="canonical" href={`${SITE_URL}/`} />
+        <title>{homeTitle}</title>
+        <meta name="description" content={homeDescription} />
+        <link rel="canonical" href={url} />
+        {languageAlternates('/').map((l) => (
+          <link key={l.lang} rel="alternate" hrefLang={l.lang} href={l.href} />
+        ))}
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${SITE_URL}/`} />
-        <meta property="og:title" content={HOME_TITLE} />
-        <meta property="og:description" content={HOME_DESCRIPTION} />
-        <meta name="twitter:title" content={HOME_TITLE} />
-        <meta name="twitter:description" content={HOME_DESCRIPTION} />
-        <script type="application/ld+json">{JSON.stringify(homeJsonLd())}</script>
-        <script type="application/ld+json">{JSON.stringify(faqJsonLd())}</script>
+        <meta property="og:url" content={url} />
+        <meta property="og:title" content={homeTitle} />
+        <meta property="og:description" content={homeDescription} />
+        <meta name="twitter:title" content={homeTitle} />
+        <meta name="twitter:description" content={homeDescription} />
+        <script type="application/ld+json">{JSON.stringify(homeJsonLd(locale))}</script>
+        <script type="application/ld+json">{JSON.stringify(faqJsonLd(locale.faqs))}</script>
       </Helmet>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-secondary"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-secondary"
       >
-        تخطَّ إلى المحتوى
+        {t('common.skipToContent')}
       </a>
       <Navbar />
       <main id="main-content">

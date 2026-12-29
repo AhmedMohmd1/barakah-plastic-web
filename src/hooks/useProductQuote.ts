@@ -5,19 +5,18 @@
  */
 
 import { useState } from 'react';
+import { useLocale } from '@/i18n/useLocale';
+import type { Product } from '@/types/product';
 
 export const useProductQuote = () => {
+  const { products } = useLocale();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState<{
-    name: string;
-    image: string;
-  }>({ name: '', image: '' });
+  // The id, not the product: its name follows a language switch.
+  const [productId, setProductId] = useState<number | null>(null);
 
-  /**
-   * Opens the quote request modal with product details
-   */
-  const openQuoteModal = (productName: string, productImage: string) => {
-    setSelectedProduct({ name: productName, image: productImage });
+  /** Opens the quote request modal, for one product or (without one) with the product picker. */
+  const openQuoteModal = (product?: Pick<Product, 'id'>) => {
+    setProductId(product?.id ?? null);
     setIsModalOpen(true);
   };
 
@@ -26,12 +25,12 @@ export const useProductQuote = () => {
    */
   const closeQuoteModal = () => {
     setIsModalOpen(false);
-    setSelectedProduct({ name: '', image: '' });
+    setProductId(null);
   };
 
   return {
     isModalOpen,
-    selectedProduct,
+    selectedProduct: products.find((p) => p.id === productId),
     openQuoteModal,
     closeQuoteModal,
   };
