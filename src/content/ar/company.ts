@@ -15,5 +15,6 @@ export const company: CompanyText = {
   homeDescription: `مصنع شنط وأكياس بلاستيك مطبوعة بشعارك منذ ${FOUNDED_YEAR}: شنط بلاستيك وسوفت وقماش وأكياس سلوفان وزيبلوك بالجملة. من 50 كيلو، عينة مجانية، وتوصيل لكل المحافظات.`,
   shareImage: '/og-image.jpg?v=2',
   shareImageAlt: `البركة بلاست: شنط وأكياس بلاستيك مطبوعة بشعارك بالجملة، مصنع في قليوب منذ ${FOUNDED_YEAR}`,
+  webManifest: '/site.webmanifest',
   ogLocale: 'ar_AR',
 };
