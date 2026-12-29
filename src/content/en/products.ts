@@ -74,15 +74,15 @@ export const products: Record<ProductSlug, ProductText> = {
     name: 'Ziplock bags',
     seoTitle: 'Printed Ziplock Bags Wholesale | El Baraka Plast',
     seoDescription:
-      'Ziplock bags that open and close many times, for food, clothes and products. Small, medium and large, printed with your logo. Order from 100 pieces.',
+      'Ziplock bags that open and close many times, for food, clothes and other products. Small, medium and large, printed with your logo. Order from 100 pieces.',
     minOrder: '100 pieces',
     description:
-      'Resealable bags with a zip that opens and closes many times. They keep food, clothes and products tidy, and come in different sizes.',
+      'Resealable bags with a zip that opens and closes many times. They keep food, clothes and other products tidy, and come in different sizes.',
     specifications: [
       { name: 'Sizes', value: 'Small, medium, large' },
       { name: 'Printing', value: 'Your logo in one or more colours, on one or both sides' },
       { name: 'Closure', value: 'A zip that opens and closes many times' },
-      { name: 'Suggested use', value: 'Storing food, clothes and products at home or in the shop' },
+      { name: 'Suggested use', value: 'Storing food, clothes and other products at home or in the shop' },
     ],
   },
 };
