@@ -8,9 +8,10 @@ import type { PageContent } from '@/content/types';
 import { bagsPerKilo, bagWeight } from '@/utils/bagWeight';
 import { bagTypesTable, bagsPerKiloTable, cheapestClothBag, clothPriceMonth, clothPriceTable } from './tables';
 
-// The example used in the bags-per-kilo guide: a 30×40 cm bag at 50 microns.
-const examplePerKilo = bagsPerKilo(30, 40, 50);
-const exampleGrams = Math.round(bagWeight(30, 40, 50));
+// The example used in the bags-per-kilo guide: a 30×40 cm bag at 50 microns, with 5 cm side gussets and without.
+const examplePerKilo = bagsPerKilo(30, 40, 50, 5);
+const exampleGrams = Math.round(bagWeight(30, 40, 50, 5));
+const flatPerKilo = bagsPerKilo(30, 40, 50);
 
 export const pageCopy: Record<PagePath, PageContent> = {
   '/uses/pharmacy-bags': {
@@ -264,22 +265,22 @@ export const pageCopy: Record<PagePath, PageContent> = {
   '/guides/bags-per-kilo': {
     title: 'How many plastic bags are in a kilo?',
     intro:
-      'Two things decide the number of plastic bags in a kg: the size and the thickness. Work it out here before you order, so you know how many kilos your shop needs and what each bag costs you.',
+      'Three things decide the number of plastic bags in a kg: the size, the thickness and the side gussets. Work it out here before you order, so you know how many kilos your shop needs and what each bag costs you.',
     productIds: [1, 2],
     sections: [
-      { title: 'Calculate the number of bags per kg', calculator: true },
-      { title: 'Quick table for different sizes', table: bagsPerKiloTable },
+      { title: 'Calculate the number of plastic bags per kg', calculator: true },
+      { title: 'Quick table for bags with no side gussets', table: bagsPerKiloTable },
       {
         title: 'How the calculation works',
         paragraphs: [
-          'Bag weight in grams = width (cm) × length (cm) × 2 (two sides) × thickness in microns × 0.92 ÷ 10,000. The 0.92 is roughly the density of the plastic used in bags. Then divide 1,000 by the bag weight to get the number of bags per kg.',
-          `For example, a 30×40 cm bag at 50 microns weighs about ${exampleGrams} g, which gives about ${examplePerKilo} bags per kg.`,
+          'Bag weight in grams, with sizes in cm = (width + 2 × gusset on each side) × length × 2 (two sides) × thickness in microns × 0.92 ÷ 10,000. The 0.92 is roughly the density of the plastic used in bags. Then divide 1,000 by the bag weight to get the number of bags per kg.',
+          `For example, a 30×40 cm bag at 50 microns with a 5 cm gusset on each side weighs about ${exampleGrams} g, which gives about ${examplePerKilo} bags per kg. The same bag with no gussets gives about ${flatPerKilo}.`,
         ],
       },
       {
         title: 'Why is the real number different?',
         points: [
-          { title: 'Side gussets', text: 'A bag that opens out at the sides uses more material, so you get fewer bags.' },
+          { title: 'How the gusset is measured', text: 'The calculator asks for the depth of the fold on one side. If you enter the gusset opened out, the result is lower than the real number.' },
           { title: 'Handle', text: 'An attached handle adds weight. A die-cut handle takes a little away.' },
           { title: 'How the thickness is stated', text: 'Ask the supplier: is the thickness for one side or for both sides together? The difference can double or halve the number of bags.' },
         ],
@@ -287,14 +288,14 @@ export const pageCopy: Record<PagePath, PageContent> = {
       {
         title: 'How many kilos does your shop need?',
         paragraphs: [
-          `Multiply your average number of customers per day by your working days per month, then divide by the number of bags per kg. A shop with 100 customers a day needs about 3,000 bags a month. At ${examplePerKilo} bags per kg, that is about 33 kg a month, so our minimum order of 50 kg lasts about a month and a half.`,
+          `Multiply your average number of customers per day by your working days per month, then divide by the number of bags per kg. A shop with 100 customers a day needs about 3,000 bags a month. At ${flatPerKilo} bags per kg, that is about 33 kg a month, so our minimum order of 50 kg lasts about a month and a half.`,
         ],
       },
     ],
     faqs: [
       {
         question: 'How many bags are in 50 kg?',
-        answer: `Multiply the number of bags per kg by 50. At 30×40 cm and 50 microns you get about ${examplePerKilo} bags per kg, so 50 kg is about 4,500 bags.`,
+        answer: `Multiply the number of bags per kg by 50. At 30×40 cm and 50 microns, with no side gussets, you get about ${flatPerKilo} bags per kg, so 50 kg is about 4,500 bags.`,
       },
       {
         question: 'Is a thicker bag always better?',

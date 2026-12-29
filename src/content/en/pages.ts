@@ -31,10 +31,10 @@ export const pages: Record<PagePath, PageText> = {
   },
   '/guides/bags-per-kilo': {
     label: 'How many bags are in a kilo?',
-    summary: 'Work out bags per kg from the size and thickness',
+    summary: 'Work out plastic bags per kg from the size, thickness and gusset',
     seoTitle: 'How Many Plastic Bags Are in a Kilo? Calculator and Table',
     seoDescription:
-      'A calculator and table for the number of plastic bags per kg by size and thickness in microns, so you know how many kilos your shop needs.',
+      'A calculator and table for the number of plastic bags per kg by size, thickness in microns and side gusset, so you know how many kilos you need.',
   },
   '/guides/soft-vs-plastic-vs-cloth-bags': {
     label: 'Soft, plastic or non-woven?',

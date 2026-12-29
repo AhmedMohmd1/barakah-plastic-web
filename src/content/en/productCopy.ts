@@ -28,7 +28,7 @@ export const productCopy: Record<ProductSlug, Content> = {
       {
         title: 'Size, thickness and number of bags per kg',
         paragraphs: [
-          `You don’t have to fit a stock size: we make the size and thickness to match what you sell. Plastic bags are sold by the kg, so a smaller size and a thinner bag give you more bags. For example, at 30×40 cm and 50 microns you get about ${bagsPerKilo(30, 40, 50)} bags per kg.`,
+          `You don’t have to fit a stock size: we make the size and thickness to match what you sell. Plastic bags are sold by the kg, so a smaller size and a thinner bag give you more bags. For example, at 30×40 cm and 50 microns, with no side gussets, you get about ${bagsPerKilo(30, 40, 50)} bags per kg.`,
         ],
       },
     ],
