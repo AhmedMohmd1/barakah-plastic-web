@@ -3,6 +3,7 @@ import { toast } from 'sonner';
 import { LEAD_FORM_ENDPOINT } from '@/constants/contact';
 import { WHATSAPP_URL } from '@/constants/company';
 import { trackEvent } from '@/utils/analytics';
+import { textToWhatsApp } from '@/utils/richText';
 
 /** Payload accepted by api/lead.ts. Keep the keys in step with that file. */
 export interface Lead {
@@ -15,6 +16,7 @@ export interface Lead {
   product?: string;
   quantity?: string;
   size?: string;
+  /** Marked text (utils/richText.ts): **bold**, "- " bullet points and line breaks. */
   message?: string;
   /** Honeypot: hidden from people, filled by bots. */
   website?: string;
@@ -61,11 +63,15 @@ export const leadWhatsAppUrl = (lead: Lead, { t, productName }: LeadWording): st
     [t('whatsappMessage.product'), lead.product && productName(lead.product)],
     [t('whatsappMessage.quantity'), lead.quantity],
     [t('whatsappMessage.size'), lead.size],
-    [t('whatsappMessage.details'), lead.message],
+    [t('whatsappMessage.details'), lead.message && textToWhatsApp(lead.message)],
   ];
   const text = [
     t('whatsappMessage.greeting'),
-    ...rows.filter(([, value]) => value?.trim()).map(([label, value]) => `${label}: ${value!.trim()}`),
+    ...rows.filter(([, value]) => value?.trim()).map(([label, value]) => {
+      const text = value!.trim();
+      // Several lines start under their label: a bullet point beside it would not be one.
+      return `${label}:${text.includes('\n') || text.startsWith('- ') ? '\n' : ' '}${text}`;
+    }),
   ].join('\n');
   return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
 };

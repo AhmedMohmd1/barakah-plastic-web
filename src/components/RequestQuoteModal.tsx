@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { X, Loader2, MessageCircle } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { FormField } from '@/components/ui/form-field';
+import { RichTextField } from '@/components/ui/rich-text-field';
 import { useForm } from '@/hooks/useForm';
 import { useProductNames } from "@/hooks/useProductNames";
 import { useLocale } from "@/i18n/useLocale";
@@ -57,6 +58,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
       name: 'required',
       phone: 'phone',
       email: 'email',
+      note: 'details',
     },
     requiredMessages: { product: 'form.errors.productRequired', name: 'form.errors.nameRequired' },
     idPrefix: ID_PREFIX,
@@ -138,7 +140,7 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
             target.focus();
           }
         }}
-        className="w-[calc(100%-1.5rem)] sm:max-w-lg rounded-2xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain p-5 sm:p-6"
+        className="w-[calc(100%-1.5rem)] sm:max-w-lg rounded-2xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain scroll-pb-40 p-5 sm:p-6"
       >
         <DialogHeader className="text-start sm:text-start space-y-2 pe-10">
           <span className="eyebrow !mb-0" aria-hidden="true">{company.name}</span>
@@ -284,16 +286,13 @@ const RequestQuoteModal: React.FC<RequestQuoteModalProps> = ({ isOpen, onClose, 
             />
           </div>
 
-          <FormField
-            type="textarea"
-            name="note"
+          <RichTextField
+            id={`${ID_PREFIX}note`}
             label={t('form.labels.details')}
             value={formData.note}
-            onChange={handleChange}
-            errors={errors}
-            idPrefix={ID_PREFIX}
-            rows={2}
+            onChange={(value) => handleSelectChange(value, 'note')}
             placeholder={t('form.placeholders.details')}
+            error={errors.note}
           />
 
           {/* Sticky so the submit button stays in reach on phones, where the form is taller than the screen. */}

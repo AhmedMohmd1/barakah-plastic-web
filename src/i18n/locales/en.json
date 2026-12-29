@@ -173,7 +173,14 @@
       "phoneRequired": "Please enter your phone number",
       "phoneFormat": "Please enter an 11-digit Egyptian mobile number (such as 01012345678), a landline with its area code, or an international number that starts with +",
       "email": "Please enter a valid email address (example: name@company.com)",
-      "number": "Please enter a valid number"
+      "number": "Please enter a valid number",
+      "detailsTooLong": "Your details are too long. Shorten them a little, then send."
+    },
+    "editor": {
+      "toolbar": "Text formatting",
+      "bold": "Bold",
+      "bullets": "Bullet points",
+      "length": "{{used}} of {{max}} characters"
     },
     "validation": "Some fields need fixing. Check the message under each one.",
     "success": "We received your request. We will contact you with a quote during working hours.",
