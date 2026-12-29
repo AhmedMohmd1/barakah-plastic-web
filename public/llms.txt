@@ -30,7 +30,7 @@
 ## أدلة الشراء (Guides)
 
 - [أسعار الشنط البلاستيك المطبوعة](https://elbarakaplast.com/guides/printed-bags-prices): العوامل التي تحدد السعر، وقائمة أسعار شنط القماش (من 7.85 إلى 16.50 جنيه للقطعة، ديسمبر 2026).
-- [الكيلو كام شنطة؟](https://elbarakaplast.com/guides/bags-per-kilo): حاسبة وجدول لعدد الشنط البلاستيك في الكيلو حسب المقاس والسماكة.
+- [الكيلو كام شنطة؟](https://elbarakaplast.com/guides/bags-per-kilo): حاسبة وجدول لعدد الشنط البلاستيك في الكيلو حسب المقاس والسماكة والدخلة الجانبية.
 - [الفرق بين الشنط السوفت والبلاستيك والقماش](https://elbarakaplast.com/guides/soft-vs-plastic-vs-cloth-bags): مقارنة بين الأنواع الثلاثة.
 
 ## English
@@ -56,7 +56,7 @@ The whole site is also in English. Add /en before the page path, for example /en
 ### English guides
 
 - [Printed bag prices](https://elbarakaplast.com/en/guides/printed-bags-prices): what sets the price, how to compare quotes, and the non-woven bag price list.
-- [How many bags are in a kilo?](https://elbarakaplast.com/en/guides/bags-per-kilo): a calculator and table for plastic bags per kg by size and thickness.
+- [How many bags are in a kilo?](https://elbarakaplast.com/en/guides/bags-per-kilo): a calculator and table for plastic bags per kg by size, thickness and side gusset.
 - [Soft, plastic or non-woven?](https://elbarakaplast.com/en/guides/soft-vs-plastic-vs-cloth-bags): a comparison of the three types.
 
 ### Terms in English

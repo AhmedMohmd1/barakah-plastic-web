@@ -37,7 +37,7 @@ export const SITE_PAGES = [
     path: '/guides/bags-per-kilo',
     kind: 'guide',
     published: '2026-12-26',
-    modified: '2026-12-26',
+    modified: '2026-12-29',
   },
   {
     path: '/guides/soft-vs-plastic-vs-cloth-bags',
