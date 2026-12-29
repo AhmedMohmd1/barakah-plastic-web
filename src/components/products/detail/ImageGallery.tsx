@@ -11,7 +11,7 @@ interface ImageGalleryProps {
   selectedImage: number;
   onImageSelect: (index: number) => void;
   onZoom: (image: string) => void;
-  productName?: string;
+  productName: string;
 }
 
 const ImageGallery: React.FC<ImageGalleryProps> = ({
@@ -19,9 +19,10 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
   selectedImage,
   onImageSelect,
   onZoom,
-  productName = 'المنتج',
+  productName,
 }) => {
-  const { imageAlts } = useLocale();
+  const { t, dir, imageAlts } = useLocale();
+  const [PreviousIcon, NextIcon] = dir === 'rtl' ? [ChevronRight, ChevronLeft] : [ChevronLeft, ChevronRight];
   const handleImageError = (event: React.SyntheticEvent<HTMLImageElement>) => {
     console.log('Image failed to load:', event.currentTarget.src);
     event.currentTarget.src = '/placeholder.svg';
@@ -42,7 +43,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
       <div className="relative overflow-hidden rounded-2xl bg-muted aspect-[4/3] lg:aspect-square">
         <img
           src={images[selectedImage]}
-          alt={imageAlts[images[selectedImage]] ?? `${productName}: صورة ${selectedImage + 1}`}
+          alt={imageAlts[images[selectedImage]] ?? t('gallery.photo', { name: productName, number: selectedImage + 1 })}
           // The main photo is the page's largest element (LCP): fetch it first.
           {...{ fetchpriority: 'high' }}
           width={1024}
@@ -56,36 +57,36 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
         {/* Navigation Arrows - Show only if multiple images */}
         {images.length > 1 && (
           <>
-            {/* RTL: "previous" sits on the right and "next" on the left, each pointing its way.
+            {/* "Previous" sits where the text starts (right in Arabic) and "next" where it ends, each pointing its way.
                 Hover-reveal only on large screens with a mouse; touch screens always see them. */}
             <Button
               variant="ghost"
               size="icon"
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 text-foreground hover:bg-white lg:opacity-0 lg:group-hover:opacity-100 [@media(hover:none)]:opacity-100 focus-visible:opacity-100 transition-opacity"
+              className="absolute start-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 text-foreground hover:bg-white lg:opacity-0 lg:group-hover:opacity-100 [@media(hover:none)]:opacity-100 focus-visible:opacity-100 transition-opacity"
               onClick={goToPrevious}
-              aria-label="الصورة السابقة"
+              aria-label={t('gallery.previous')}
             >
-              <ChevronRight className="h-4 w-4" />
+              <PreviousIcon className="h-4 w-4" />
             </Button>
             <Button
               variant="ghost"
               size="icon"
-              className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 text-foreground hover:bg-white lg:opacity-0 lg:group-hover:opacity-100 [@media(hover:none)]:opacity-100 focus-visible:opacity-100 transition-opacity"
+              className="absolute end-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 text-foreground hover:bg-white lg:opacity-0 lg:group-hover:opacity-100 [@media(hover:none)]:opacity-100 focus-visible:opacity-100 transition-opacity"
               onClick={goToNext}
-              aria-label="الصورة التالية"
+              aria-label={t('gallery.next')}
             >
-              <ChevronLeft className="h-4 w-4" />
+              <NextIcon className="h-4 w-4" />
             </Button>
           </>
         )}
         
-        {/* Zoom Button */}
+        {/* Zoom: on the right in both languages, because the photos have a phone number at the bottom left. */}
         <Button
           variant="ghost"
           size="icon"
           onClick={() => onZoom(images[selectedImage])}
           className="absolute bottom-4 right-4 rounded-full bg-white/80 hover:bg-white text-foreground"
-          aria-label="تكبير الصورة"
+          aria-label={t('gallery.zoom')}
         >
           <ZoomIn className="w-5 h-5" />
         </Button>
@@ -99,7 +100,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
               <button
                 key={index}
                 onClick={() => onImageSelect(index)}
-                aria-label={`عرض الصورة ${index + 1}`}
+                aria-label={t('gallery.show', { number: index + 1 })}
                 aria-current={selectedImage === index}
                 className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
                   selectedImage === index
@@ -109,7 +110,7 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({
               >
                 <img
                   src={thumbPath(img)}
-                  alt={imageAlts[img] ?? `${productName}: صورة ${index + 1}`}
+                  alt={imageAlts[img] ?? t('gallery.photo', { name: productName, number: index + 1 })}
                   width={160}
                   height={160}
                   loading="lazy"

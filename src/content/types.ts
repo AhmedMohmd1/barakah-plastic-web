@@ -1,3 +1,6 @@
+import type { PagePath } from '@/constants/pages';
+import type { ProductImage } from '@/constants/products';
+
 export interface ContentTable {
   /** Says what the table shows; read out by screen readers and shown above it. */
   caption: string;
@@ -13,6 +16,8 @@ export interface ContentSection {
   /** Short titled points. */
   points?: { title: string; text: string }[];
   table?: ContentTable;
+  /** Photo beside the table, with a line under it. Must have an entry in imageAlts. */
+  image?: { src: ProductImage; caption: string };
   /** Shows the bags-per-kilo calculator in this section. */
   calculator?: boolean;
 }
@@ -27,7 +32,15 @@ export interface Content {
   sections: ContentSection[];
   faqs: ContentFaq[];
   /** Paths of SITE_PAGES to link at the end. */
-  related: string[];
+  related: PagePath[];
+}
+
+/** Body copy of a use-case page or guide. */
+export interface PageContent extends Content {
+  title: string;
+  intro: string;
+  /** Products shown as cards, most relevant first. */
+  productIds: number[];
 }
 
 /** Company facts and site-wide head tags in one language. The facts themselves are in src/constants/company.ts. */

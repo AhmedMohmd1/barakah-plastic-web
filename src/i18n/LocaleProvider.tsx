@@ -25,7 +25,8 @@ const LocaleProvider = ({ children }: { children: ReactNode }) => {
 
   // Only when the back button reaches a language this visit has not loaded: main.tsx and the
   // language switch load it beforehand. The Suspense boundary in App waits.
-  if (!current) throw loadLocale(lang);
+  // If the file can't be loaded, the browser loads the page itself.
+  if (!current) throw loadLocale(lang).catch(() => new Promise<void>(() => window.location.reload()));
 
   return (
     <I18nextProvider i18n={current.i18n}>

@@ -44,7 +44,7 @@ export const faqs: FaqEntry[] = [
     answer: 'Yes. We make you a free sample before we produce your order.',
   },
   {
-    question: "I don't have a design ready. Can you help?",
+    question: "I don’t have a design ready. Can you help?",
     answer:
       'Yes. We can adjust your design or make one from scratch. If you already have a file, PDF is best.',
   },

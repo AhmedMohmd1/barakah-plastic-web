@@ -1,21 +1,25 @@
-import { CLOTH_BAG_PRICES, formatPrice } from '@/constants/clothBagPrices';
-import { bagsPerKilo, sizeText } from '@/utils/bagWeight';
-import type { ContentTable } from './types';
+import { CLOTH_BAG_MIN_PIECES, CLOTH_BAG_PRICES, formatPrice } from '@/constants/clothBagPrices';
+import type { ContentTable } from '@/content/types';
+import { bagsPerKilo, sizeText, TABLE_MICRONS, TABLE_SIZES } from '@/utils/bagWeight';
+
+/** The month on the price-list photo. */
+export const clothPriceMonth = 'ديسمبر 2026';
+
+const priceOf = (p: (typeof CLOTH_BAG_PRICES)[number]) => `${formatPrice(p.price)} جنيه للمقاس ${p.width}×${p.height} سم`;
+export const cheapestClothBag = priceOf(CLOTH_BAG_PRICES[0]);
+export const dearestClothBag = priceOf(CLOTH_BAG_PRICES[CLOTH_BAG_PRICES.length - 1]);
 
 export const clothPriceTable: ContentTable = {
-  caption: 'أسعار شنط القماش غير المنسوج المطبوعة (ديسمبر 2026)',
+  caption: `أسعار شنط القماش غير المنسوج المطبوعة (${clothPriceMonth})`,
   head: ['المقاس (سم)', 'سعر القطعة بالجنيه'],
   rows: CLOTH_BAG_PRICES.map((p) => [sizeText(p.width, p.height), formatPrice(p.price)]),
-  note: 'الأسعار شاملة الطباعة بلون واحد على وجه واحد، وأقل كمية 100 قطعة. اسألنا عن السعر الحالي وعن الطباعة بأكثر من لون.',
+  note: `الأسعار شاملة الطباعة بلون واحد على وجه واحد، وأقل كمية ${CLOTH_BAG_MIN_PIECES} قطعة. اسألنا عن السعر الحالي وعن الطباعة بأكثر من لون.`,
 };
-
-const SIZES = [[20, 30], [25, 35], [30, 40], [35, 45], [40, 50]] as const;
-const MICRONS = [40, 50, 60, 80] as const;
 
 export const bagsPerKiloTable: ContentTable = {
   caption: 'عدد الشنط التقريبي في الكيلو حسب المقاس وسماكة الوجه الواحد',
-  head: ['المقاس (سم)', ...MICRONS.map((m) => `${m} ميكرون`)],
-  rows: SIZES.map(([w, h]) => [sizeText(w, h), ...MICRONS.map((m) => String(bagsPerKilo(w, h, m)))]),
+  head: ['المقاس (سم)', ...TABLE_MICRONS.map((m) => `${m} ميكرون`)],
+  rows: TABLE_SIZES.map(([w, h]) => [sizeText(w, h), ...TABLE_MICRONS.map((m) => String(bagsPerKilo(w, h, m)))]),
   note: 'أرقام محسوبة لشنطة مسطحة بدون دخلة جانبية أو يد مركّبة. العدد الفعلي يختلف قليلًا، ونؤكده لك مع عرض السعر.',
 };
 

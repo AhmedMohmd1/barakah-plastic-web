@@ -15,7 +15,8 @@ import { renderToPipeableStream, renderToString } from "react-dom/server";
 import type { HelmetServerState } from "react-helmet-async";
 import { SITE_PAGES } from "../src/constants/pages";
 import { PRODUCTS } from "../src/constants/products";
-import { LANGS, dirOf, hasEnglish, localizePath, type Lang } from "../src/i18n/config";
+import { copyKind } from "../src/content/copy";
+import { LANGS, dirOf, localizePath, type Lang } from "../src/i18n/config";
 
 type CreateApp = (url: string) => Promise<{
   element: ReactElement;
@@ -29,12 +30,10 @@ const HERO_PRELOAD = /\s*<link rel="preload" as="image" href="\/images\/slides\/
 
 const paths = ["/", ...PRODUCTS.map((p) => `/products/${p.slug}`), ...SITE_PAGES.map((p) => p.path)];
 const routes = LANGS.flatMap((lang) =>
-  paths
-    .filter((path) => lang === "ar" || hasEnglish(path))
-    .map((path) => {
-      const url = localizePath(path, lang);
-      return { lang, url, file: url === "/" ? "index.html" : `${url.slice(1)}.html`, isHome: path === "/" };
-    }),
+  paths.map((path) => {
+    const url = localizePath(path, lang);
+    return { lang, url, file: url === "/" ? "index.html" : `${url.slice(1)}.html`, isHome: path === "/" };
+  }),
 );
 
 /**
@@ -70,11 +69,19 @@ const swap = (html: string, from: string, to: string) => {
 const main = async () => {
   const template = readFileSync(resolve(DIST, "index.html"), "utf8");
 
-  // Each page preloads its language file: main.tsx waits for it before hydrating.
+  // Each page preloads its language file, which main.tsx waits for before hydrating, and its long copy.
   const manifestDir = resolve(DIST, ".vite");
   const manifest = JSON.parse(readFileSync(resolve(manifestDir, "manifest.json"), "utf8")) as Record<string, { file: string }>;
   rmSync(manifestDir, { recursive: true });
-  const languageFile = (lang: Lang) => `<link rel="modulepreload" crossorigin href="/${manifest[`src/content/${lang}/index.ts`].file}">`;
+  const preload = (source: string) => `<link rel="modulepreload" crossorigin href="/${manifest[source].file}">`;
+  const languageFiles = (lang: Lang, url: string) => {
+    const copy = { products: "productCopy", pages: "pageCopy" };
+    const kind = copyKind(url);
+    return [
+      preload(`src/content/${lang}/index.ts`),
+      ...(kind ? [preload(`src/content/${lang}/${copy[kind]}.ts`)] : []),
+    ].join("\n    ");
+  };
 
   const serverEntry = pathToFileURL(resolve("dist-ssr/entry-server.js")).href;
   const { createApp } = (await import(serverEntry)) as { createApp: CreateApp };
@@ -101,7 +108,7 @@ const main = async () => {
     const { body, helmet } = await render(url);
     const htmlTag = `<html lang="${lang}" dir="${dirOf(lang)}">`;
     let html = swap(template, HTML_TAG, `<html ${helmet.htmlAttributes.toString()}>`);
-    html = swap(html, "</head>", `    ${languageFile(lang)}\n    ${headTags(helmet)}\n  </head>`);
+    html = swap(html, "</head>", `    ${languageFiles(lang, url)}\n    ${headTags(helmet)}\n  </head>`);
     html = swap(html, ROOT_EMPTY, `<div id="root" data-prerendered="${url}">${body}</div>`);
     // The first hero slide only appears on the home page.
     if (!isHome) html = html.replace(HERO_PRELOAD, "");

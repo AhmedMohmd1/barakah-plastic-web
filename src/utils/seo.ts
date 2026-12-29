@@ -17,7 +17,11 @@ import type { ContentFaq, FaqEntry } from '@/content/types';
 import { LANGS, localizePath, type Lang } from '@/i18n/config';
 import type { Locale } from '@/i18n/locale';
 import type { Product } from '@/types/product';
+import type { TFunction } from 'i18next';
 import { productPath } from '@/utils/productUtils';
+
+/** What useLocale() returns: the language's data and its interface text. */
+type PageLocale = Locale & { t: TFunction };
 
 const PHONE_INTL = '+20-100-992-3040';
 const ORG_ID = `${SITE_URL}/#organization`;
@@ -123,10 +127,10 @@ const faqPage = (faqs: ContentFaq[]) => ({
 });
 
 /** The published price list, one offer per size. Only cloth bags have public prices. */
-const clothBagOffers = (url: string) =>
+const clothBagOffers = (t: TFunction, url: string) =>
   CLOTH_BAG_PRICES.map((p) => ({
     '@type': 'Offer',
-    name: `${p.width}×${p.height} سم`,
+    name: t('common.sizeCm', { width: p.width, height: p.height }),
     url,
     price: formatPrice(p.price),
     priceCurrency: 'EGP',
@@ -135,8 +139,8 @@ const clothBagOffers = (url: string) =>
   }));
 
 /** Real offers (a price shown on the page) for a product, or none. Only cloth bags have public prices. */
-const productOffers = (product: Product, url: string) =>
-  product.slug === 'cloth-bags' ? clothBagOffers(url) : [];
+const productOffers = (t: TFunction, product: Product, url: string) =>
+  product.slug === 'cloth-bags' ? clothBagOffers(t, url) : [];
 
 /**
  * The product, its breadcrumb trail and its questions: used on product pages.
@@ -144,9 +148,9 @@ const productOffers = (product: Product, url: string) =>
  * no public price and no real reviews gets no Product item at all (never a made-up price
  * or rating). Give it one only when the owner publishes its price.
  */
-export const productJsonLd = (locale: Locale, product: Product, faqs: ContentFaq[] = []) => {
+export const productJsonLd = (locale: PageLocale, product: Product, faqs: ContentFaq[] = []) => {
   const url = pageUrl(locale, productPath(product));
-  const offers = productOffers(product, url);
+  const offers = productOffers(locale.t, product, url);
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -173,8 +177,8 @@ export const productJsonLd = (locale: Locale, product: Product, faqs: ContentFaq
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE_URL}/` },
-          // No "المنتجات" step: it is a section of the home page (#products), not its own URL.
+          { '@type': 'ListItem', position: 1, name: locale.t('nav.home'), item: pageUrl(locale, '/') },
+          // No "Products" step: it is a section of the home page (#products), not its own URL.
           { '@type': 'ListItem', position: 2, name: product.name, item: url },
         ],
       },
@@ -184,7 +188,7 @@ export const productJsonLd = (locale: Locale, product: Product, faqs: ContentFaq
 };
 
 /** A use-case page or guide: breadcrumb and questions, plus Article data for guides. */
-export const sitePageJsonLd = (locale: Locale, page: SitePage, content: { title: string; faqs: ContentFaq[] }) => ({
+export const sitePageJsonLd = (locale: PageLocale, page: SitePage, content: { title: string; faqs: ContentFaq[] }) => ({
   '@context': 'https://schema.org',
   '@graph': [
     organization(locale),
@@ -197,8 +201,8 @@ export const sitePageJsonLd = (locale: Locale, page: SitePage, content: { title:
             image: `${SITE_URL}/og-image.jpg`,
             datePublished: page.published,
             dateModified: page.modified,
-            inLanguage: 'ar',
-            mainEntityOfPage: `${SITE_URL}${page.path}`,
+            inLanguage: locale.lang,
+            mainEntityOfPage: pageUrl(locale, page.path),
             author: { '@type': 'Organization', '@id': ORG_ID, name: locale.company.name, url: `${SITE_URL}/` },
             publisher: { '@type': 'Organization', '@id': ORG_ID, name: locale.company.name, url: `${SITE_URL}/` },
           },
@@ -207,8 +211,8 @@ export const sitePageJsonLd = (locale: Locale, page: SitePage, content: { title:
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: page.label, item: `${SITE_URL}${page.path}` },
+        { '@type': 'ListItem', position: 1, name: locale.t('nav.home'), item: pageUrl(locale, '/') },
+        { '@type': 'ListItem', position: 2, name: page.label, item: pageUrl(locale, page.path) },
       ],
     },
     faqPage(content.faqs),

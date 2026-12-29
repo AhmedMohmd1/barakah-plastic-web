@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
+import { useLocale } from '@/i18n/useLocale';
 
 interface ImageLightboxProps {
   src: string;
@@ -13,6 +14,7 @@ interface ImageLightboxProps {
  * the opener, Tab stays inside, Escape or a tap anywhere closes it, and the page can't scroll.
  */
 const ImageLightbox: React.FC<ImageLightboxProps> = ({ src, alt, onClose }) => {
+  const { t } = useLocale();
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -49,8 +51,8 @@ const ImageLightbox: React.FC<ImageLightboxProps> = ({ src, alt, onClose }) => {
         ref={closeRef}
         type="button"
         onClick={onClose}
-        aria-label="إغلاق الصورة"
-        className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary shadow-lg hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+        aria-label={t('gallery.close')}
+        className="absolute end-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary shadow-lg hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
       >
         <X className="h-5 w-5" aria-hidden="true" />
       </button>
