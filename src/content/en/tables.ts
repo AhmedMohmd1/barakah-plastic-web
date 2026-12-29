@@ -27,7 +27,7 @@ export const bagsPerKiloTable: ContentTable = {
 
 export const bagTypesTable: ContentTable = {
   caption: 'Printed plastic, soft and non-woven bags compared',
-  head: ['Compare', 'Printed plastic', 'Soft', 'Non-woven'],
+  head: ['Feature', 'Printed plastic', 'Soft', 'Non-woven'],
   rows: [
     ['Material', 'Virgin or blended plastic', 'Low-density plastic (LDPE)', 'Non-woven fabric'],
     ['Look and feel', 'Practical and light', 'Smooth and more elegant', 'Feels like fabric, not shiny'],

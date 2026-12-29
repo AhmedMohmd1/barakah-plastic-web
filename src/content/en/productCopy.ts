@@ -15,20 +15,20 @@ export const productCopy: Record<ProductSlug, Content> = {
         title: 'Plastic bags with your shop name, straight from the factory',
         paragraphs: [
           'We make the bag and print it in the same place, so you don’t need one supplier for the bags and a print shop for the logo. Send us your shop name or logo, and we turn it into a design that is ready to print on one or both sides.',
-          'Printed plastic bags suit pharmacies, shops and stores that sell every day and deliver to homes. A bag goes out with every sale and takes your name and number somewhere new.',
+          'Printed plastic bags suit pharmacies and shops that sell every day and offer home delivery. A bag goes out with every sale and takes your name and number somewhere new.',
         ],
       },
       {
         title: 'Virgin or blended material?',
         points: [
-          { title: 'Virgin', text: 'Plastic that has not been used before. The colour is purer and the print looks clearer, and it costs more.' },
-          { title: 'Blended', text: 'Contains some recycled plastic. It costs less, the colour is less pure, and it suits quick everyday use.' },
+          { title: 'Virgin', text: 'Plastic that has not been used before. The colour is cleaner and the print is clearer, but it costs more.' },
+          { title: 'Blended', text: 'Contains some recycled plastic. It costs less, the colour is not as clean, and it suits quick everyday use.' },
         ],
       },
       {
         title: 'Size, thickness and number of bags per kg',
         paragraphs: [
-          `You don’t have to fit a stock size: we make the size and thickness to match what you sell. Plastic bags are sold by the kg, so a smaller size and a thinner bag give you more bags. For example, a 30×40 cm bag at 50 microns gives about ${bagsPerKilo(30, 40, 50)} bags per kg.`,
+          `You don’t have to fit a stock size: we make the size and thickness to match what you sell. Plastic bags are sold by the kg, so a smaller size and a thinner bag give you more bags. For example, at 30×40 cm and 50 microns you get about ${bagsPerKilo(30, 40, 50)} bags per kg.`,
         ],
       },
     ],
@@ -42,7 +42,7 @@ export const productCopy: Record<ProductSlug, Content> = {
         answer: 'Flexo prints with plates made for your design. Digital prints straight from the file. We recommend the better one for your quantity and number of colours when we send your quote.',
       },
       {
-        question: 'How much does a kg cost?',
+        question: 'What is the price per kg?',
         answer: 'It depends on the material, thickness, size, number of colours and quantity. Send us the specifications and we will reply with a price that includes printing.',
       },
     ],
@@ -60,15 +60,15 @@ export const productCopy: Record<ProductSlug, Content> = {
       {
         title: 'Handle and colour',
         points: [
-          { title: 'Attached handle', text: 'A separate handle in a different colour, such as a black handle on a yellow or clear bag.' },
-          { title: 'Matching handle', text: 'Made of the same material as the bag, for a simple look in one colour.' },
+          { title: 'Attached handle', text: 'A handle added to the bag in a different colour, such as a black handle on a yellow or clear bag.' },
+          { title: 'Built-in handle', text: 'Made of the same material as the bag, for a simple look in one colour.' },
           { title: 'Bag colour', text: 'White, clear or coloured. Tell us your logo colours and we will suggest a bag colour that makes them stand out.' },
         ],
       },
       {
         title: 'Choose the size from the items you sell',
         paragraphs: [
-          'Small is for accessories and light items, medium for shirts and blouses, and large for jackets and shoe boxes. Measure the item folded and add a few centimetres on each side, or send us a photo of it and we will suggest a size.',
+          'Small bags are for accessories and light items, medium for shirts and blouses, and large for jackets and shoe boxes. Measure the item folded and add a few centimetres on each side, or send us a photo of it and we will suggest a size.',
         ],
       },
     ],
@@ -100,7 +100,7 @@ export const productCopy: Record<ProductSlug, Content> = {
       {
         title: 'What is non-woven fabric?',
         paragraphs: [
-          'It is a fabric whose fibres are pressed together instead of being woven from threads. It is also called spunbond. It is light, takes print clearly and can be used more than once. It feels different from cotton and canvas, and the price is different too.',
+          'It is a fabric whose fibres are pressed together instead of being woven from threads. It is also called spunbond. It is light, prints clearly and can be used more than once. It feels different from cotton and canvas, and the price is different too.',
         ],
       },
       {
@@ -108,7 +108,7 @@ export const productCopy: Record<ProductSlug, Content> = {
         points: [
           { title: 'Shops and boutiques', text: 'For higher-value purchases, so the bag stays with the customer after the sale.' },
           { title: 'Companies and exhibitions', text: 'For handing out brochures and gifts with the company name and contact details.' },
-          { title: 'Small businesses', text: 'Because orders start from 100 pieces, not by the kg.' },
+          { title: 'Small businesses', text: 'You order by the piece, not by the kg, starting from 100 pieces.' },
         ],
       },
     ],
@@ -131,7 +131,7 @@ export const productCopy: Record<ProductSlug, Content> = {
       {
         title: 'A clear bag that shows your product and protects it',
         paragraphs: [
-          'Customers see the colour and details of the item without opening the bag, so it stays clean and tidy on the shelf. The adhesive tape is on the edge of the bag: peel off the cover, fold the edge over, and it is closed. You don’t need a sealing machine or separate tape.',
+          'Customers see the colour and details of the item without opening the bag, so it stays clean and tidy on the shelf. The adhesive tape is on the edge of the bag: peel off the protective strip and fold the edge over to close the bag. You don’t need a sealing machine or separate tape.',
         ],
       },
       {
@@ -177,7 +177,7 @@ export const productCopy: Record<ProductSlug, Content> = {
       {
         title: 'Where are ziplock bags used?',
         points: [
-          { title: 'Clothes', text: 'For folded items that customers may open to look at and that then go back on the shelf.' },
+          { title: 'Clothes', text: 'For folded items that may be opened for a closer look, then put back on the shelf.' },
           { title: 'Online orders', text: 'A tidy bag inside the shipping package, and a good fit for businesses that start with small quantities.' },
           { title: 'Accessories and small items', text: 'The pieces stay together and nothing gets lost.' },
           { title: 'Storage and organising', text: 'For keeping things in order at home or in the shop.' },

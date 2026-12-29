@@ -244,7 +244,7 @@
     "result_one": "bag per kg, approximately",
     "result_other": "bags per kg, approximately",
     "weight": "Each bag weighs about {{grams}} g, with no side gussets and no attached handle.",
-    "hint": "Enter the size in centimetres and the thickness in microns to see the number."
+    "hint": "Enter the size in centimetres and the thickness in microns to see the number of bags per kg."
   },
   "notFound": {
     "eyebrow": "Error 404",

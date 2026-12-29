@@ -51,12 +51,12 @@ export const pageCopy: Record<PagePath, PageContent> = {
       {
         title: 'How do you choose the size?',
         paragraphs: [
-          'Start from what your customers buy, not from a stock size. Three groups are enough: one or two boxes, a full prescription, and large purchases such as nappies and cosmetics. Using a large bag for a small purchase raises your cost on every sale, because the bags are priced by weight.',
+          'Start from what your customers buy, not from a stock size. Three groups are enough: one or two boxes of medicine, a full prescription, and large purchases such as nappies and cosmetics. Using a large bag for a small purchase raises your cost on every sale, because the bags are priced by weight.',
           'Not sure about the size? Send us a WhatsApp photo of the bag you use now beside a ruler, and we will suggest the size and thickness. Tell us if you want more than one size, and we will work out how to split the quantity.',
         ],
       },
       {
-        title: 'How does an order work?',
+        title: 'How does ordering work?',
         paragraphs: [
           'Send us your pharmacy name, logo and approximate quantity, and we reply with a quote that includes printing. After you approve the design and pay a 50% deposit, most products are ready in 7 to 10 days, and we deliver to your governorate. If you don’t have a design, we make one for you.',
         ],
@@ -68,8 +68,8 @@ export const pageCopy: Record<PagePath, PageContent> = {
         answer: '50 kg for plastic bags. The number of bags per kg depends on the size and thickness. You can work it out on our page “How many bags are in a kilo?”.',
       },
       {
-        question: 'I have more than one branch. Can you print all the branch numbers?',
-        answer: 'Yes, all the branch numbers can go in one design. If you want a different design for each branch, tell us when you ask for a quote, because it affects the cost.',
+        question: 'I have more than one branch. Can you print the phone numbers of all my branches?',
+        answer: 'Yes, all the phone numbers can go in one design. If you want a different design for each branch, tell us when you ask for a quote, because it affects the cost.',
       },
       {
         question: 'Can I see a sample before you produce the order?',
@@ -77,7 +77,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
       },
       {
         question: 'Do you deliver to pharmacies outside Cairo and Qalyubia?',
-        answer: 'Yes, we deliver to every governorate in Egypt. The customer pays for delivery. The cost depends on the governorate, and we tell you the amount with your quote.',
+        answer: 'Yes, we deliver to every governorate in Egypt. You pay for delivery. The cost depends on the governorate, and we tell you the amount with your quote.',
       },
     ],
     related: ['/guides/bags-per-kilo', '/guides/printed-bags-prices'],
@@ -101,8 +101,8 @@ export const pageCopy: Record<PagePath, PageContent> = {
             text: 'Fully clear, so customers see the colour of the shirt without opening the bag, and the adhesive tape closes it firmly. From 100 kg.',
           },
           {
-            title: 'Ziplock bags for items that are opened and closed',
-            text: 'For items that customers look at and that then go back on the shelf. The zip closes every time, with no adhesive tape. From 100 pieces.',
+            title: 'Ziplock bags that open and close again',
+            text: 'For items that customers look at and then put back on the shelf. The zip closes every time, with no adhesive tape. From 100 pieces.',
           },
           {
             title: 'Non-woven bags for higher-value purchases',
@@ -110,11 +110,11 @@ export const pageCopy: Record<PagePath, PageContent> = {
           },
         ],
       },
-      { title: 'Compare the three types', table: bagTypesTable },
+      { title: 'Compare plastic, soft and non-woven bags', table: bagTypesTable },
       {
         title: 'Order before the season, not in the middle of it',
         paragraphs: [
-          'Eid, back to school and the start of winter are the busiest times for sales, and the busiest times for factories too. Most products take 7 to 10 days after you approve the design and pay the deposit, plus the time for design and delivery. Start at least three weeks before you need the bags.',
+          'The Eid holidays, the start of the school year and early winter are the busiest times for sales, and the busiest times for factories too. Most products take 7 to 10 days after you approve the design and pay the deposit, plus the time for design and delivery. Start at least three weeks before you need the bags.',
         ],
       },
       {
@@ -136,7 +136,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
         answer: 'Yes. We print your logo on all our products, in one or more colours, on one or both sides.',
       },
       {
-        question: 'Can I order carrier bags and packing bags together?',
+        question: 'Can I order carrier bags and packing bags in one order?',
         answer: 'Yes. Choose “Other / more than one product” in the quote form and write what you need. Each type has its own minimum order.',
       },
       {
@@ -148,7 +148,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
   },
 
   '/uses/online-store-packaging': {
-    title: 'Online store packaging bags with your logo',
+    title: 'Packaging bags for online stores, with your logo',
     intro:
       'Online customers never see your shop. They see the bag that arrives. We print your logo on ziplock, cellophane and carrier bags, and some types start from only 100 pieces.',
     productIds: [5, 4, 3, 2],
@@ -159,20 +159,20 @@ export const pageCopy: Record<PagePath, PageContent> = {
           { title: 'Folded clothes', text: 'A cellophane bag with adhesive tape if it will be opened once, or a ziplock bag if you want the customer to keep it.' },
           { title: 'Accessories and small items', text: 'A ziplock bag keeps the pieces together, so nothing gets lost after opening.' },
           { title: 'Gifts and large orders', text: 'A printed non-woven bag becomes part of the gift, and the customer uses it afterwards.' },
-          { title: 'Pickup orders and exhibitions', text: 'A soft bag with your logo, close to the look of the bags big stores use.' },
+          { title: 'Pickup orders and exhibitions', text: 'A soft bag with your logo, with a look close to the bags big stores use.' },
         ],
       },
       {
         title: 'Start with a quantity that matches your sales',
         paragraphs: [
-          'If you are just starting, ziplock and non-woven bags are the easiest: the minimum order is 100 pieces for each. As your orders grow, bags priced by weight start to suit you: soft bags from 50 kg and cellophane bags from 100 kg.',
+          'If you are just starting, ziplock and non-woven bags are the easiest: the minimum order is 100 pieces for each. As your orders grow, bags priced by weight become a good option: soft bags from 50 kg and cellophane bags from 100 kg.',
           'Work out what you need for two or three months, and add the lead time: 7 to 10 days for most products after you approve the design and pay the deposit. That way you don’t run out of packaging while orders are waiting.',
         ],
       },
       {
         title: 'The product bag is not the shipping bag',
         paragraphs: [
-          'Cellophane and ziplock bags protect the product and present it neatly, but they are not the outer shipping package. Put the product in its printed bag first, then in the courier’s bag or a carton. Your bag arrives clean, and it is the first thing the customer sees on opening.',
+          'Cellophane and ziplock bags protect the product and present it neatly, but they are not the outer shipping package. Put the product in its printed bag first, then in the courier’s bag or a carton. Your bag arrives clean, and it is the first thing the customer sees when they open the parcel.',
         ],
       },
       {
@@ -195,7 +195,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
       },
       {
         question: 'Do you deliver bags to my governorate?',
-        answer: 'Yes, to every governorate in Egypt. The customer pays for delivery. The cost depends on the governorate, and we tell you the amount with your quote.',
+        answer: 'Yes, to every governorate in Egypt. You pay for delivery. The cost depends on the governorate, and we tell you the amount with your quote.',
       },
     ],
     related: ['/guides/printed-bags-prices', '/guides/soft-vs-plastic-vs-cloth-bags'],
@@ -210,7 +210,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
       {
         title: 'What sets the price',
         points: [
-          { title: 'Material', text: 'Virgin material has a purer colour and costs more than blended material, which contains some recycled plastic.' },
+          { title: 'Material', text: 'Virgin material has a cleaner colour and costs more than blended material, which contains some recycled plastic.' },
           { title: 'Thickness', text: 'A thicker bag is heavier and stronger, and you get fewer bags per kg.' },
           { title: 'Size', text: 'A larger bag uses more material, so it costs more even at the same price per kg.' },
           { title: 'Printing', text: 'The number of colours, and printing on one or both sides.' },
@@ -222,7 +222,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
         title: 'Compare the price per bag, not per kg',
         paragraphs: [
           'Plastic bags are sold by the kg, but you use them one by one. A quote may have a lower price per kg because the bag is thicker, so you get fewer bags and pay more for each one.',
-          'The sum is simple: price per bag = price per kg ÷ number of bags per kg. An example with made-up numbers: if a kg costs EGP 100 and holds 80 bags, each bag costs EGP 1.25. If a kg costs EGP 90 and holds 60 bags, each bag costs EGP 1.50, so the “cheaper” quote costs more.',
+          'The sum is simple: price per bag = price per kg ÷ number of bags per kg. An example, with numbers for illustration only: if a kg costs EGP 100 and holds 80 bags, each bag costs EGP 1.25. If a kg costs EGP 90 and holds 60 bags, each bag costs EGP 1.50, so the “cheaper” quote costs more.',
         ],
       },
       {
@@ -235,7 +235,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
         points: [
           { title: 'Print in one colour', text: 'A one-colour logo on the right background looks professional and lowers the printing cost.' },
           { title: 'Choose the size you really need', text: 'Check what goes in the bag. Every extra centimetre is material you pay for.' },
-          { title: 'Put your needs in one order', text: 'One order that lasts two months is better than two small orders with the same design.' },
+          { title: 'Combine what you need in one order', text: 'One order that lasts two months is better than two small orders with the same design.' },
           { title: 'Prepare the design before you order', text: 'A clear PDF file saves time on changes. If you don’t have a design, we help you prepare one.' },
         ],
       },
@@ -248,7 +248,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
     ],
     faqs: [
       {
-        question: 'How much does a kg of printed plastic bags cost?',
+        question: 'What is the price per kg of printed plastic bags?',
         answer: 'It depends on the material, thickness, size, number of print colours and quantity, and it changes with material prices. Send us the specifications and we will reply with a price for your order.',
       },
       { question: 'Does the price include printing?', answer: 'Yes. Our quote covers the bags and the printing of your logo.' },
@@ -256,7 +256,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
         question: 'What is the smallest quantity you can print?',
         answer: '50 kg for plastic and soft bags, 100 pieces for non-woven and ziplock bags, and 100 kg for cellophane bags.',
       },
-      { question: 'How do I pay?', answer: 'A 50% deposit when you confirm the order, and the rest on delivery: cash, InstaPay or Vodafone Cash.' },
+      { question: 'How do I pay?', answer: 'A 50% deposit when you confirm the order, and the rest on delivery. We accept cash, InstaPay and Vodafone Cash.' },
     ],
     related: ['/guides/bags-per-kilo', '/guides/soft-vs-plastic-vs-cloth-bags'],
   },
@@ -272,7 +272,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
       {
         title: 'How the calculation works',
         paragraphs: [
-          'Bag weight in grams = width × length × 2 (two sides) × thickness in microns × 0.92 ÷ 10,000. The 0.92 is roughly the density of the plastic used in bags. Then divide 1,000 by the bag weight to get the number of bags per kg.',
+          'Bag weight in grams = width (cm) × length (cm) × 2 (two sides) × thickness in microns × 0.92 ÷ 10,000. The 0.92 is roughly the density of the plastic used in bags. Then divide 1,000 by the bag weight to get the number of bags per kg.',
           `For example, a 30×40 cm bag at 50 microns weighs about ${exampleGrams} g, which gives about ${examplePerKilo} bags per kg.`,
         ],
       },
@@ -287,18 +287,18 @@ export const pageCopy: Record<PagePath, PageContent> = {
       {
         title: 'How many kilos does your shop need?',
         paragraphs: [
-          `Multiply your average number of buyers per day by your working days, then divide by the number of bags per kg. A shop with 100 customers a day needs about 3,000 bags a month. At ${examplePerKilo} bags per kg, that is about 33 kg a month, so our minimum order of 50 kg lasts about a month and a half.`,
+          `Multiply your average number of customers per day by your working days per month, then divide by the number of bags per kg. A shop with 100 customers a day needs about 3,000 bags a month. At ${examplePerKilo} bags per kg, that is about 33 kg a month, so our minimum order of 50 kg lasts about a month and a half.`,
         ],
       },
     ],
     faqs: [
       {
         question: 'How many bags are in 50 kg?',
-        answer: `Multiply the number of bags per kg by 50. A 30×40 cm bag at 50 microns gives about ${examplePerKilo} bags per kg, so 50 kg holds about 4,500 bags.`,
+        answer: `Multiply the number of bags per kg by 50. At 30×40 cm and 50 microns you get about ${examplePerKilo} bags per kg, so 50 kg is about 4,500 bags.`,
       },
       {
         question: 'Is a thicker bag always better?',
-        answer: 'No. The right thickness carries what you put in the bag and no more, because every extra micron means fewer bags per kg. Tell us the weight of what you sell and we will suggest a thickness.',
+        answer: 'No. The right thickness is strong enough for what you put in the bag, and no thicker, because every extra micron means fewer bags per kg. Tell us the weight of what you sell and we will suggest a thickness.',
       },
       {
         question: 'Are non-woven bags sold by the kg?',
@@ -311,14 +311,14 @@ export const pageCopy: Record<PagePath, PageContent> = {
   '/guides/soft-vs-plastic-vs-cloth-bags': {
     title: 'Soft, plastic and non-woven bags: what is the difference?',
     intro:
-      'All three types carry your logo, but each one suits a different kind of shop. This is a short comparison from a factory that makes all three, so we gain nothing by pushing you towards one of them.',
+      'All three types carry your logo, but each one suits a different kind of shop. This is a short comparison from a factory that makes all three, so we have no reason to push you towards one of them.',
     productIds: [1, 2, 3],
     sections: [
       { title: 'The comparison in one table', table: bagTypesTable },
       {
         title: 'When should you choose printed plastic bags?',
         paragraphs: [
-          'When you sell in large numbers every day and need a practical bag with your name and number, like pharmacies and shops that deliver to homes. You can control the cost by choosing virgin or blended material, and only the thickness you need.',
+          'When you sell in large numbers every day and need a practical bag with your name and number, as pharmacies and shops with home delivery do. You can control the cost by choosing virgin or blended material, and only the thickness you need.',
         ],
       },
       {
@@ -330,13 +330,13 @@ export const pageCopy: Record<PagePath, PageContent> = {
       {
         title: 'When should you choose non-woven bags?',
         paragraphs: [
-          'When you want the customer to keep the bag. Non-woven fabric is reusable, so your logo is still seen after the day of the purchase. Each piece costs more than plastic, so it suits gifts, events and higher-value purchases. The advantage for small businesses is that orders start from 100 pieces.',
+          'When you want the customer to keep the bag. Non-woven fabric is reusable, so your logo is still seen after the day of the purchase. Each piece costs more than a plastic bag, so it suits gifts, events and higher-value purchases. The advantage for small businesses is that orders start from 100 pieces.',
         ],
       },
       {
         title: 'Can you use two types together?',
         paragraphs: [
-          'This is often the most economical choice: a plastic or soft bag for every sale, and a non-woven bag for customers who spend over a certain amount. Print the same logo on both so your shop looks the same everywhere.',
+          'Yes, and it is often the most economical choice: a plastic or soft bag for every sale, and a non-woven bag for customers who spend over a certain amount. Print the same logo on both so your shop looks the same everywhere.',
         ],
       },
     ],
@@ -347,7 +347,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
       },
       {
         question: 'What does non-woven fabric mean?',
-        answer: 'A fabric whose fibres are pressed together instead of being woven from threads. It is light, takes print and can be used more than once. It is not cotton.',
+        answer: 'A fabric whose fibres are pressed together instead of being woven from threads. It is light, can be printed on and can be used more than once. It is not cotton.',
       },
       {
         question: 'Which type is cheapest?',
