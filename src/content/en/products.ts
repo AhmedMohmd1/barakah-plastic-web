@@ -14,7 +14,7 @@ export const products: Record<ProductSlug, ProductText> = {
     specifications: [
       { name: 'Material', value: 'High-quality plastic: virgin or blended material, as you prefer' },
       { name: 'Sizes', value: 'Many sizes, made to order' },
-      { name: 'Thickness', value: 'We choose the thickness that suits your brand. Different thicknesses are available on request' },
+      { name: 'Thickness', value: 'Made to suit your brand. Different thicknesses are available on request' },
       { name: 'Printing', value: 'High-precision digital or flexo printing (one or both sides)' },
       { name: 'Suggested use', value: 'Shops and brands that want their own logo on their bags' },
     ],
@@ -26,7 +26,7 @@ export const products: Record<ProductSlug, ProductText> = {
       'Smooth soft bags for clothing and shoe shops, printed with your logo, in small, medium and large. From 50 kg, delivered to every governorate in Egypt.',
     minOrder: '50 kg',
     description:
-      'Smooth bags with an elegant look for clothing stores. They make a better first impression for your shop.',
+      'Smooth bags with an elegant look for clothing stores. They give customers a better first impression of your shop.',
     specifications: [
       { name: 'Material', value: 'Low-density plastic (LDPE)' },
       { name: 'Sizes', value: 'Small, medium, large' },
@@ -46,7 +46,7 @@ export const products: Record<ProductSlug, ProductText> = {
       { name: 'Material', value: 'Non-woven fabric' },
       { name: 'Handle', value: 'Die-cut handle' },
       { name: 'Sizes', value: '15 sizes, from 16×23 to 50×60 cm' },
-      { name: 'Carries', value: '10 to 15 kg' },
+      { name: 'Load capacity', value: '10 to 15 kg' },
       {
         name: 'Printing',
         value: 'Your logo in one or more colours, on one or both sides. The list prices are for one colour on one side',
@@ -77,7 +77,7 @@ export const products: Record<ProductSlug, ProductText> = {
       'Ziplock bags that open and close many times, for food, clothes and products. Small, medium and large, printed with your logo. Order from 100 pieces.',
     minOrder: '100 pieces',
     description:
-      'Bags with a zip that opens and closes many times, to keep food, clothes and products tidy, in different sizes.',
+      'Resealable bags with a zip that opens and closes many times. They keep food, clothes and products tidy, and come in different sizes.',
     specifications: [
       { name: 'Sizes', value: 'Small, medium, large' },
       { name: 'Printing', value: 'Your logo in one or more colours, on one or both sides' },
@@ -94,7 +94,7 @@ export const imageAlts: Record<ProductImage, string> = {
   '/images/صيدليات_الصيرفي_النسخة_النهائية.webp': 'White plastic bag printed with a pharmacy logo in green and blue',
   '/images/softbagsCover.webp': 'Yellow soft bag with a black handle, printed with a shop logo',
   '/images/softbag2.webp': 'Clear soft bag with a black handle, printed with a shoe shop logo in black',
-  '/images/ROJADA_النسخة_النهائية.webp': 'White soft bag with a built-in handle, printed with a clothing store logo',
+  '/images/ROJADA_النسخة_النهائية.webp': 'White soft bag with a loop handle, printed with a clothing store logo',
   '/images/canvas.webp': 'White non-woven fabric bag with a die-cut handle, printed with a company logo',
   '/images/canvas2.webp': 'Front of a white non-woven fabric bag, printed with a company logo and contact details',
   '/images/cloth-bags-price-list-2026-12.webp':
