@@ -141,7 +141,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
       },
       {
         question: 'I don’t have a logo. Can you design one?',
-        answer: 'We help you prepare the bag design from scratch or adjust the design you have. If you have a file ready, PDF is best.',
+        answer: 'Yes. We design your logo and the bag, or adjust the design you have. If you have a file ready, PDF is best.',
       },
     ],
     related: ['/guides/soft-vs-plastic-vs-cloth-bags', '/guides/printed-bags-prices'],

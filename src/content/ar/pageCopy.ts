@@ -138,7 +138,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
       },
       {
         question: 'ليس عندي شعار، هل تصممونه؟',
-        answer: 'نساعدك في تجهيز تصميم الشنطة من البداية أو تعديل تصميمك الحالي. إن كان عندك ملف جاهز فالأفضل أن يكون بصيغة PDF.',
+        answer: 'نعم، نصمم لك الشعار والشنطة من البداية، أو نعدّل تصميمك الحالي. إن كان عندك ملف جاهز فالأفضل أن يكون بصيغة PDF.',
       },
     ],
     related: ['/guides/soft-vs-plastic-vs-cloth-bags', '/guides/printed-bags-prices'],

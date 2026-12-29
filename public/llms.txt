@@ -10,7 +10,7 @@
 - مدة التجهيز: من 7 إلى 10 أيام لأغلب المنتجات، بعد اعتماد التصميم ودفع العربون.
 - التوصيل: لكل محافظات مصر، وتكلفته على العميل حسب المحافظة.
 - الدفع: 50% عربون عند التأكيد والباقي عند الاستلام؛ نقدًا أو إنستاباي أو فودافون كاش.
-- الطباعة: على كل المنتجات، بلون واحد أو أكثر، على وجه أو وجهين. عرض السعر شامل الطباعة. نعدّل تصميم العميل أو نصممه من البداية.
+- الطباعة: على كل المنتجات، بلون واحد أو أكثر، على وجه أو وجهين. عرض السعر شامل الطباعة. نعدّل تصميم العميل أو نصممه من البداية، ونصمم الشعار أيضًا.
 - العينات: نجهّز عينة مجانًا قبل تنفيذ الطلب.
 
 ## المنتجات (Products)
@@ -63,7 +63,7 @@ The whole site is also in English. Add /en before the page path, for example /en
 
 - Minimum order: 50 kg for plastic bags (soft bags included), 100 pieces for non-woven fabric bags, 100 kg for cellophane bags, 100 pieces for ziplock bags.
 - Lead time: 7 to 10 days for most products, after design approval and the deposit.
-- Printing: one or more colours, on one or both sides, included in the quote. We adjust the customer's design or make one from scratch.
+- Printing: one or more colours, on one or both sides, included in the quote. We adjust the customer's design or make one from scratch, and we design logos too.
 - Samples: a free sample before production.
 - Payment: 50% deposit, the rest on delivery (cash, InstaPay or Vodafone Cash).
 - Delivery: to every governorate in Egypt. The customer pays, and the cost depends on the governorate.
@@ -71,6 +71,7 @@ The whole site is also in English. Add /en before the page path, for example /en
 
 ### Contact in English
 
+- The team replies in English and Arabic.
 - Phone and WhatsApp: +20 100 992 3040 (https://wa.me/201009923040)
 - Email: info@elbarakaplast.com
 - Address: First Industrial Zone, Cairo-Alexandria Agricultural Road, Qalyub, Qalyubia, Egypt
