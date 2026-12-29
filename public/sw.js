@@ -1,12 +1,12 @@
-const STATIC_CACHE = 'barakah-static-v5';
-const DYNAMIC_CACHE = 'barakah-dynamic-v5';
+const STATIC_CACHE = 'barakah-static-v6';
+const DYNAMIC_CACHE = 'barakah-dynamic-v6';
 const LEGACY_CACHES = ['static-v1', 'static-v2', 'dynamic-v1'];
 
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/placeholder.svg',
-  '/favicon.ico',
+  '/favicon.ico?v=2',
 ];
 
 // Install event - cache static assets
