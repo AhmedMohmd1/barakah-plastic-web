@@ -1,7 +1,7 @@
 import React, { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Phone, Mail, MapPin, Send, Loader2, MessageCircle, ChevronDown } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { RichTextField } from "@/components/ui/rich-text-field";
 import SectionHeader from './SectionHeader';
 import { toast } from 'sonner';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
@@ -10,9 +10,9 @@ import { newLeadId, sendLead, toastLeadFailed, type Lead } from '@/utils/lead';
 import { useProductNames } from '@/hooks/useProductNames';
 import { useLocale } from '@/i18n/useLocale';
 import { COMPANY_PHONE_TEL, COMPANY_EMAIL, WHATSAPP_URL, COMPANY_MAPS_URL } from '@/constants/company';
-import { validatePhone, validateEmail, normalizePhone, type ValidationError } from '@/utils/validation';
+import { validatePhone, validateEmail, validateDetails, normalizePhone, type ValidationError } from '@/utils/validation';
 
-const FIELD_ORDER = ['name', 'phone', 'email'] as const;
+const FIELD_ORDER = ['name', 'phone', 'email', 'message'] as const;
 
 /** Form label in the Label style; the asterisk is visual only (the input carries `required`). */
 const FieldLabel = ({ htmlFor, required, children }: { htmlFor: string; required?: boolean; children: React.ReactNode }) => (
@@ -42,13 +42,13 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<ValidationError>({});
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
+  const setField = (name: string, value: string) => {
     if (errors[name]) {
       setErrors(prev => { const n = { ...prev }; delete n[name]; return n; });
     }
     setFormData(prev => ({ ...prev, [name]: value }));
   };
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setField(e.target.name, e.target.value);
 
   const validateForm = () => {
     const newErrors: ValidationError = {};
@@ -57,6 +57,8 @@ const Contact = () => {
     if (phoneError) newErrors.phone = phoneError;
     const emailError = validateEmail(formData.email);
     if (emailError) newErrors.email = emailError;
+    const messageError = validateDetails(formData.message);
+    if (messageError) newErrors.message = messageError;
     setErrors(newErrors);
     // Focus the first invalid field so keyboard and screen-reader users land on the problem.
     const firstInvalid = FIELD_ORDER.find((key) => newErrors[key]);
@@ -224,10 +226,14 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <FieldLabel htmlFor="message">{t('form.labels.details')}</FieldLabel>
-                <Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder={t('form.placeholders.details')} rows={4} maxLength={600} className="modern-input resize-none" />
-              </div>
+              <RichTextField
+                id="message"
+                label={t('form.labels.details')}
+                value={formData.message}
+                onChange={(value) => setField('message', value)}
+                placeholder={t('form.placeholders.details')}
+                error={errors.message}
+              />
 
               <button type="submit" className="btn-cta w-full" disabled={isSubmitting}>
                 {isSubmitting ? (

@@ -378,6 +378,14 @@
       "css": ".ds-field { direction: rtl; display: grid; gap: 8px; width: 320px; } .ds-field-label { font: 700 14px/20px Tajawal, sans-serif; color: hsl(224 61% 15%); } .ds-input { height: 44px; padding: 8px 12px; border: 1px solid hsl(213 15% 54%); border-radius: 14px; background: #fff; color: hsl(224 61% 15%); font: 400 14px Tajawal, sans-serif; text-align: right; outline: none; transition: border-color 200ms, box-shadow 200ms; } .ds-input::placeholder { color: hsl(213 18% 40%); } .ds-input:focus { border-color: hsl(210 46% 43%); box-shadow: 0 0 0 2px hsl(210 46% 43% / 0.3); }"
     },
     {
+      "name": "Details Editor",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Text field with a bold and bullet-point toolbar; grows with the text.",
+      "html": "<div class=\"ds-editor\"><div class=\"ds-editor-bar\"><button class=\"ds-editor-tool\"><b>B</b></button><button class=\"ds-editor-tool is-on\">•</button></div><div class=\"ds-editor-text\" contenteditable>نحتاج <b>شنط قماش</b><ul><li>لون أبيض</li></ul></div></div>",
+      "css": ".ds-editor { direction: rtl; width: 320px; overflow: hidden; border: 1px solid hsl(213 15% 54%); border-radius: 14px; background: #fff; color: hsl(224 61% 15%); font: 400 14px/1.625 Tajawal, sans-serif; } .ds-editor:focus-within { border-color: hsl(210 46% 43%); box-shadow: 0 0 0 2px hsl(210 46% 43% / 0.3); } .ds-editor-bar { display: flex; gap: 4px; padding: 4px; border-bottom: 1px solid hsl(220 13% 91%); } .ds-editor-tool { width: 44px; height: 40px; border: 0; border-radius: 12px; background: none; color: hsl(213 18% 40%); } .ds-editor-tool.is-on { background: hsl(210 46% 43% / 0.15); color: hsl(213 52% 24%); } .ds-editor-text { min-height: 96px; box-sizing: border-box; padding: 12px 16px; outline: none; } .ds-editor-text ul { margin: 0; padding-inline-start: 20px; }"
+    },
+    {
       "name": "Navbar",
       "kind": "nav",
       "refersTo": "navbar",

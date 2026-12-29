@@ -1,13 +1,14 @@
 // Validation utilities for forms
+import { DETAILS_MAX_LENGTH } from './richText';
 
 /** A message in src/i18n/locales (form.errors). Forms keep the key, not the text, so the message follows a language switch. */
-export type FieldError = `form.errors.${'required' | 'nameRequired' | 'productRequired' | 'phoneRequired' | 'phoneFormat' | 'email' | 'number'}`;
+export type FieldError = `form.errors.${'required' | 'nameRequired' | 'productRequired' | 'phoneRequired' | 'phoneFormat' | 'email' | 'number' | 'detailsTooLong'}`;
 
 export interface ValidationError {
   [field: string]: FieldError;
 }
 
-export type FieldRule = 'required' | 'phone' | 'email' | 'number' | 'optional';
+export type FieldRule = 'required' | 'phone' | 'email' | 'number' | 'details' | 'optional';
 
 /**
  * Convert Arabic-Indic and Persian digits to ASCII so buyers can type either, and
@@ -106,6 +107,10 @@ export const validateNumber = (value: string): FieldError | null => {
   return null;
 };
 
+/** The details text may be long, never too long to arrive whole. */
+export const validateDetails = (value: string): FieldError | null =>
+  value.length > DETAILS_MAX_LENGTH ? 'form.errors.detailsTooLong' : null;
+
 // Generic validation function
 export const validateField = (value: string, fieldType: FieldRule): FieldError | null => {
   switch (fieldType) {
@@ -117,6 +122,8 @@ export const validateField = (value: string, fieldType: FieldRule): FieldError |
       return validateEmail(value);
     case 'number':
       return validateNumber(value);
+    case 'details':
+      return validateDetails(value);
     case 'optional':
     default:
       return null;
