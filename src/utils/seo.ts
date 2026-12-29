@@ -4,7 +4,6 @@
  * don't run JavaScript still see the right tags. Every fact comes from the constants.
  */
 import {
-  COMPANY_ADDRESS,
   COMPANY_EMAIL,
   COMPANY_MAPS_URL,
   COMPANY_PROFILES,
@@ -13,17 +12,12 @@ import {
   WHATSAPP_URL,
 } from '@/constants/company';
 import { CLOTH_BAG_MIN_PIECES, CLOTH_BAG_PRICES, formatPrice } from '@/constants/clothBagPrices';
-import { ENGLISH_PATH, type SitePage } from '@/constants/pages';
-import type { ContentFaq } from '@/content/types';
+import type { SitePage } from '@/constants/pages';
+import type { ContentFaq, FaqEntry } from '@/content/types';
+import { LANGS, localizePath, type Lang } from '@/i18n/config';
+import type { Locale } from '@/i18n/locale';
 import type { Product } from '@/types/product';
 import { productPath } from '@/utils/productUtils';
-
-export const SITE_NAME = 'البركة بلاست';
-
-export const HOME_TITLE = 'مصنع شنط بلاستيك مطبوعة بالجملة في قليوب | البركة بلاست';
-// Keep under ~155 characters, or search results cut it off.
-export const HOME_DESCRIPTION =
-  `مصنع شنط وأكياس بلاستيك مطبوعة بشعارك منذ ${FOUNDED_YEAR}: شنط بلاستيك وسوفت وقماش وأكياس سلوفان وزيبلوك بالجملة. من 50 كيلو، عينة مجانية، وتوصيل لكل المحافظات.`;
 
 const PHONE_INTL = '+20-100-992-3040';
 const ORG_ID = `${SITE_URL}/#organization`;
@@ -35,22 +29,29 @@ export const clip = (text: string, max = 158) => {
   return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
 };
 
-export const productUrl = (product: Pick<Product, 'slug'>) => `${SITE_URL}${productPath(product)}`;
-export const productTitle = (product: Product) => product.seoTitle;
-export const productDescription = (product: Product) => clip(product.seoDescription);
+/** Full address of a page in the locale's language, from its Arabic path. */
+export const pageUrl = ({ lang }: Pick<Locale, 'lang'>, path: string) => absoluteUrl(path, lang);
+
+const absoluteUrl = (path: string, lang: Lang) => `${SITE_URL}${localizePath(path, lang)}`;
+
+/** The same page in each language, for hreflang. Both versions of a page must list the same set. */
+export const languageAlternates = (path: string) => [
+  ...LANGS.map((lang) => ({ lang: lang as string, href: absoluteUrl(path, lang) })),
+  { lang: 'x-default', href: absoluteUrl(path, 'ar') },
+];
 
 /**
  * The business itself. Every page carries the whole node, so its `#organization` references
  * resolve there and a crawler or assistant that opens only that page still learns who, where
  * and how to call.
  */
-const organization = () => ({
+const organization = ({ company }: Locale) => ({
   '@type': 'LocalBusiness',
   '@id': ORG_ID,
-  name: SITE_NAME,
-  // Primary Latin name matches the domain; the others keep older spellings findable.
-  alternateName: ['El Baraka Plast', 'Al Baraka Plast', 'Baraka Plast'],
-  description: HOME_DESCRIPTION,
+  name: company.name,
+  // The name in the other language first (the Latin one matches the domain), then older spellings.
+  alternateName: [...['البركة بلاست', 'El Baraka Plast'].filter((n) => n !== company.name), 'Al Baraka Plast', 'Baraka Plast'],
+  description: company.homeDescription,
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/logo.png`,
   image: [`${SITE_URL}/og-image.jpg`],
@@ -59,14 +60,14 @@ const organization = () => ({
   email: COMPANY_EMAIL,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: COMPANY_ADDRESS,
-    addressLocality: 'قليوب',
-    addressRegion: 'القليوبية',
+    streetAddress: company.address,
+    addressLocality: company.city,
+    addressRegion: company.region,
     addressCountry: 'EG',
   },
   hasMap: COMPANY_MAPS_URL,
   sameAs: COMPANY_PROFILES,
-  areaServed: { '@type': 'Country', name: 'مصر' },
+  areaServed: { '@type': 'Country', name: company.country },
   knowsLanguage: 'ar',
   openingHoursSpecification: [
     {
@@ -90,19 +91,25 @@ const organization = () => ({
 });
 
 /** The business, the site, and the catalog: used on the home page. */
-export const homeJsonLd = () => ({
+export const homeJsonLd = (locale: Locale) => ({
   '@context': 'https://schema.org',
   '@graph': [
-    organization(),
+    organization(locale),
     {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
-      name: SITE_NAME,
+      name: locale.company.name,
       url: `${SITE_URL}/`,
-      inLanguage: 'ar',
+      inLanguage: locale.lang,
       publisher: { '@id': ORG_ID },
     },
   ],
+});
+
+/** The home page questions, built from the same entries the FAQ section shows. */
+export const faqJsonLd = (faqs: FaqEntry[]) => ({
+  '@context': 'https://schema.org',
+  ...faqPage(faqs.map((f) => ({ question: f.question, answer: f.text ?? (typeof f.answer === 'string' ? f.answer : '') }))),
 });
 
 /** Questions shown on the page. The caller must render the same questions and answers. */
@@ -128,8 +135,8 @@ const clothBagOffers = (url: string) =>
   }));
 
 /** Real offers (a price shown on the page) for a product, or none. Only cloth bags have public prices. */
-const productOffers = (product: Product) =>
-  product.slug === 'cloth-bags' ? clothBagOffers(productUrl(product)) : [];
+const productOffers = (product: Product, url: string) =>
+  product.slug === 'cloth-bags' ? clothBagOffers(url) : [];
 
 /**
  * The product, its breadcrumb trail and its questions: used on product pages.
@@ -137,21 +144,22 @@ const productOffers = (product: Product) =>
  * no public price and no real reviews gets no Product item at all (never a made-up price
  * or rating). Give it one only when the owner publishes its price.
  */
-export const productJsonLd = (product: Product, faqs: ContentFaq[] = []) => {
-  const offers = productOffers(product);
+export const productJsonLd = (locale: Locale, product: Product, faqs: ContentFaq[] = []) => {
+  const url = pageUrl(locale, productPath(product));
+  const offers = productOffers(product, url);
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      organization(),
+      organization(locale),
       ...(offers.length
         ? [
             {
               '@type': 'Product',
               name: product.name,
               description: product.description,
-              image: (product.images?.length ? product.images : [product.image]).map((src) => `${SITE_URL}${src}`),
-              url: productUrl(product),
-              brand: { '@type': 'Brand', name: SITE_NAME },
+              image: product.images.map((src) => `${SITE_URL}${src}`),
+              url,
+              brand: { '@type': 'Brand', name: locale.company.name },
               manufacturer: { '@id': ORG_ID },
               offers,
               additionalProperty: (product.specifications ?? []).map((s) => ({
@@ -167,7 +175,7 @@ export const productJsonLd = (product: Product, faqs: ContentFaq[] = []) => {
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE_URL}/` },
           // No "المنتجات" step: it is a section of the home page (#products), not its own URL.
-          { '@type': 'ListItem', position: 2, name: product.name, item: productUrl(product) },
+          { '@type': 'ListItem', position: 2, name: product.name, item: url },
         ],
       },
       ...(faqs.length ? [faqPage(faqs)] : []),
@@ -176,10 +184,10 @@ export const productJsonLd = (product: Product, faqs: ContentFaq[] = []) => {
 };
 
 /** A use-case page or guide: breadcrumb and questions, plus Article data for guides. */
-export const sitePageJsonLd = (page: SitePage, content: { title: string; faqs: ContentFaq[] }) => ({
+export const sitePageJsonLd = (locale: Locale, page: SitePage, content: { title: string; faqs: ContentFaq[] }) => ({
   '@context': 'https://schema.org',
   '@graph': [
-    organization(),
+    organization(locale),
     ...(page.kind === 'guide'
       ? [
           {
@@ -191,8 +199,8 @@ export const sitePageJsonLd = (page: SitePage, content: { title: string; faqs: C
             dateModified: page.modified,
             inLanguage: 'ar',
             mainEntityOfPage: `${SITE_URL}${page.path}`,
-            author: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: `${SITE_URL}/` },
-            publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: `${SITE_URL}/` },
+            author: { '@type': 'Organization', '@id': ORG_ID, name: locale.company.name, url: `${SITE_URL}/` },
+            publisher: { '@type': 'Organization', '@id': ORG_ID, name: locale.company.name, url: `${SITE_URL}/` },
           },
         ]
       : []),
@@ -204,30 +212,5 @@ export const sitePageJsonLd = (page: SitePage, content: { title: string; faqs: C
       ],
     },
     faqPage(content.faqs),
-  ],
-});
-
-/** The home page in each language, for hreflang. Both pages must list the same set. */
-export const languageAlternates = [
-  { lang: 'ar', href: `${SITE_URL}/` },
-  { lang: 'en', href: `${SITE_URL}${ENGLISH_PATH}` },
-  { lang: 'x-default', href: `${SITE_URL}/` },
-];
-
-/** The English page: the business and the questions shown on it. */
-export const englishJsonLd = (page: { title: string; description: string; faqs: ContentFaq[] }) => ({
-  '@context': 'https://schema.org',
-  '@graph': [
-    organization(),
-    {
-      '@type': 'WebPage',
-      '@id': `${SITE_URL}${ENGLISH_PATH}`,
-      url: `${SITE_URL}${ENGLISH_PATH}`,
-      name: page.title,
-      description: page.description,
-      inLanguage: 'en',
-      about: { '@id': ORG_ID },
-    },
-    faqPage(page.faqs),
   ],
 });

@@ -1,7 +1,8 @@
 import { useCallback, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { basePath, langFromPath, localizePath } from '@/i18n/config';
 
-type SectionNavState = { scrollTo?: string } | null;
+type SectionNavState = { scrollTo?: string; languageSwitch?: boolean } | null;
 
 const scrollToId = (id: string) => {
   if (id === 'top') {
@@ -13,24 +14,25 @@ const scrollToId = (id: string) => {
 
 /**
  * Navigate to a landing-page section from anywhere in the app.
- * On `/` it scrolls in place; elsewhere it routes to `/` and asks the home page
+ * On the home page it scrolls in place; elsewhere it routes to the current language's home page and asks it
  * (via router state, handled by `useScrollToSectionOnArrival`) to scroll on arrival.
  */
 export const useSectionNav = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const isHome = pathname === '/';
+  const isHome = basePath(pathname) === '/';
+  const home = localizePath('/', langFromPath(pathname));
 
   const goToSection = useCallback(
     (id: string) => {
       if (isHome) scrollToId(id);
-      else navigate('/', { state: { scrollTo: id } });
+      else navigate(home, { state: { scrollTo: id } });
     },
-    [isHome, navigate]
+    [isHome, home, navigate]
   );
 
   /** href to render on an anchor for the section (real link for middle-click / no-JS). */
-  const sectionHref = useCallback((id: string) => (id === 'top' ? '/' : `${isHome ? '' : '/'}#${id}`), [isHome]);
+  const sectionHref = useCallback((id: string) => (id === 'top' ? home : `${isHome ? '' : home}#${id}`), [isHome, home]);
 
   return { goToSection, sectionHref, isHome };
 };
@@ -42,6 +44,8 @@ export const useScrollToSectionOnArrival = () => {
 
   useEffect(() => {
     const state = location.state as SectionNavState;
+    // Changing the language keeps the reader where they are, whatever #section the URL holds.
+    if (state?.languageSwitch) return;
     const target = state?.scrollTo || (location.hash ? decodeURIComponent(location.hash.slice(1)) : '');
     if (!target) return;
     // Wait one frame so lazily mounted sections exist before scrolling.

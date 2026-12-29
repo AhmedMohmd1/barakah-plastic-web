@@ -1,5 +1,5 @@
 import React from 'react';
-import { ORDER_TERMS } from '@/constants/company';
+import { useLocale } from '@/i18n/useLocale';
 
 interface OrderFactsProps {
   /** Owner-confirmed minimum order for this product; falls back to "ask us". */
@@ -11,12 +11,13 @@ interface OrderFactsProps {
  * Values come from the owner's FAQ answers (ORDER_TERMS); never add numbers here.
  */
 const OrderFacts: React.FC<OrderFactsProps> = ({ minOrder }) => {
+  const { orderTerms } = useLocale().company;
   const rows = [
-    { label: 'أقل كمية', value: minOrder ?? ORDER_TERMS.minOrderFallback },
-    { label: 'مدة التنفيذ', value: ORDER_TERMS.leadTime },
-    { label: 'الدفع', value: ORDER_TERMS.payment },
-    { label: 'التوصيل', value: ORDER_TERMS.delivery },
-    { label: 'التصميم', value: ORDER_TERMS.design },
+    { label: 'أقل كمية', value: minOrder ?? orderTerms.minOrderFallback },
+    { label: 'مدة التنفيذ', value: orderTerms.leadTime },
+    { label: 'الدفع', value: orderTerms.payment },
+    { label: 'التوصيل', value: orderTerms.delivery },
+    { label: 'التصميم', value: orderTerms.design },
   ];
 
   return (

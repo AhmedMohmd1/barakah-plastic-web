@@ -3,21 +3,24 @@ import { Menu, X, MessageCircle, Phone } from 'lucide-react';
 import { COMPANY_PHONE_TEL, WHATSAPP_URL } from '@/constants/company';
 import { cn } from '@/lib/utils';
 import RequestQuoteModal from './LazyRequestQuoteModal';
+import LanguageSwitch from './LanguageSwitch';
+import { useLocale } from '@/i18n/useLocale';
 import { useThrottle } from '@/hooks/useDebounce';
 import { useSectionNav } from '@/hooks/useSectionNav';
 
 const NAV_ITEMS = [
-  { label: 'المنتجات', id: 'products' },
-  { label: 'المصنع', id: 'factory' },
-  { label: 'طريقة الطلب', id: 'how-it-works' },
-  { label: 'الأسئلة', id: 'faq' },
-  { label: 'تواصل معنا', id: 'contact' },
+  { label: 'nav.products', id: 'products' },
+  { label: 'nav.factory', id: 'factory' },
+  { label: 'nav.howToOrder', id: 'how-it-works' },
+  { label: 'nav.faq', id: 'faq' },
+  { label: 'nav.contact', id: 'contact' },
 ] as const;
 
 const focusRing =
   'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 
 const Navbar = () => {
+  const { t, path } = useLocale();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [showQuoteModal, setShowQuoteModal] = useState(false);
@@ -82,9 +85,9 @@ const Navbar = () => {
       <div className="container-custom">
         <div className="flex h-[4.5rem] md:h-20 items-center justify-between">
           <div className="flex items-center gap-6 md:gap-12">
-            <a href="/" onClick={onNavClick('top')} className={cn("flex min-h-11 items-center rounded-lg shrink-0", focusRing)}>
+            <a href={path('/')} onClick={onNavClick('top')} className={cn("flex min-h-11 items-center rounded-lg shrink-0", focusRing)}>
               {/* 320px copy of logo.png (keep logo.png for structured data and icons). */}
-              <img src="/logo-320.webp" alt="البركة بلاست — الصفحة الرئيسية" width={320} height={138} className="h-10 w-auto md:h-12" />
+              <img src="/logo-320.webp" alt={t('common.homeLogoAlt')} width={320} height={138} className="h-10 w-auto md:h-12" />
             </a>
 
             {/* Desktop Navigation */}
@@ -96,9 +99,9 @@ const Navbar = () => {
                   onClick={onNavClick(item.id)}
                   className={cn("group inline-flex min-h-11 items-center font-bold text-[0.95rem] text-primary hover:text-secondary-ink transition-colors rounded", focusRing)}
                 >
-                  {/* Underline grows from the reading start (right, RTL) on hover/focus. */}
-                  <span className="relative py-1 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-secondary after:origin-right after:scale-x-0 after:transition-transform after:duration-300 after:ease-out group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:after:transition-none">
-                    {item.label}
+                  {/* Underline grows from the reading start (right in Arabic, left in English) on hover/focus. */}
+                  <span className="relative py-1 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-secondary rtl:after:origin-right ltr:after:origin-left after:scale-x-0 after:transition-transform after:duration-300 after:ease-out group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:after:transition-none">
+                    {t(item.label)}
                   </span>
                 </a>
               ))}
@@ -106,9 +109,12 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-2">
+            <LanguageSwitch
+              className={cn("hidden lg:inline-flex min-h-11 items-center px-3 font-bold text-[0.95rem] text-primary hover:text-secondary-ink transition-colors rounded", focusRing)}
+            />
             {/* From md the quote action is always in the header (the mobile dock covers phones). */}
             <button type="button" onClick={openQuoteModal} className="btn-cta btn-sm hidden md:inline-flex lg:min-h-11 lg:px-6 lg:text-base">
-              اطلب عرض سعر
+              {t('common.getQuote')}
             </button>
 
             {/* Mobile menu button */}
@@ -117,7 +123,7 @@ const Navbar = () => {
               type="button"
               className={cn("lg:hidden text-primary p-2.5 rounded-lg hover:bg-primary/5 transition-colors", focusRing)}
               onClick={toggleMenu}
-              aria-label={isOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
+              aria-label={isOpen ? t('nav.closeMenu') : t('nav.openMenu')}
               aria-expanded={isOpen}
               aria-controls="mobile-nav-panel"
             >
@@ -154,21 +160,25 @@ const Navbar = () => {
               className={cn("-mx-3 px-3 py-3 text-lg font-bold text-primary rounded-xl hover:bg-primary/5 transition-colors", focusRing)}
               onClick={onNavClick(item.id)}
             >
-              {item.label}
+              {t(item.label)}
             </a>
           ))}
+          <LanguageSwitch
+            onSwitch={closeMenu}
+            className={cn("-mx-3 px-3 py-3 text-lg font-bold text-primary rounded-xl hover:bg-primary/5 transition-colors", focusRing)}
+          />
           <div className="pt-3">
             <button type="button" onClick={() => { openQuoteModal(); closeMenu(); }} className="btn-cta w-full">
-              اطلب عرض سعر
+              {t('common.getQuote')}
             </button>
             <div className="mt-3 grid grid-cols-2 gap-3">
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-outline px-4">
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                واتساب
+                {t('nav.whatsapp')}
               </a>
               <a href={COMPANY_PHONE_TEL} className="btn-outline px-4">
                 <Phone className="h-5 w-5" aria-hidden="true" />
-                اتصل بنا
+                {t('nav.callUs')}
               </a>
             </div>
           </div>

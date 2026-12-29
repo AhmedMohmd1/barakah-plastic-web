@@ -8,7 +8,6 @@ export interface FormData {
 // Form submission response
 export interface FormSubmissionResponse {
   success: boolean;
-  message: string;
   data?: unknown;
 }
 
@@ -16,8 +15,6 @@ export interface FormSubmissionResponse {
 export interface FormSubmissionOptions {
   endpoint: string;
   data: Record<string, unknown>;
-  successMessage?: string;
-  errorMessage?: string;
 }
 
 // Generic form submission function
@@ -40,15 +37,11 @@ export const submitForm = async (options: FormSubmissionOptions): Promise<FormSu
 
     return {
       success: true,
-      message: options.successMessage || 'تم إرسال البيانات بنجاح',
       data: result
     };
   } catch (error) {
     console.error('Error submitting form:', error);
-    return {
-      success: false,
-      message: options.errorMessage || 'حدث خطأ أثناء إرسال البيانات'
-    };
+    return { success: false };
   }
 };
 

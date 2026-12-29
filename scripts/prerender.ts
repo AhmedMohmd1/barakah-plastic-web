@@ -1,40 +1,41 @@
 // Runs after `vite build` (client, into dist/) and `vite build --ssr` (into dist-ssr/).
-// Renders every route to static HTML so crawlers and link previews get the real page:
-//   /              -> dist/index.html
-//   /products/:slug -> dist/products/:slug.html (served at /products/:slug via cleanUrls)
-//   /uses/:slug, /guides/:slug -> dist/uses/:slug.html, dist/guides/:slug.html
-//   /en            -> dist/en.html           (the one English page)
-//   anything else  -> dist/404.html            (Vercel serves it with a 404 status)
+// Renders every route in both languages to static HTML so crawlers and link previews get the
+// real page. Arabic pages keep their address and English ones are under /en:
+//   /, /en                       -> dist/index.html, dist/en.html
+//   /products/:slug, /en/products/:slug -> dist/products/:slug.html, dist/en/products/:slug.html
+//   /uses/:slug, /guides/:slug   -> the same pattern (served without .html via cleanUrls)
+//   anything else                -> dist/404.html, in both languages (Vercel serves it with a 404 status)
 // The browser hydrates the prerendered markup (see src/main.tsx).
-import { mkdirSync, readFileSync, writeFileSync } from "fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "fs";
 import { dirname, resolve } from "path";
 import { Writable } from "stream";
 import { pathToFileURL } from "url";
 import type { ReactElement } from "react";
 import { renderToPipeableStream, renderToString } from "react-dom/server";
 import type { HelmetServerState } from "react-helmet-async";
-import { ENGLISH_PATH, SITE_PAGES } from "../src/constants/pages";
+import { SITE_PAGES } from "../src/constants/pages";
 import { PRODUCTS } from "../src/constants/products";
+import { LANGS, dirOf, hasEnglish, localizePath, type Lang } from "../src/i18n/config";
 
-type CreateApp = (url: string) => {
+type CreateApp = (url: string) => Promise<{
   element: ReactElement;
   helmetContext: { helmet?: HelmetServerState | null };
-};
+}>;
 
 const DIST = resolve("dist");
 const ROOT_EMPTY = '<div id="root"></div>';
 const HTML_TAG = '<html lang="ar" dir="rtl">';
 const HERO_PRELOAD = /\s*<link rel="preload" as="image" href="\/images\/slides\/product-1-800\.webp"[^>]*>/;
 
-const routes = [
-  { url: "/", file: "index.html", hydrate: true },
-  ...PRODUCTS.map((p) => ({ url: `/products/${p.slug}`, file: `products/${p.slug}.html`, hydrate: true })),
-  ...SITE_PAGES.map((p) => ({ url: p.path, file: `${p.path.slice(1)}.html`, hydrate: true })),
-  { url: ENGLISH_PATH, file: `${ENGLISH_PATH.slice(1)}.html`, hydrate: true },
-  // Rendered for a path no route matches, so it shows the NotFound page. Not hydrated:
-  // the browser renders it fresh for whatever URL was requested.
-  { url: "/404", file: "404.html", hydrate: false },
-];
+const paths = ["/", ...PRODUCTS.map((p) => `/products/${p.slug}`), ...SITE_PAGES.map((p) => p.path)];
+const routes = LANGS.flatMap((lang) =>
+  paths
+    .filter((path) => lang === "ar" || hasEnglish(path))
+    .map((path) => {
+      const url = localizePath(path, lang);
+      return { lang, url, file: url === "/" ? "index.html" : `${url.slice(1)}.html`, isHome: path === "/" };
+    }),
+);
 
 /**
  * Loads every lazy route and Suspense boundary the page needs. The streamed output is thrown
@@ -60,48 +61,100 @@ const headTags = (helmet: HelmetServerState) =>
 
 const count = (html: string, pattern: RegExp) => (html.match(pattern) ?? []).length;
 
+/** Swaps text that must be in the template, so a changed index.html fails the build instead of shipping without it. */
+const swap = (html: string, from: string, to: string) => {
+  if (!html.includes(from)) throw new Error(`dist/index.html has no ${from}`);
+  return html.replace(from, () => to);
+};
+
 const main = async () => {
   const template = readFileSync(resolve(DIST, "index.html"), "utf8");
-  if (!template.includes(ROOT_EMPTY)) throw new Error(`dist/index.html has no ${ROOT_EMPTY}`);
 
-  if (!template.includes(HTML_TAG)) throw new Error(`dist/index.html has no ${HTML_TAG}`);
+  // Each page preloads its language file: main.tsx waits for it before hydrating.
+  const manifestDir = resolve(DIST, ".vite");
+  const manifest = JSON.parse(readFileSync(resolve(manifestDir, "manifest.json"), "utf8")) as Record<string, { file: string }>;
+  rmSync(manifestDir, { recursive: true });
+  const languageFile = (lang: Lang) => `<link rel="modulepreload" crossorigin href="/${manifest[`src/content/${lang}/index.ts`].file}">`;
 
   const serverEntry = pathToFileURL(resolve("dist-ssr/entry-server.js")).href;
   const { createApp } = (await import(serverEntry)) as { createApp: CreateApp };
 
-  for (const route of routes) {
-    await loadLazyParts(createApp(route.url).element);
-    const { element, helmetContext } = createApp(route.url);
+  const render = async (url: string) => {
+    await loadLazyParts((await createApp(url)).element);
+    const { element, helmetContext } = await createApp(url);
     const body = renderToString(element);
-    if (body.includes("\u0000") || body.includes("\uFFFD")) throw new Error(`${route.url}: rendered HTML has broken characters`);
-    if (body.includes("<!--$?-->") || body.includes("<!--$!-->")) throw new Error(`${route.url}: a Suspense boundary did not finish`);
-    const helmet = helmetContext.helmet;
-    if (!helmet) throw new Error(`No Helmet state for ${route.url}`);
+    if (body.includes("\u0000") || body.includes("\uFFFD")) throw new Error(`${url}: rendered HTML has broken characters`);
+    if (body.includes("<!--$?-->") || body.includes("<!--$!-->")) throw new Error(`${url}: a Suspense boundary did not finish`);
+    if (!helmetContext.helmet) throw new Error(`No Helmet state for ${url}`);
+    return { body, helmet: helmetContext.helmet };
+  };
 
-    let html = template
-      .replace(HTML_TAG, `<html ${helmet.htmlAttributes.toString()}>`)
-      .replace("</head>", `    ${headTags(helmet)}\n  </head>`)
-      .replace(
-        ROOT_EMPTY,
-        `<div id="root"${route.hydrate ? ` data-prerendered="${route.url}"` : ""}>${body}</div>`,
-      );
-    // The first hero slide only appears on the home page.
-    if (route.url !== "/") html = html.replace(HERO_PRELOAD, "");
-
-    if (route.url === ENGLISH_PATH) html = html.replace('content="ar_AR"', 'content="en_US"');
-
-    // Fail the build rather than ship a page with broken head tags.
-    if (count(html, /<title[\s>]/g) !== 1) throw new Error(`${route.url}: expected one <title>`);
-    if (route.hydrate && count(html, /rel="canonical"/g) !== 1) throw new Error(`${route.url}: expected one canonical`);
-    if (!html.includes(route.url === ENGLISH_PATH ? '<html lang="en" dir="ltr">' : HTML_TAG)) throw new Error(`${route.url}: wrong <html> language`);
-    if (count(html, /property="og:url"/g) > 1) throw new Error(`${route.url}: duplicate og:url`);
-    if (!route.hydrate && !html.includes('name="robots" content="noindex"')) throw new Error(`${route.url}: 404 page must be noindex`);
-
-    const out = resolve(DIST, route.file);
+  const write = (url: string, file: string, html: string) => {
+    if (count(html, /<title[\s>]/g) !== 1) throw new Error(`${url}: expected one <title>`);
+    const out = resolve(DIST, file);
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, html);
-    console.log(`prerendered ${route.url} -> dist/${route.file} (${Math.round(html.length / 1024)} KB)`);
+    console.log(`prerendered ${url} -> dist/${file} (${Math.round(html.length / 1024)} KB)`);
+  };
+
+  for (const { lang, url, file, isHome } of routes) {
+    const { body, helmet } = await render(url);
+    const htmlTag = `<html lang="${lang}" dir="${dirOf(lang)}">`;
+    let html = swap(template, HTML_TAG, `<html ${helmet.htmlAttributes.toString()}>`);
+    html = swap(html, "</head>", `    ${languageFile(lang)}\n    ${headTags(helmet)}\n  </head>`);
+    html = swap(html, ROOT_EMPTY, `<div id="root" data-prerendered="${url}">${body}</div>`);
+    // The first hero slide only appears on the home page.
+    if (!isHome) html = html.replace(HERO_PRELOAD, "");
+    if (lang === "en") {
+      html = swap(html, "/fonts/cairo-arabic-v31.woff2", "/fonts/cairo-latin-v31.woff2");
+      html = swap(html, "/fonts/tajawal-arabic-400-v12.woff2", "/fonts/tajawal-latin-400-v12.woff2");
+      html = swap(html, "/fonts/tajawal-arabic-700-v12.woff2", "/fonts/tajawal-latin-700-v12.woff2");
+    }
+
+    // Fail the build rather than ship a page with broken head tags.
+    if (!html.includes(htmlTag)) throw new Error(`${url}: expected ${htmlTag}`);
+    if (count(html, /rel="canonical"/g) !== 1) throw new Error(`${url}: expected one canonical`);
+    if (count(html, /property="og:url"/g) !== 1) throw new Error(`${url}: expected one og:url`);
+    write(url, file, html);
   }
+
+  // The one 404 page, for addresses no route matches. It isn't hydrated: the browser renders it
+  // fresh for whatever URL was requested. Until then it shows Arabic, or for an /en/... address the
+  // English copy in the <template>, swapped in before the page is first drawn.
+  const ar = await render("/404");
+  const en = await render("/en/404");
+  const enTitle = /<title[^>]*>(.*?)<\/title>/.exec(en.helmet.title.toString())?.[1];
+  if (!enTitle) throw new Error("/en/404: no title");
+  let html = swap(
+    template,
+    "</head>",
+    `    ${headTags(ar.helmet)}
+    <script>
+      if (/^\\/en(\\/|$)/.test(location.pathname)) {
+        document.documentElement.lang = 'en';
+        document.documentElement.dir = 'ltr';
+        document.documentElement.setAttribute('data-swapping', '');
+        document.title = ${JSON.stringify(enTitle)};
+      }
+    </script>
+    <style>html[data-swapping] #root { visibility: hidden; }</style>
+  </head>`,
+  );
+  html = swap(
+    html,
+    ROOT_EMPTY,
+    `<div id="root">${ar.body}</div>
+    <template id="root-en">${en.body}</template>
+    <script>
+      if (document.documentElement.hasAttribute('data-swapping')) {
+        document.getElementById('root').innerHTML = document.getElementById('root-en').innerHTML;
+        document.documentElement.removeAttribute('data-swapping');
+      }
+    </script>`,
+  );
+  html = html.replace(HERO_PRELOAD, "");
+  if (!html.includes('name="robots" content="noindex"')) throw new Error("404 page must be noindex");
+  write("/404", "404.html", html);
 };
 
 main().catch((error) => {

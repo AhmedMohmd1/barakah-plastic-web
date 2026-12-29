@@ -16,7 +16,7 @@ interface SectionHeaderProps {
 
 /**
  * The one header every landing section uses: eyebrow with the logo triangle,
- * a large right-aligned title, an optional intro, and an optional action.
+ * a large title aligned to the reading start, an optional intro, and an optional action.
  */
 const SectionHeader = ({ eyebrow, title, intro, action, tone = 'light', className, animate = true }: SectionHeaderProps) => (
   <div className={cn('mb-12 md:mb-16 flex flex-col gap-6 md:flex-row md:items-end md:justify-between', animate && 'scroll-animate', className)}>

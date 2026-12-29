@@ -15,8 +15,8 @@ import MobileDock from '@/components/MobileDock';
 import { WHATSAPP_URL } from '@/constants/company';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { useProductQuote } from '@/hooks/useProductQuote';
+import { useLocale } from '@/i18n/useLocale';
 import { getProductById, getProductImages, getProductSpecs } from '@/utils/productUtils';
-import { PRODUCTS, PRODUCT_IMAGE_ALTS } from '@/constants/products';
 
 // Claims already made elsewhere on the site; never add numbers the owner hasn't confirmed.
 const TRUST_POINTS = ['طباعة شعارك داخل المصنع', 'مقاس وسماكة حسب طلبك', 'توصيل لكل المحافظات'] as const;
@@ -26,6 +26,7 @@ interface ProductDetailContentProps {
 }
 
 const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }) => {
+  const { products, imageAlts } = useLocale();
   const [selectedImage, setSelectedImage] = useState(0);
   const [zoomedImage, setZoomedImage] = useState<string | null>(null);
   
@@ -38,13 +39,13 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
 
   const closeZoom = useCallback(() => setZoomedImage(null), []);
 
-  const product = getProductById(PRODUCTS, productId);
+  const product = getProductById(products, productId);
 
   // ProductDetails shows the not-found page before rendering this, so this is only a guard.
   if (!product) return null;
 
   const images = getProductImages(product);
-  const related = PRODUCTS.filter((p) => p.id !== product.id);
+  const related = products.filter((p) => p.id !== product.id);
   const specs = getProductSpecs(product);
   const content = PRODUCT_CONTENT[product.slug];
 
@@ -53,7 +54,7 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
   };
 
   const handleQuoteRequest = () => {
-    openQuoteModal(product.name, product.image);
+    openQuoteModal(product);
   };
 
   return (
@@ -128,7 +129,7 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
       )}
 
       {zoomedImage && (
-        <ImageLightbox src={zoomedImage} alt={PRODUCT_IMAGE_ALTS[zoomedImage] ?? `${product.name}: صورة مكبرة`} onClose={closeZoom} />
+        <ImageLightbox src={zoomedImage} alt={imageAlts[zoomedImage] ?? `${product.name}: صورة مكبرة`} onClose={closeZoom} />
       )}
 
       {/* Mobile dock on this page requests a quote for THIS product instead of leaving the page. */}
@@ -137,8 +138,7 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId }
       <RequestQuoteModal
         isOpen={isModalOpen}
         onClose={closeQuoteModal}
-        productName={selectedProduct.name}
-        productImage={selectedProduct.image}
+        product={selectedProduct}
       />
     </ErrorBoundary>
   );

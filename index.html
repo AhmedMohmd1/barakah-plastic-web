@@ -4,6 +4,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Someone who chose English before (src/i18n/config.ts) and opens the home page directly goes to /en
+         before anything is drawn. Links inside the site, and links to any other page, are left alone. -->
+    <script>
+      try {
+        if (location.pathname === '/' && localStorage.getItem('lang') === 'en' && document.referrer.indexOf(location.origin + '/') !== 0) {
+          document.documentElement.style.display = 'none';
+          location.replace('/en' + location.search + location.hash);
+        }
+      } catch (e) { /* storage blocked: stay in Arabic */ }
+    </script>
     <!-- Google Tag Manager: Google's own install snippet for the container elbarakaplast.com. -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K7LH4HC6"></script>
     <script>
@@ -12,7 +22,8 @@
       gtag('js', new Date());
     </script>
     <link rel="preload" as="image" href="/images/slides/product-1-800.webp" imagesrcset="/images/slides/product-1-480.webp 480w, /images/slides/product-1-800.webp 800w" imagesizes="(min-width: 1024px) 45vw, 100vw" fetchpriority="high" />
-    <!-- Self-hosted fonts (@font-face in src/index.css): preload the Arabic files every page uses. -->
+    <!-- Self-hosted fonts (@font-face in src/index.css): preload the Arabic files.
+         On English pages scripts/prerender.ts swaps them for the Latin ones. -->
     <link rel="preload" as="font" type="font/woff2" href="/fonts/cairo-arabic-v31.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/tajawal-arabic-400-v12.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/tajawal-arabic-700-v12.woff2" crossorigin />
@@ -21,23 +32,14 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0f1b3d" />
     <!--
-      Site-wide tags only. Each page sets its own title, description, canonical, og:url/title/
+      Tags that are the same on every page only. The ones that depend on the language (og:image,
+      og:locale, author) are in src/components/SiteHead.tsx, and each page sets its own title, description, canonical, og:url/title/
       description/type and JSON-LD through react-helmet-async; the build prerenders those into
       every page's HTML (scripts/prerender.ts). Don't add page-specific tags here: they would
       duplicate the prerendered ones.
     -->
     <!-- Google Search Console ownership. Keep it: removing it un-verifies the site. -->
     <meta name="google-site-verification" content="mxYgtBJld1pEOWJ_w7ac4lfAgJWmLgBjUYjdr6nqtco" />
-    <meta name="author" content="البركة بلاست" />
-    <meta property="og:locale" content="ar_AR" />
-    <meta property="og:site_name" content="البركة بلاست" />
-    <meta property="og:image" content="https://elbarakaplast.com/og-image.jpg?v=2" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="البركة بلاست: شنط وأكياس بلاستيك مطبوعة بشعارك بالجملة، مصنع في قليوب منذ 2011" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://elbarakaplast.com/og-image.jpg?v=2" />
     <!-- Without JavaScript, show content that would otherwise wait for the scroll reveal. -->
     <noscript><style>.scroll-animate { opacity: 1 !important; transform: none !important; }</style></noscript>
   </head>

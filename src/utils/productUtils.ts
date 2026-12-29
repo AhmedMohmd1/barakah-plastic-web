@@ -39,7 +39,7 @@ export const getProductBySlug = (products: Product[], slug: string): Product | u
  * @param product Product object containing image data
  * @returns Array of image URLs
  */
-export const getProductImages = (product: Product): string[] => {
+export const getProductImages = (product: Product): readonly string[] => {
   if (!product.images?.length) {
     return [product.image];
   }

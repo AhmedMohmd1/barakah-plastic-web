@@ -13,11 +13,13 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { getProductById, getProductBySlug, productPath } from '@/utils/productUtils';
-import { PRODUCTS } from '@/constants/products';
+import { useLocale } from '@/i18n/useLocale';
 import { PRODUCT_CONTENT } from '@/content/products';
-import { productDescription, productJsonLd, productTitle, productUrl } from '@/utils/seo';
+import { clip, pageUrl, productJsonLd } from '@/utils/seo';
 
 const ProductDetails = () => {
+  const locale = useLocale();
+  const { products } = locale;
   const { slug } = useParams();
 
   useEffect(() => {
@@ -26,10 +28,10 @@ const ProductDetails = () => {
 
   // Old numeric URLs (/products/1). In production vercel.json redirects them before
   // the app loads; this covers the dev server and any in-app link left behind.
-  const legacy = slug && /^\d+$/.test(slug) ? getProductById(PRODUCTS, parseInt(slug, 10)) : undefined;
+  const legacy = slug && /^\d+$/.test(slug) ? getProductById(products, parseInt(slug, 10)) : undefined;
   if (legacy) return <Navigate to={productPath(legacy)} replace />;
 
-  const product = slug ? getProductBySlug(PRODUCTS, slug) : undefined;
+  const product = slug ? getProductBySlug(products, slug) : undefined;
 
   if (!product) {
     return (
@@ -40,9 +42,9 @@ const ProductDetails = () => {
     );
   }
 
-  const url = productUrl(product);
-  const title = productTitle(product);
-  const description = productDescription(product);
+  const url = pageUrl(locale, productPath(product));
+  const title = product.seoTitle;
+  const description = clip(product.seoDescription);
 
   return (
     <PageShell dock={false}>
@@ -56,7 +58,7 @@ const ProductDetails = () => {
         <meta property="og:type" content="product" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
-        <script type="application/ld+json">{JSON.stringify(productJsonLd(product, PRODUCT_CONTENT[product.slug]?.faqs))}</script>
+        <script type="application/ld+json">{JSON.stringify(productJsonLd(locale, product, PRODUCT_CONTENT[product.slug]?.faqs))}</script>
       </Helmet>
       <div className="mb-6">
         <Breadcrumb>

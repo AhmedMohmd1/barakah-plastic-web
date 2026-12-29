@@ -1,7 +1,7 @@
 import React from 'react';
 import FaqItem from '@/components/FaqItem';
 import PageLinks from '@/components/PageLinks';
-import { getSitePage, type SitePage } from '@/constants/pages';
+import { useLocale } from '@/i18n/useLocale';
 import type { Content, ContentTable } from '@/content/types';
 import BagsPerKiloCalculator from './BagsPerKiloCalculator';
 
@@ -52,7 +52,8 @@ const Table = ({ table }: { table: ContentTable }) => (
 
 /** Headed text sections, then questions, then related links: used by guides, use-case and product pages. */
 const ContentSections = ({ content }: { content: Content }) => {
-  const related = content.related.map(getSitePage).filter((p): p is SitePage => Boolean(p));
+  const { pages } = useLocale();
+  const related = content.related.flatMap((path) => pages.filter((p) => p.path === path));
 
   return (
     <div className="max-w-3xl space-y-14">
