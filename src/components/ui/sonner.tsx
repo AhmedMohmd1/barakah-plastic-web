@@ -1,15 +1,17 @@
 import { Toaster as Sonner } from "sonner"
+import { useLocale } from "@/i18n/useLocale"
 
 type ToasterProps = React.ComponentProps<typeof Sonner>
 
 const Toaster = ({ ...props }: ToasterProps) => {
+  const { t, dir } = useLocale()
   return (
     <Sonner
       // Top: at the bottom, toasts covered the quote modal's submit button and the mobile dock.
       position="top-center"
       theme="light"
-      containerAriaLabel="الإشعارات"
-      dir="rtl"
+      containerAriaLabel={t("common.notifications")}
+      dir={dir}
       className="toaster group"
       toastOptions={{
         classNames: {

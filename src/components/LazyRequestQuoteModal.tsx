@@ -4,7 +4,7 @@ import type RequestQuoteModalType from './RequestQuoteModal';
 type RequestQuoteModalProps = React.ComponentProps<typeof RequestQuoteModalType>;
 
 // The quote modal pulls in Radix Dialog + Select (~30 kB gzipped), but nobody needs it
-// until they click "اطلب عرض سعر". Keep it off the initial bundle and fetch it while the
+// until they ask for a quote. Keep it off the initial bundle and fetch it while the
 // browser is idle after load, so it is already cached by the time anyone opens it.
 const loadModal = () => import('./RequestQuoteModal');
 const RequestQuoteModal = lazy(loadModal);

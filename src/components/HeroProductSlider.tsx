@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Pause, Play } from "lucide-react";
-import { PRODUCTS } from "@/constants/products";
+import { Pause, Play } from "lucide-react";
+import ForwardArrow from "@/components/ForwardArrow";
+import { useLocale } from "@/i18n/useLocale";
 import { cardSrcSet, productPath } from "@/utils/productUtils";
 
 /**
@@ -13,11 +14,13 @@ import { cardSrcSet, productPath } from "@/utils/productUtils";
 const SLIDE_SIZES = "(min-width: 1024px) 45vw, 100vw";
 const slideSrcSet = cardSrcSet;
 
-const SLIDES = PRODUCTS.map((p) => ({ id: p.id, name: p.name, path: productPath(p) }));
 const INTERVAL_MS = 4500;
 const SWIPE_PX = 40;
 
 const HeroProductSlider = () => {
+  const { t, dir, path, products: slides } = useLocale();
+  // Where the next slide sits: to the left in Arabic, to the right in English.
+  const forward = dir === "rtl" ? 1 : -1;
   const [index, setIndex] = useState(0);
   // Autoplay starts off so the server render and first client render match; an effect turns it on.
   const [playing, setPlaying] = useState(false);
@@ -26,7 +29,7 @@ const HeroProductSlider = () => {
   const [focused, setFocused] = useState(false);
   const touchX = useRef<number | null>(null);
 
-  const count = SLIDES.length;
+  const count = slides.length;
   const go = useCallback(
     (i: number) => setIndex(((i % count) + count) % count),
     [count],
@@ -58,8 +61,8 @@ const HeroProductSlider = () => {
     const dx = e.changedTouches[0].clientX - touchX.current;
     touchX.current = null;
     if (Math.abs(dx) < SWIPE_PX) return;
-    // RTL: the next slide sits to the left, so a swipe to the right brings it in.
-    go(dx > 0 ? index + 1 : index - 1);
+    // Pulling the track away from the next slide brings it in: rightwards in Arabic, leftwards in English.
+    go(dx * forward > 0 ? index + 1 : index - 1);
   };
 
   return (
@@ -67,7 +70,7 @@ const HeroProductSlider = () => {
       className="relative"
       role="region"
       aria-roledescription="carousel"
-      aria-label="منتجاتنا"
+      aria-label={t("slider.label")}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -79,11 +82,11 @@ const HeroProductSlider = () => {
       <div className="relative">
         {/* Print crop marks: a quiet nod to the printing side of the factory. */}
         <span
-          className="absolute -top-3 -right-3 h-8 w-8 border-t-2 border-r-2 border-cta"
+          className="absolute -top-3 -start-3 h-8 w-8 border-t-2 border-s-2 border-cta"
           aria-hidden="true"
         />
         <span
-          className="absolute -bottom-3 -left-3 h-8 w-8 border-b-2 border-l-2 border-cta"
+          className="absolute -bottom-3 -end-3 h-8 w-8 border-b-2 border-e-2 border-cta"
           aria-hidden="true"
         />
         <div
@@ -93,19 +96,19 @@ const HeroProductSlider = () => {
         >
           <div
             className="flex h-full transition-transform duration-700 ease-premium motion-reduce:transition-none"
-            // RTL flex: slide 0 is on the right and the next one to its left, so the track moves right.
-            style={{ transform: `translateX(${index * 100}%)` }}
+            // The flex row runs with the text, so the track moves the opposite way.
+            style={{ transform: `translateX(${index * forward * 100}%)` }}
             aria-live={running ? "off" : "polite"}
           >
-            {SLIDES.map((slide, i) => {
+            {slides.map((slide, i) => {
               const active = i === index;
               return (
                 <Link
                   key={slide.id}
-                  to={slide.path}
+                  to={path(productPath(slide))}
                   role="group"
                   aria-roledescription="slide"
-                  aria-label={`${i + 1} من ${count}: ${slide.name}`}
+                  aria-label={t("slider.slide", { number: i + 1, total: count, name: slide.name })}
                   aria-hidden={!active}
                   tabIndex={active ? 0 : -1}
                   className="group relative block h-full w-full shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
@@ -123,12 +126,10 @@ const HeroProductSlider = () => {
                       ? { loading: "eager" as const, fetchpriority: "high" }
                       : { fetchpriority: "low" })}
                   />
+                  {/* On the right in both languages: the photos have a phone number printed at the bottom left. */}
                   <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-4 py-2 text-sm font-bold text-primary shadow-sm">
                     {slide.name}
-                    <ArrowLeft
-                      className="h-4 w-4 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none"
-                      aria-hidden="true"
-                    />
+                    <ForwardArrow className="h-4 w-4" />
                   </span>
                 </Link>
               );
@@ -139,12 +140,12 @@ const HeroProductSlider = () => {
 
       <div className="mt-5 flex items-center justify-between gap-4">
         <div className="flex items-center">
-          {SLIDES.map((slide, i) => (
+          {slides.map((slide, i) => (
             <button
               key={slide.id}
               type="button"
               onClick={() => go(i)}
-              aria-label={`عرض ${slide.name}`}
+              aria-label={t("slider.show", { name: slide.name })}
               aria-current={i === index ? "true" : undefined}
               className="group flex h-11 w-11 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
@@ -164,7 +165,7 @@ const HeroProductSlider = () => {
           <button
             type="button"
             onClick={() => setUserPaused((p) => !p)}
-            aria-label={userPaused ? "تشغيل العرض التلقائي" : "إيقاف العرض التلقائي"}
+            aria-label={userPaused ? t("slider.play") : t("slider.pause")}
             className="flex h-11 w-11 items-center justify-center rounded-full text-primary-light hover:bg-primary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {userPaused ? (

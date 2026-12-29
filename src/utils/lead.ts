@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { toast } from 'sonner';
 import { LEAD_FORM_ENDPOINT } from '@/constants/contact';
 import { WHATSAPP_URL } from '@/constants/company';
@@ -10,6 +11,7 @@ export interface Lead {
   phone: string;
   company?: string;
   email?: string;
+  /** Always the Arabic name (Product.leadName, PRODUCT_OTHER_OPTION), whatever language the visitor reads. */
   product?: string;
   quantity?: string;
   size?: string;
@@ -18,7 +20,7 @@ export interface Lead {
   website?: string;
   /** Per-submission UUID from newLeadId(); reuse it when the visitor retries, so order-hub can skip duplicates. */
   leadId?: string;
-  /** Page the form was sent from, e.g. /products/cloth-bags. Read at submit time only (never during render). */
+  /** Page the form was sent from, e.g. /products/cloth-bags; /en/... from the English site. Read at submit time only (never during render). */
   pagePath?: string;
 }
 
@@ -42,34 +44,41 @@ export const sendLead = async (lead: Lead): Promise<void> => {
   if (!response.ok) throw new Error(`Lead not delivered: HTTP ${response.status}`);
 };
 
+/** How to write a lead in the visitor's language: interface text, and the product's name in it. */
+export interface LeadWording {
+  t: TFunction;
+  /** useProductNames().displayName */
+  productName: (leadName: string) => string;
+}
+
 /** wa.me link with the lead already written out, for the customer to send themselves. */
-export const leadWhatsAppUrl = (lead: Lead): string => {
+export const leadWhatsAppUrl = (lead: Lead, { t, productName }: LeadWording): string => {
   const rows: [string, string | undefined][] = [
-    ['الاسم', lead.name],
-    ['الشركة', lead.company],
-    ['الهاتف', lead.phone],
-    ['البريد', lead.email],
-    ['المنتج', lead.product],
-    ['الكمية', lead.quantity],
-    ['المقاس/السماكة', lead.size],
-    ['تفاصيل', lead.message],
+    [t('whatsappMessage.name'), lead.name],
+    [t('whatsappMessage.company'), lead.company],
+    [t('whatsappMessage.phone'), lead.phone],
+    [t('whatsappMessage.email'), lead.email],
+    [t('whatsappMessage.product'), lead.product && productName(lead.product)],
+    [t('whatsappMessage.quantity'), lead.quantity],
+    [t('whatsappMessage.size'), lead.size],
+    [t('whatsappMessage.details'), lead.message],
   ];
   const text = [
-    'مرحبًا، أريد عرض سعر:',
+    t('whatsappMessage.greeting'),
     ...rows.filter(([, value]) => value?.trim()).map(([label, value]) => `${label}: ${value!.trim()}`),
   ].join('\n');
   return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
 };
 
 /** Error toast with a one-tap way to send the same lead over WhatsApp, so it is never lost. */
-export const toastLeadFailed = (message: string, lead: Lead) => {
+export const toastLeadFailed = (message: string, lead: Lead, wording: LeadWording) => {
   toast.error(message, {
     duration: 20000,
     action: {
-      label: 'أرسله على واتساب',
+      label: wording.t('form.sendOnWhatsapp'),
       onClick: () => {
         trackEvent('whatsapp_click');
-        window.open(leadWhatsAppUrl(lead), '_blank', 'noopener,noreferrer');
+        window.open(leadWhatsAppUrl(lead, wording), '_blank', 'noopener,noreferrer');
       },
     },
   });

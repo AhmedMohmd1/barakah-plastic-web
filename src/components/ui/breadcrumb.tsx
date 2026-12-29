@@ -1,7 +1,8 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
-import { ChevronLeft, MoreHorizontal } from "lucide-react"
+import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react"
 
+import { useLocale } from "@/i18n/useLocale"
 import { cn } from "@/lib/utils"
 
 const Breadcrumb = React.forwardRef<
@@ -9,7 +10,10 @@ const Breadcrumb = React.forwardRef<
   React.ComponentPropsWithoutRef<"nav"> & {
     separator?: React.ReactNode
   }
->(({ ...props }, ref) => <nav ref={ref} aria-label="مسار التنقل" {...props} />)
+>(({ ...props }, ref) => {
+  const { t } = useLocale()
+  return <nav ref={ref} aria-label={t("common.breadcrumb")} {...props} />
+})
 Breadcrumb.displayName = "Breadcrumb"
 
 const BreadcrumbList = React.forwardRef<
@@ -76,17 +80,20 @@ const BreadcrumbSeparator = ({
   children,
   className,
   ...props
-}: React.ComponentProps<"li">) => (
+}: React.ComponentProps<"li">) => {
+  const { dir } = useLocale()
+  return (
   <li
     role="presentation"
     aria-hidden="true"
     className={cn("[&>svg]:size-3.5", className)}
     {...props}
   >
-    {/* RTL: the trail reads right to left, so the separator points left. */}
-    {children ?? <ChevronLeft />}
+    {/* The separator points the way the trail reads. */}
+    {children ?? (dir === "rtl" ? <ChevronLeft /> : <ChevronRight />)}
   </li>
-)
+  )
+}
 BreadcrumbSeparator.displayName = "BreadcrumbSeparator"
 
 const BreadcrumbEllipsis = ({

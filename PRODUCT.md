@@ -10,14 +10,14 @@ web
 
 Two overlapping buyer groups, both business-facing rather than end consumers:
 
-- **B2B wholesale buyers** — shop owners, clothing retailers, supermarkets, factories, and purchasing managers who need bulk plastic/cloth/cellophane bags for their operations.
+- **B2B wholesale buyers** — shop owners, clothing retailers, supermarkets, factories, and purchasing managers who need bulk plastic, non-woven or cellophane bags for their operations.
 - **Brand-owner individuals** — small business owners and entrepreneurs who want their own logo printed on bags for their store or online brand (not reselling bags themselves, but branding their packaging).
 
 Both groups arrive to request a price quote (bulk quantities), not to buy single units online — there is no retail checkout/cart, only quote-request modals and WhatsApp contact.
 
 ## Product Purpose
 
-Baraka Plast (البركة بلاست) manufactures and sells five categories of bags — custom logo-printed plastic bags, soft/cloth bags for clothing stores, canvas bags, taped cellophane bags, and ziplock bags — and takes wholesale/bulk orders, including custom logo printing, with delivery across Egypt's governorates. Success is a qualified quote request (via the quote modal, contact form, or WhatsApp) that converts into a bulk order.
+Baraka Plast (البركة بلاست) manufactures and sells five categories of bags — custom logo-printed plastic bags, soft bags for clothing stores, non-woven fabric bags, taped cellophane bags, and ziplock bags — and takes wholesale/bulk orders, including custom logo printing, with delivery across Egypt's governorates. Success is a qualified quote request (via the quote modal, contact form, or WhatsApp) that converts into a bulk order.
 
 ## Positioning
 
@@ -29,19 +29,19 @@ Own, vertically-integrated factory (not a broker/reseller) operating continuousl
 - Quote requests from the contact form and the product quote modal go to `/api/lead`, which forwards them to order-hub (the owner's internal order system).
 - WhatsApp is a first-class contact channel alongside the form.
 - Factory location: قليوب - طريق مصر اسكندرية الزراعي، المنطقة الصناعية الأولى. Delivery claimed to all Egypt governorates.
-- Entire experience is Arabic/RTL; no other locale exists.
+- The site is in Arabic (RTL, the default) and English (LTR, under `/en`). *(Updated 2026-12: every page exists in both languages, with the same facts, prices and terms.)* English readers are shop owners, brands and purchasing managers who buy printed bags in bulk in Egypt.
 
 ## Capabilities and Constraints
 
-- Static product catalog (5 products, no backend/CMS) — adding a product means editing `src/constants/products.ts` and adding images to `public/images/`.
-- **Minimum order quantity:** *(Updated 2026-12: this line was stale.)* The owner's minimums: 50 kg for plastic bags (soft bags included), 100 pieces for cloth bags, 100 kg for cellophane bags and 100 pieces for ziplock bags. They live in each product's `minOrder` and the FAQ; change both together.
+- Static product catalog (5 products, no backend/CMS) — adding a product means editing `src/constants/products.ts` and `src/content/ar/products.ts` and `src/content/en/products.ts` (its words in each language), and adding images to `public/images/`.
+- **Minimum order quantity:** *(Updated 2026-12: this line was stale.)* The owner's minimums: 50 kg for plastic bags (soft bags included), 100 pieces for non-woven fabric bags, 100 kg for cellophane bags and 100 pieces for ziplock bags. They live in each product's `minOrder` and the FAQ, in both languages; change them together.
 - **Production capacity: no verifiable figure yet.** Hero currently uses a vague qualitative claim ("طاقة إنتاجية كبيرة") in place of a real number/certification — do not fabricate a specific capacity, output volume, or certification.
 - *(Updated 2026-12: stale.)* The duplicate quote modals are gone. `RequestQuoteModal`, loaded through `LazyRequestQuoteModal`, is the only quote modal.
 
 ## Brand Commitments
 
-- Name: البركة بلاست (Baraka Plast). Founded 2011, one production line initially, now an integrated factory with 5+ lines.
-- Voice: direct, trust/reliability-forward (quality, delivery commitments, long-term partnership), not playful or irreverent.
+- Name: البركة بلاست, in English **El Baraka Plast**. Founded 2011, one production line initially, now an integrated factory with 5+ lines.
+- Voice: direct, trust/reliability-forward (quality, delivery commitments, long-term partnership), not playful or irreverent. In English: professional, clear and friendly, short sentences, facts first, no hype, "colour" spelling. Say "non-woven fabric bags", never "canvas" or "cloth".
 - Palette/typography/visual system already established (navy/blue "Industrial Precision Grid" system, Cairo/Tajawal fonts) — governed separately if/when DESIGN.md is documented, not by this file.
 
 ## Evidence on Hand
@@ -55,5 +55,5 @@ Own, vertically-integrated factory (not a broker/reseller) operating continuousl
 1. Every path optimizes for a quote request, not a transaction — never design toward an implied cart/checkout.
 2. Don't fabricate numbers or proof (MOQ, capacity, certifications, testimonials) where the business hasn't supplied real ones — deflect to contact instead.
 3. Design for two buyer mindsets at once: a purchasing manager evaluating a bulk supplier, and a small brand owner who just wants their logo on a bag — copy and hierarchy should serve both without forking into separate sites.
-4. Arabic/RTL is the only locale; there is no bilingual requirement.
+4. Arabic is the main language and the default for new visitors. English is a full second version, not a summary: whatever changes in one language changes in the other, and neither says anything the other does not.
 5. One factory, five categories, since 2011 — reinforce this as the core credibility story rather than generic "quality" claims.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T22:00:00Z",
-  "title": "Design System: البركة بلاست (Baraka Plast)",
+  "generatedAt": "2026-12-29T09:00:00Z",
+  "title": "Design System: البركة بلاست (El Baraka Plast)",
   "extensions": {
     "colorMeta": {
       "primary": {
@@ -279,7 +279,7 @@
       },
       {
         "name": "ink-line",
-        "value": "scaleX 0 to 1 from the right, 900ms cubic-bezier(.2,.8,.2,1), 300ms delay",
+        "value": "scaleX 0 to 1 from the start side (right in Arabic, left in English), 900ms cubic-bezier(.2,.8,.2,1), 300ms delay",
         "purpose": "Orange underline under the hero highlight."
       },
       {
@@ -289,8 +289,8 @@
       },
       {
         "name": "arrow-nudge",
-        "value": "translateX -4px",
-        "purpose": "Forward arrows on hover (RTL: forward is left)."
+        "value": "translateX -4px in Arabic, 4px in English",
+        "purpose": "Forward arrows (ForwardArrow) on hover: they slide the way the text runs."
       }
     ],
     "breakpoints": [
@@ -341,7 +341,7 @@
       "name": "Section Header",
       "kind": "custom",
       "refersTo": "eyebrow",
-      "description": "Every section opens with this: orange-triangle eyebrow, right-aligned headline, intro.",
+      "description": "Every section opens with this: orange-triangle eyebrow, headline on the start side, intro. Shown in Arabic; English is mirrored and its triangle points right.",
       "html": "<div class=\"ds-sh\"><span class=\"ds-eyebrow\">المنتجات</span><h2 class=\"ds-h2\">خمس فئات من الأكياس، من مصنع واحد</h2><p class=\"ds-intro\">اختر الفئة لتعرف مواصفاتها، أو أطلب عرض سعر مباشرة.</p></div>",
       "css": ".ds-sh { direction: rtl; text-align: right; max-width: 42rem; } .ds-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; font: 700 14px/20px Tajawal, sans-serif; color: hsl(213 52% 25%); } .ds-eyebrow::before { content: \"\"; width: 8px; height: 9.6px; background: hsl(30 100% 48%); clip-path: polygon(100% 0, 0 50%, 100% 100%); } .ds-h2 { margin: 0; font: 700 2.75rem/1.35 Cairo, sans-serif; color: hsl(224 61% 15%); text-wrap: balance; } .ds-intro { margin: 16px 0 0; font: 400 18px/1.625 Tajawal, sans-serif; color: hsl(213 18% 40%); }"
     },
@@ -381,9 +381,9 @@
       "name": "Navbar",
       "kind": "nav",
       "refersTo": "navbar",
-      "description": "White sticky bar: logo right, five links, orange quote CTA left.",
-      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">البركة بلاست</span><div class=\"ds-nav-links\"><a href=\"#\">المنتجات</a><a href=\"#\">المصنع</a><a href=\"#\">طريقة الطلب</a><a href=\"#\">الأسئلة</a><a href=\"#\">تواصل معنا</a></div><button class=\"ds-nav-cta\">أطلب عرض سعر</button></nav>",
-      "css": ".ds-nav { direction: rtl; display: flex; align-items: center; gap: 48px; height: 80px; padding: 0 32px; background: #fff; border-bottom: 1px solid hsl(213 20% 88%); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-nav-logo { font: 800 20px Cairo, sans-serif; color: hsl(224 61% 15%); } .ds-nav-links { display: flex; gap: 32px; flex: 1; } .ds-nav-links a { font: 700 15px Tajawal, sans-serif; color: hsl(224 61% 15%); text-decoration: none; transition: color 150ms; } .ds-nav-links a:hover { color: hsl(213 52% 25%); } .ds-nav-cta { min-height: 44px; padding: 0 24px; border: none; border-radius: 9999px; background: hsl(30 100% 48%); color: hsl(224 61% 15%); font: 700 16px Tajawal, sans-serif; cursor: pointer; } .ds-nav-cta:hover { background: hsl(29 100% 56%); }"
+      "description": "White sticky bar: logo at the start, five links, then the language switch and the orange quote CTA at the end.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">البركة بلاست</span><div class=\"ds-nav-links\"><a href=\"#\">المنتجات</a><a href=\"#\">المصنع</a><a href=\"#\">طريقة الطلب</a><a href=\"#\">الأسئلة</a><a href=\"#\">تواصل معنا</a></div><a class=\"ds-nav-lang\" href=\"#\" lang=\"en\">English</a><button class=\"ds-nav-cta\">أطلب عرض سعر</button></nav>",
+      "css": ".ds-nav { direction: rtl; display: flex; align-items: center; gap: 48px; height: 80px; padding: 0 32px; background: #fff; border-bottom: 1px solid hsl(213 20% 88%); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-nav-logo { font: 800 20px Cairo, sans-serif; color: hsl(224 61% 15%); } .ds-nav-links { display: flex; gap: 32px; flex: 1; } .ds-nav-links a { font: 700 15px Tajawal, sans-serif; color: hsl(224 61% 15%); text-decoration: none; transition: color 150ms; } .ds-nav-lang { font: 700 15px Tajawal, sans-serif; color: hsl(224 61% 15%); text-decoration: none; } .ds-nav-links a:hover, .ds-nav-lang:hover { color: hsl(213 52% 25%); } .ds-nav-cta { min-height: 44px; padding: 0 24px; border: none; border-radius: 9999px; background: hsl(30 100% 48%); color: hsl(224 61% 15%); font: 700 16px Tajawal, sans-serif; cursor: pointer; } .ds-nav-cta:hover { background: hsl(29 100% 56%); }"
     },
     {
       "name": "Fact Strip",
@@ -404,7 +404,7 @@
       "name": "Page Links",
       "kind": "list",
       "refersTo": "page-links",
-      "description": "Hairline-divided links to use-case pages and guides: Cairo title, one line of Slate Text, Blue Ink left arrow.",
+      "description": "Hairline-divided links to use-case pages and guides: Cairo title, one line of Slate Text, Blue Ink forward arrow (left in Arabic, right in English).",
       "html": "<ul class=\"ds-page-links\"><li><a href=\"#\"><span><b>شنط الصيدليات</b><small>اسم الصيدلية ورقم التوصيل على كل شنطة</small></span><i aria-hidden=\"true\">←</i></a></li><li><a href=\"#\"><span><b>شنط محلات الملابس</b><small>شنط سوفت وقماش، وأكياس لتغليف القطع</small></span><i aria-hidden=\"true\">←</i></a></li></ul>",
       "css": ".ds-page-links { direction: rtl; list-style: none; margin: 0; padding: 0; border-top: 1px solid hsl(224 61% 15% / .15); } .ds-page-links li { border-bottom: 1px solid hsl(224 61% 15% / .15); } .ds-page-links a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; text-decoration: none; } .ds-page-links b { display: block; font: 700 18px/1.5 Cairo, sans-serif; color: hsl(224 61% 15%); } .ds-page-links small { display: block; margin-top: 4px; font: 400 16px/1.625 Tajawal, sans-serif; color: hsl(213 18% 40%); } .ds-page-links i { font-style: normal; color: hsl(213 52% 25%); transition: transform .15s; } .ds-page-links a:hover i { transform: translateX(-4px); }"
     },
@@ -419,13 +419,13 @@
   ],
   "narrative": {
     "northStar": "The Print Shop Floor",
-    "overview": "The site reads like the floor of a working print-and-bag shop: navy ink on clean white stock, hairline rules, plain facts, and a few orange marks that a printer would recognise. The orange triangle beside every section label is the arrow from the logo. The orange corners around the hero photo are crop marks, and the orange line under \"بشعارك الخاص\" is an ink stroke drawn in from the right. These marks are the system's signature. They tell a buyer that this company prints, and they are small enough that the page still feels sober and trustworthy.\n\nThe surfaces are friendly and tactile: pill buttons, softly rounded 16px cards and photos, generous padding, and white space between sections. Density is low and calm, because two kinds of visitor read it at once: a purchasing manager checking a supplier, and a small brand owner who wants a logo on a bag. Everything leads to one action, a quote request. Proof comes from real facts (founded 2011, 5+ lines, five categories, 27 governorates) set as big Cairo numerals, not from decoration.\n\nThe whole experience is Arabic and right-to-left. Reading starts at the right edge, \"forward\" points left, and the layout uses logical (start/end) spacing so it reads naturally in RTL.",
+    "overview": "The site reads like the floor of a working print-and-bag shop: navy ink on clean white stock, hairline rules, plain facts, and a few orange marks that a printer would recognise. The orange triangle beside every section label is the arrow from the logo. The orange corners around the hero photo are crop marks, and the orange line under \"بشعارك الخاص\" (\"your logo\" in English) is an ink stroke drawn in from where the line starts. These marks are the system's signature. They tell a buyer that this company prints, and they are small enough that the page still feels sober and trustworthy.\n\nThe surfaces are friendly and tactile: pill buttons, softly rounded 16px cards and photos, generous padding, and white space between sections. Density is low and calm, because two kinds of visitor read it at once: a purchasing manager checking a supplier, and a small brand owner who wants a logo on a bag. Everything leads to one action, a quote request. Proof comes from real facts (founded 2011, 5+ lines, five categories, 27 governorates) set as big Cairo numerals, not from decoration.\n\nThe experience is Arabic and right-to-left, except the one English page (`/en`), which mirrors it: text starts at the left and the orange triangle points right. Reading starts at the right edge, \"forward\" points left, and the layout uses logical (start/end) spacing so it reads naturally in RTL.",
     "keyCharacteristics": [
       "Navy-on-white ground, with one alternate pale band and one deep navy band per page.",
       "One orange: it marks the quote action and the print marks, and nothing else.",
       "Cairo for headings and numbers, Tajawal for reading text.",
       "Flat surfaces. Shadows appear only on things that float above the page.",
-      "Right-aligned section headers, each with the orange triangle eyebrow.",
+      "Section headers aligned to the start side (right in Arabic, left in English), each with the orange triangle eyebrow.",
       "Quiet motion: content rises 30px and fades in once, and reduced motion turns it all off."
     ],
     "rules": [
@@ -446,7 +446,7 @@
       },
       {
         "name": "The Arabic Leading Rule",
-        "body": "Arabic needs looser leading than Latin. Headings never go tighter than 1.25 line-height (`leading-snug` or looser), and body text stays at 1.625.",
+        "body": "Arabic needs looser leading than Latin. Headings never go tighter than 1.25 line-height (`leading-snug` or looser), and body text stays at 1.625. English keeps the same leading, so both languages share one rhythm.",
         "section": "typography"
       },
       {
@@ -461,13 +461,14 @@
       }
     ],
     "dos": [
-      "**Do** open every section with `SectionHeader` (eyebrow with orange triangle, right-aligned Headline).",
+      "**Do** open every section with `SectionHeader` (eyebrow with orange triangle, Headline aligned to the start side).",
       "**Do** use `.btn-cta` (Logo Orange, Navy Ink text, pill) for every quote request, and `.btn-outline` for everything else.",
       "**Do** set reading text in Tajawal 400 at 1.625 line-height, and headings and numbers in Cairo 700–800.",
       "**Do** use `secondary-ink` for any blue text under 18px.",
       "**Do** keep content flat. Use bands (white, Mist, one navy) and hairlines for structure.",
       "**Do** keep motion to a single 30px rise-and-fade on `cubic-bezier(0.16, 1, 0.3, 1)` over 600ms, with 75ms staggers, and keep the reduced-motion fallbacks.",
-      "**Do** mirror for RTL: \"forward\" arrows point left, use logical spacing, and wrap Latin numbers and phone numbers in `dir=\"ltr\"`.",
+      "**Do** build every layout for both directions: logical spacing (`ms-`/`me-`, `start-`/`end-`, `text-start`), `ForwardArrow` for \"go on\" arrows, and `dir=\"ltr\"` around phone numbers and Latin numbers in Arabic text.",
+      "**Do** check new work in both languages at 390px and 1280px. English runs longer in some places and shorter in others.",
       "**Do** keep touch targets at least 44px (`min-h-11`)."
     ],
     "donts": [
@@ -476,7 +477,8 @@
       "**Don't** add shadows to cards or content blocks.",
       "**Don't** letter-space or uppercase Arabic labels.",
       "**Don't** use `font-medium` or `font-semibold` on Tajawal and expect a different weight; only 400 and 700 are loaded.",
-      "**Don't** centre section headings or put the hero text on the left. Text starts at the right.",
+      "**Don't** centre section headings. Text starts at the start side: right in Arabic, left in English, and the hero photo sits opposite.",
+      "**Don't** mirror the logo, photos, phone numbers or the play and pause icons, and don't use flags for languages.",
       "**Don't** set small text in raw `secondary` (Press Blue); use `secondary-ink` (the Blue Ink Rule).",
       "**Don't** invent proof (numbers, certifications, testimonials, client logos) to fill a layout.",
       "**Don't** use raw Tailwind palette colours (`gray-*`, `blue-*`). Use the tokens above."

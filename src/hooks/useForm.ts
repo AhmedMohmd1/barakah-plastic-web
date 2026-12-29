@@ -1,21 +1,21 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { ValidationError, validateField, FieldRule } from '@/utils/validation';
+import { ValidationError, validateField, FieldError, FieldRule } from '@/utils/validation';
 import { FormData, submitForm } from '@/utils/formUtils';
-import { LEAD_MESSAGES } from '@/constants/leadForm';
 
 interface UseFormOptions {
   initialData: FormData;
   validationSchema?: Record<string, FieldRule>;
-  /** Arabic label per field, used in "يرجى إدخال <label>" messages. Never leak code keys to users. */
-  fieldLabels?: Record<string, string>;
-  /** Full custom message when a required field is empty (e.g. "يرجى اختيار المنتج"). */
-  requiredMessages?: Record<string, string>;
+  /** Message for a required field left empty (e.g. "form.errors.productRequired"). */
+  requiredMessages?: Record<string, FieldError>;
   /** DOM id prefix of the form's fields, so the first invalid field can receive focus. */
   idPrefix?: string;
   endpoint?: string;
-  successMessage?: string;
-  errorMessage?: string;
+  /** Toast texts, already in the page's language. */
+  successMessage: string;
+  errorMessage: string;
+  /** Shown when some fields are invalid. */
+  validationMessage: string;
   onSuccess?: () => void;
   onError?: () => void;
   /** Replaces the default error toast (e.g. to offer a WhatsApp fallback); receives the data that failed to send. */
@@ -26,12 +26,12 @@ export const useForm = (options: UseFormOptions) => {
   const {
     initialData,
     validationSchema = {},
-    fieldLabels = {},
     requiredMessages = {},
     idPrefix = '',
     endpoint,
-    successMessage = 'تم إرسال البيانات بنجاح',
-    errorMessage = 'حدث خطأ أثناء إرسال البيانات',
+    successMessage,
+    errorMessage,
+    validationMessage,
     onSuccess,
     onError,
     errorToast = (message: string) => toast.error(message)
@@ -50,7 +50,7 @@ export const useForm = (options: UseFormOptions) => {
       const error =
         fieldType === 'required' && !value.trim() && requiredMessages[fieldName]
           ? requiredMessages[fieldName]
-          : validateField(value, fieldType, fieldLabels[fieldName]);
+          : validateField(value, fieldType);
       if (error) {
         newErrors[fieldName] = error;
       }
@@ -102,7 +102,7 @@ export const useForm = (options: UseFormOptions) => {
     e.preventDefault();
 
     if (!validateForm()) {
-      toast.error(LEAD_MESSAGES.validation);
+      toast.error(validationMessage);
       return;
     }
 
@@ -117,18 +117,16 @@ export const useForm = (options: UseFormOptions) => {
     try {
       const response = await submitForm({
         endpoint,
-        data: submissionData,
-        successMessage,
-        errorMessage
+        data: submissionData
       });
 
       if (response.success) {
-        toast.success(response.message);
+        toast.success(successMessage);
         setFormData(initialData);
         setErrors({});
         onSuccess?.();
       } else {
-        errorToast(response.message, submissionData);
+        errorToast(errorMessage, submissionData);
         onError?.();
       }
     } catch (error) {

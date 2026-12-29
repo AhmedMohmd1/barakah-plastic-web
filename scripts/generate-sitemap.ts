@@ -1,5 +1,6 @@
 // Runs before dev and build; writes public/sitemap.xml from the static product catalog.
-// Each URL lists its photos (Google image sitemap extension) and a <lastmod> taken from the
+// Each URL lists the same page in every language (hreflang, as in the page's own head tags),
+// its photos (Google image sitemap extension) and a <lastmod> taken from the
 // last commit that changed the site's content. On a Vercel build without git history it is the
 // build date (every deploy follows a push). Otherwise it is left out rather than guessed:
 // Google ignores lastmod values that aren't accurate.
@@ -8,6 +9,10 @@ import { writeFileSync } from "fs";
 import { resolve } from "path";
 import { SITE_PAGES } from "../src/constants/pages";
 import { PRODUCTS } from "../src/constants/products";
+import { company as ar } from "../src/content/ar/company";
+import { company as en } from "../src/content/en/company";
+import { LANGS, localizePath } from "../src/i18n/config";
+import { languageAlternates } from "../src/utils/seo";
 
 const BASE_URL = "https://elbarakaplast.com";
 
@@ -29,23 +34,37 @@ const xmlEscape = (s: string) =>
 // Image filenames include Arabic: percent-encode them so the sitemap holds valid URLs.
 const absolute = (path: string) => xmlEscape(`${BASE_URL}${encodeURI(path)}`);
 
-const pages = [
-  { path: "/", images: ["/og-image.jpg", ...PRODUCTS.map((p) => p.image)] },
+const arabicPages: { path: string; images: string[] }[] = [
+  { path: "/", images: PRODUCTS.map((p) => p.image) },
   ...PRODUCTS.map((p) => ({
     path: `/products/${p.slug}`,
-    images: [...new Set([p.image, ...(p.images ?? [])])],
+    images: [...new Set<string>([p.image, ...p.images])],
   })),
-  ...SITE_PAGES.map((p) => ({ path: p.path, images: p.image ? [p.image] : [] })),
+  ...SITE_PAGES.map((p) => ({ path: p.path, images: "image" in p ? [p.image] : [] })),
 ];
+const shareImage = { ar: ar.shareImage.split("?")[0], en: en.shareImage.split("?")[0] };
+// Each page in every language.
+const pages = LANGS.flatMap((lang) =>
+  arabicPages.map((page) => ({
+    ...page,
+    path: localizePath(page.path, lang),
+    alternates: languageAlternates(page.path),
+    // The home page also lists its link-preview image, which has text in the page's language.
+    images: page.path === "/" ? [shareImage[lang], ...page.images] : page.images,
+  })),
+);
 
 const lastmod = lastModified();
 const xml = [
   `<?xml version="1.0" encoding="UTF-8"?>`,
-  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">`,
+  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">`,
   ...pages.map((page) =>
     [
       `  <url>`,
       `    <loc>${absolute(page.path)}</loc>`,
+      ...page.alternates.map(
+        (alt) => `    <xhtml:link rel="alternate" hreflang="${alt.lang}" href="${xmlEscape(alt.href)}"/>`,
+      ),
       ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
       ...[...new Set(page.images)].map(
         (src) => `    <image:image>\n      <image:loc>${absolute(src)}</image:loc>\n    </image:image>`,

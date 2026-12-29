@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import ForwardArrow from '@/components/ForwardArrow';
 import type { SitePage } from '@/constants/pages';
+import { useLocale } from '@/i18n/useLocale';
 import { cn } from '@/lib/utils';
 
 interface PageLinksProps {
@@ -10,12 +11,14 @@ interface PageLinksProps {
 }
 
 /** Links to use-case pages and guides: a title, one line under it, hairlines between. */
-const PageLinks = ({ pages, className }: PageLinksProps) => (
+const PageLinks = ({ pages, className }: PageLinksProps) => {
+  const { path } = useLocale();
+  return (
   <ul className={cn('border-t border-primary/15', className)}>
     {pages.map((page) => (
       <li key={page.path} className="border-b border-primary/15">
         <Link
-          to={page.path}
+          to={path(page.path)}
           className="group flex min-h-11 items-center justify-between gap-4 rounded py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <span>
@@ -24,14 +27,12 @@ const PageLinks = ({ pages, className }: PageLinksProps) => (
             </span>
             <span className="mt-1 block leading-relaxed text-muted-foreground">{page.summary}</span>
           </span>
-          <ArrowLeft
-            className="h-5 w-5 shrink-0 text-secondary-ink transition-transform group-hover:-translate-x-1 motion-reduce:transition-none"
-            aria-hidden="true"
-          />
+          <ForwardArrow className="h-5 w-5 shrink-0 text-secondary-ink" />
         </Link>
       </li>
     ))}
   </ul>
-);
+  );
+};
 
 export default PageLinks;

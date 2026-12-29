@@ -1,12 +1,14 @@
 /**
  * The long section under the specs on each product page, keyed by product slug.
- * Kept out of PRODUCTS so the home page doesn't download it. Same rule as pages.ts:
+ * Only the product pages load it (src/content/copy.ts). src/content/en/productCopy.ts says the
+ * same in English: change them together. Same rule as pageCopy.ts:
  * only facts the owner has confirmed, and order terms that match ORDER_TERMS and the FAQ.
  */
-import { clothPriceTable } from './tables';
-import type { Content } from './types';
+import type { ProductSlug } from '@/constants/products';
+import type { Content } from '@/content/types';
+import { cheapestClothBag, clothPriceMonth, clothPriceTable, dearestClothBag } from './tables';
 
-export const PRODUCT_CONTENT: Record<string, Content> = {
+export const productCopy: Record<ProductSlug, Content> = {
   'printed-plastic-bags': {
     sections: [
       {
@@ -112,7 +114,7 @@ export const PRODUCT_CONTENT: Record<string, Content> = {
     faqs: [
       {
         question: 'كم سعر شنطة القماش المطبوعة؟',
-        answer: 'من 7.85 جنيه للمقاس 16×23 سم إلى 16.50 جنيه للمقاس 50×60 سم، بطباعة لون واحد على وجه واحد، حسب قائمة ديسمبر 2026.',
+        answer: `من ${cheapestClothBag} إلى ${dearestClothBag}، بطباعة لون واحد على وجه واحد، حسب قائمة ${clothPriceMonth}.`,
       },
       {
         question: 'هل يمكن الطباعة بأكثر من لون أو على الوجهين؟',

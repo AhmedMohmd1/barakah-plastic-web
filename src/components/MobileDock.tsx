@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { useSectionNav } from '@/hooks/useSectionNav';
 import { COMPANY_PHONE_TEL, WHATSAPP_URL } from '@/constants/company';
 import { requestQuote } from '@/utils/quote';
+import { useLocale } from '@/i18n/useLocale';
 
 interface MobileDockProps {
   /** Page-specific quote action (e.g. the product page quotes its own product).
@@ -21,6 +22,7 @@ type DockItem =
  * Visible under md breakpoint. Central "Request Quote" action is elevated.
  */
 const MobileDock: React.FC<MobileDockProps> = ({ onQuote }) => {
+  const { t, path } = useLocale();
   const navigate = useNavigate();
   const { goToSection, isHome } = useSectionNav();
 
@@ -31,7 +33,7 @@ const MobileDock: React.FC<MobileDockProps> = ({ onQuote }) => {
     }
     // The generic quote modal lives in the Products section on the home page.
     if (!isHome) {
-      navigate('/');
+      navigate(path('/'));
       setTimeout(() => requestQuote(), 150);
     } else {
       requestQuote();
@@ -39,10 +41,10 @@ const MobileDock: React.FC<MobileDockProps> = ({ onQuote }) => {
   };
 
   const items: DockItem[] = [
-    { key: 'home', label: 'الرئيسية', icon: Home, onClick: () => goToSection('top') },
-    { key: 'products', label: 'المنتجات', icon: Package, onClick: () => goToSection('products') },
-    { key: 'whatsapp', label: 'واتساب', icon: MessageCircle, href: WHATSAPP_URL, external: true },
-    { key: 'call', label: 'اتصل', icon: Phone, href: COMPANY_PHONE_TEL },
+    { key: 'home', label: t('nav.home'), icon: Home, onClick: () => goToSection('top') },
+    { key: 'products', label: t('nav.products'), icon: Package, onClick: () => goToSection('products') },
+    { key: 'whatsapp', label: t('nav.whatsapp'), icon: MessageCircle, href: WHATSAPP_URL, external: true },
+    { key: 'call', label: t('dock.call'), icon: Phone, href: COMPANY_PHONE_TEL },
   ];
 
   const itemClass =
@@ -75,7 +77,7 @@ const MobileDock: React.FC<MobileDockProps> = ({ onQuote }) => {
   return (
     <nav
       role="navigation"
-      aria-label="اختصارات التواصل"
+      aria-label={t('dock.label')}
       className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-border shadow-[0_-4px_20px_-8px_rgba(15,27,61,0.15)] print:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
@@ -83,12 +85,12 @@ const MobileDock: React.FC<MobileDockProps> = ({ onQuote }) => {
         {/* First two items */}
         {items.slice(0, 2).map(renderItem)}
 
-        {/* Elevated central CTA: اطلب عرض سعر */}
+        {/* Elevated central quote action */}
         <div className="flex-1 flex items-start justify-center">
           <button
             type="button"
             onClick={openQuote}
-            aria-label="اطلب عرض سعر"
+            aria-label={t('common.getQuote')}
             className={cn(
               "-mt-6 w-14 h-14 rounded-full bg-cta text-primary hover:bg-cta-hover",
               "shadow-lg shadow-primary/20 border-4 border-white",
@@ -106,7 +108,7 @@ const MobileDock: React.FC<MobileDockProps> = ({ onQuote }) => {
       </div>
       {/* Label under elevated CTA */}
       <div className="absolute left-1/2 -translate-x-1/2 bottom-1 pointer-events-none">
-        <span className="text-xs font-bold text-primary" aria-hidden="true" style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>اطلب سعرًا</span>
+        <span className="text-xs font-bold text-primary" aria-hidden="true" style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>{t('dock.quote')}</span>
       </div>
     </nav>
   );

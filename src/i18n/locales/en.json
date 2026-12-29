@@ -1,0 +1,260 @@
+{
+  "common": {
+    "getQuote": "Get a quote",
+    "browseProducts": "Browse products",
+    "whatsappUs": "Message us on WhatsApp",
+    "skipToContent": "Skip to content",
+    "homeLogoAlt": "El Baraka Plast home page",
+    "imageUnavailable": "Image not available",
+    "notifications": "Notifications",
+    "breadcrumb": "Breadcrumb",
+    "askOnWhatsapp": "Ask on WhatsApp",
+    "sizeCm": "{{width}}×{{height}} cm"
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "factory": "Our factory",
+    "howToOrder": "How to order",
+    "faq": "FAQ",
+    "contact": "Contact us",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "whatsapp": "WhatsApp",
+    "callUs": "Call us"
+  },
+  "dock": {
+    "label": "Quick contact",
+    "call": "Call",
+    "quote": "Get a quote"
+  },
+  "footer": {
+    "about": "A bag-making and printing factory in Qalyub, Egypt, since {{year}}. We make bags that carry your logo: plastic, soft, non-woven, cellophane and ziplock, all wholesale and all from one factory.",
+    "callPhone": "Call us: {{phone}}",
+    "emailUs": "Email us",
+    "facebook": "Our Facebook page",
+    "siteLinks": "Site links",
+    "explore": "Explore",
+    "byBusiness": "By business type",
+    "guides": "Buying guides",
+    "contact": "Contact",
+    "openMap": "Open in Google Maps",
+    "rights": "{{year}} El Baraka Plast. All rights reserved.",
+    "backToTop": "Back to top"
+  },
+  "hero": {
+    "eyebrow": "Custom printed bag factory · Qalyub, Egypt",
+    "titleLine1": "Every bag that leaves your shop",
+    "titleLine2": "advertises your brand",
+    "intro": "We make plastic, soft and non-woven bags and print your logo on them, all in our own factory. Your order is ready 7 to 10 days after you approve the design and pay the deposit, and we deliver to every governorate in Egypt.",
+    "proofSince": "Factory since {{year}}",
+    "proofMinimum": "Plastic bags from 50 kg",
+    "proofLeadTime": "Ready in 7 to 10 days"
+  },
+  "slider": {
+    "label": "Our products",
+    "slide": "{{number}} of {{total}}: {{name}}",
+    "show": "Show {{name}}",
+    "play": "Start the slideshow",
+    "pause": "Pause the slideshow"
+  },
+  "products": {
+    "eyebrow": "Products",
+    "title": "Every bag your shop needs, from one factory",
+    "intro": "We sell plastic, soft, non-woven, cellophane and ziplock bags wholesale. Choose a type to see its specifications, or get a quote for the quantity and size you need.",
+    "details": "Specifications and details",
+    "customEyebrow": "Custom order",
+    "customTitle": "Need a special size or have your own idea?",
+    "customText": "We make bags in the size, thickness and colour you choose, and we help you prepare the design. Send us your idea and we will reply with a quote.",
+    "byBusiness": "Choose by business type"
+  },
+  "factory": {
+    "eyebrow": "Our factory",
+    "title": "Deal with the factory directly, not a middleman",
+    "intro": "You don’t need a different supplier for each type of bag. We make and print all five types in our own factory, so you get the same quality in every order, wholesale prices from the source, and one contact person who follows your order until it is delivered.",
+    "sinceLabel": "In business since",
+    "sinceNote_one": "{{count}} year of making and printing bags in Qalyub",
+    "sinceNote_other": "{{count}} years of making and printing bags in Qalyub",
+    "linesLabel": "Production lines",
+    "linesNote": "A complete factory, not a broker or reseller",
+    "minimumLabel": "kg minimum for plastic bags",
+    "minimumNote": "Start small and order more as your shop grows",
+    "governoratesLabel": "Governorates",
+    "governoratesNote": "We deliver to every governorate in Egypt",
+    "reasons": [
+      {
+        "title": "Your size, not a stock size",
+        "text": "We make the size and thickness that suit your product, so you never pay for a bag that is bigger or weaker than you need."
+      },
+      {
+        "title": "Your logo, printed in our factory",
+        "text": "We print your logo in one or more colours, on one or both sides. We can also adjust your design or make one from scratch."
+      },
+      {
+        "title": "Factory prices, no middleman",
+        "text": "Your price depends on the bag type, quantity and specifications. You pay a 50% deposit and the rest on delivery."
+      }
+    ]
+  },
+  "steps": {
+    "eyebrow": "How to order",
+    "title": "From your first message to your shop door",
+    "intro": "Five clear steps. Production starts only after you approve the design and the price.",
+    "items": [
+      {
+        "title": "Send your request",
+        "text": "Use the form or WhatsApp. Tell us the bag type, quantity and size, and send your logo if you have one."
+      },
+      {
+        "title": "Get your quote",
+        "text": "We review your request and send you a clear, detailed quote."
+      },
+      {
+        "title": "Confirm the order",
+        "text": "You approve the design and pay a 50% deposit, and we agree on a delivery date."
+      },
+      {
+        "title": "Production and printing",
+        "text": "Your order goes into production and we print your logo in our factory."
+      },
+      {
+        "title": "Delivery",
+        "text": "Most products are ready in 7 to 10 days. We deliver to any governorate (the cost depends on the governorate), and you pay the rest on delivery."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Before you order",
+    "title": "Common questions about bag printing and wholesale orders",
+    "intro": "Can’t find your answer? Ask us on WhatsApp.",
+    "askOnWhatsapp": "Ask us on WhatsApp",
+    "guidesTitle": "Guides to read before you order"
+  },
+  "contact": {
+    "eyebrow": "Contact us",
+    "title": "Send your order details and get a quote",
+    "intro": "Fill in the form with the product, quantity and size. If you would rather chat, message us on WhatsApp.",
+    "infoTitle": "Contact details",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "hours": "Working hours",
+    "formTitle": "Quote request form",
+    "formIntro": "The more details you give, the more accurate your quote. We reply as soon as we can during working hours."
+  },
+  "form": {
+    "requiredNote": "Fields marked with * are required.",
+    "productOther": "Other / more than one product",
+    "labels": {
+      "name": "Name",
+      "phone": "Phone number",
+      "product": "Product",
+      "productOptional": "Product (optional)",
+      "quantity": "Quantity (optional)",
+      "size": "Size or thickness (optional)",
+      "company": "Company or shop name (optional)",
+      "email": "Email (optional)",
+      "details": "More details (optional)"
+    },
+    "placeholders": {
+      "phone": "01012345678",
+      "productPicker": "Choose a product",
+      "quantity": "Example: 100 kg or 5000 bags",
+      "size": "Example: 30×40 cm",
+      "details": "Example: two-colour print on one side, logo in the centre"
+    },
+    "errors": {
+      "required": "This field is required",
+      "nameRequired": "Please enter your name",
+      "productRequired": "Please choose a product",
+      "phoneRequired": "Please enter your phone number",
+      "phoneFormat": "Please enter an 11-digit Egyptian mobile number (such as 01012345678), a landline with its area code, or an international number that starts with +",
+      "email": "Please enter a valid email address (example: name@company.com)",
+      "number": "Please enter a valid number"
+    },
+    "validation": "Some fields need fixing. Check the message under each one.",
+    "success": "We received your request. We will contact you with a quote during working hours.",
+    "failure": "Your request was not sent. You can send it to us on WhatsApp in one tap.",
+    "sendOnWhatsapp": "Send on WhatsApp",
+    "sending": "Sending…",
+    "submit": "Send quote request"
+  },
+  "quote": {
+    "title": "Get a quote",
+    "intro": "Tell us the product and quantity, and we will send you a detailed quote.",
+    "close": "Close",
+    "forThisProduct": "Quote request for this product",
+    "orWhatsapp": "Or send it on WhatsApp"
+  },
+  "whatsappMessage": {
+    "greeting": "Hello, I would like a quote:",
+    "name": "Name",
+    "company": "Company",
+    "phone": "Phone",
+    "email": "Email",
+    "product": "Product",
+    "quantity": "Quantity",
+    "size": "Size/thickness",
+    "details": "Details"
+  },
+  "product": {
+    "eyebrow": "From El Baraka Plast",
+    "specs": "Specifications",
+    "quoteThis": "Get a quote for this product",
+    "whatsappText": "Hello, I would like a quote for: {{name}}",
+    "trust": [
+      "Your logo printed in our factory",
+      "Size and thickness made to order",
+      "Delivery to every governorate"
+    ],
+    "relatedEyebrow": "Other products",
+    "relatedTitle": "From the same factory",
+    "notFoundTitle": "Product not found",
+    "notFoundText": "The link to this product may have changed. Browse our products, or message us on WhatsApp and we will send you the details.",
+    "facts": {
+      "title": "Order information",
+      "minimum": "Minimum order",
+      "leadTime": "Lead time",
+      "payment": "Payment",
+      "delivery": "Delivery",
+      "design": "Design"
+    }
+  },
+  "gallery": {
+    "photo": "{{name}}: photo {{number}}",
+    "enlarged": "{{name}}: enlarged photo",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "zoom": "Enlarge photo",
+    "show": "Show photo {{number}}",
+    "close": "Close photo"
+  },
+  "page": {
+    "useEyebrow": "By business type",
+    "guideEyebrow": "Buying guide",
+    "whatsappText": "Hello, I have a question about: {{page}}",
+    "productsEyebrow": "Products",
+    "productsTitle": "Choose a type and get a quote",
+    "faqTitle": "Common questions",
+    "relatedTitle": "Read next"
+  },
+  "calculator": {
+    "width": "Width (cm)",
+    "height": "Length (cm)",
+    "microns": "Thickness of one side (microns)",
+    "result_one": "bag per kg, approximately",
+    "result_other": "bags per kg, approximately",
+    "weight": "Each bag weighs about {{grams}} g, with no side gussets and no attached handle.",
+    "hint": "Enter the size in centimetres and the thickness in microns to see the number of bags per kg."
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "pageTitle": "Page not found",
+    "pageText": "The link may have changed or been typed incorrectly. Browse our products, ask for a quote, or message us on WhatsApp."
+  },
+  "error": {
+    "title": "Something went wrong",
+    "text": "We could not show this part of the page. Try again, or message us on WhatsApp and we will send you the details.",
+    "retry": "Try again"
+  }
+}
