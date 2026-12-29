@@ -23,7 +23,7 @@ export const faqs: FaqEntry[] = [
   {
     question: 'Do you deliver to my governorate, and who pays for delivery?',
     answer:
-      'We deliver to every governorate in Egypt. The customer pays for delivery. The cost depends on the governorate, and we include it with your quote.',
+      'We deliver to every governorate in Egypt. The customer pays for delivery. The cost depends on the governorate, and we tell you the amount with your quote.',
   },
   {
     question: 'How do I pay?',

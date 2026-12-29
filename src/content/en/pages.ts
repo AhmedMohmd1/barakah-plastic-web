@@ -3,7 +3,7 @@ import type { PagePath, PageText } from '@/constants/pages';
 export const pages: Record<PagePath, PageText> = {
   '/uses/pharmacy-bags': {
     label: 'Pharmacy bags',
-    summary: 'Your pharmacy name and delivery number on every bag',
+    summary: 'Your pharmacy name and delivery phone number on every bag',
     seoTitle: 'Printed Pharmacy Bags with Your Name | El Baraka Plast',
     seoDescription:
       'Plastic bags printed with your pharmacy name and logo, in one or more colours. From 50 kg, with a free sample first and delivery across Egypt.',
@@ -18,9 +18,9 @@ export const pages: Record<PagePath, PageText> = {
   '/uses/online-store-packaging': {
     label: 'Online store packaging',
     summary: 'Bags with your logo, from 100 pieces',
-    seoTitle: 'Online Store Packaging Bags, Egypt | El Baraka Plast',
+    seoTitle: 'Online Store Packaging Bags in Egypt | El Baraka Plast',
     seoDescription:
-      'Pack your online orders in ziplock bags, cellophane bags with adhesive tape or carrier bags printed with your logo. From 100 pieces, delivered across Egypt.',
+      'Pack your online orders in printed ziplock, non-woven, soft or cellophane bags. Some types start from 100 pieces. Delivery to every governorate in Egypt.',
   },
   '/guides/printed-bags-prices': {
     label: 'Printed bag prices',
@@ -32,7 +32,7 @@ export const pages: Record<PagePath, PageText> = {
   '/guides/bags-per-kilo': {
     label: 'How many bags are in a kilo?',
     summary: 'Work out bags per kg from the size and thickness',
-    seoTitle: 'How Many Plastic Bags Are in a Kilo? Free Calculator',
+    seoTitle: 'How Many Plastic Bags Are in a Kilo? Calculator and Table',
     seoDescription:
       'A calculator and table for the number of plastic bags per kg by size and thickness in microns, so you know how many kilos your shop needs.',
   },
