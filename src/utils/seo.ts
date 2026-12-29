@@ -75,7 +75,7 @@ const organization = ({ company }: Locale) => ({
   hasMap: COMPANY_MAPS_URL,
   sameAs: COMPANY_PROFILES,
   areaServed: { '@type': 'Country', name: company.country },
-  knowsLanguage: 'ar',
+  knowsLanguage: ['ar', 'en'],
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
@@ -89,7 +89,7 @@ const organization = ({ company }: Locale) => ({
     telephone: PHONE_INTL,
     contactType: 'sales',
     areaServed: 'EG',
-    availableLanguage: ['Arabic'],
+    availableLanguage: ['Arabic', 'English'],
     url: WHATSAPP_URL,
   },
   // No OfferCatalog of Product items here: Google checks every Product it finds for
