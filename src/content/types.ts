@@ -58,6 +58,8 @@ export interface CompanyText {
   /** Link-preview image (1200x630). Bump ?v= when the file changes, or WhatsApp keeps the old one. */
   shareImage: string;
   shareImageAlt: string;
+  /** Name, direction and start page of the site when it is installed on a phone's home screen. */
+  webManifest: string;
   ogLocale: string;
 }
 

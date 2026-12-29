@@ -44,6 +44,9 @@ export const languageAlternates = (path: string) => [
   { lang: 'x-default', href: absoluteUrl(path, 'ar') },
 ];
 
+/** The link-preview image in the page's language, without the cache-busting ?v=. */
+const shareImageUrl = ({ shareImage }: Locale['company']) => `${SITE_URL}${shareImage.split('?')[0]}`;
+
 /**
  * The business itself. Every page carries the whole node, so its `#organization` references
  * resolve there and a crawler or assistant that opens only that page still learns who, where
@@ -58,7 +61,7 @@ const organization = ({ company }: Locale) => ({
   description: company.homeDescription,
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/logo.png`,
-  image: [`${SITE_URL}/og-image.jpg`],
+  image: [shareImageUrl(company)],
   foundingDate: String(FOUNDED_YEAR),
   telephone: PHONE_INTL,
   email: COMPANY_EMAIL,
@@ -198,7 +201,7 @@ export const sitePageJsonLd = (locale: PageLocale, page: SitePage, content: { ti
             '@type': 'Article',
             headline: content.title,
             description: page.seoDescription,
-            image: `${SITE_URL}/og-image.jpg`,
+            image: shareImageUrl(locale.company),
             datePublished: page.published,
             dateModified: page.modified,
             inLanguage: locale.lang,

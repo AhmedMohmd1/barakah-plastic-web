@@ -4,7 +4,7 @@ import { useLocale } from '@/i18n/useLocale';
 
 /**
  * Head tags every page shares but that depend on the language: <html lang dir>, the site's
- * name and the link-preview image. Tags that never change stay in index.html, and each page
+ * name, the link-preview image and the web app manifest. Tags that never change stay in index.html, and each page
  * adds its own title, description and canonical.
  */
 const SiteHead = () => {
@@ -22,6 +22,7 @@ const SiteHead = () => {
       <meta property="og:image:alt" content={company.shareImageAlt} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:image" content={image} />
+      <link rel="manifest" href={company.webManifest} />
     </Helmet>
   );
 };

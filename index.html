@@ -29,13 +29,13 @@
     <link rel="preload" as="font" type="font/woff2" href="/fonts/tajawal-arabic-700-v12.woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0f1b3d" />
     <!--
-      Tags that are the same on every page only. The ones that depend on the language (og:image,
-      og:locale, author) are in src/components/SiteHead.tsx, and each page sets its own title, description, canonical, og:url/title/
-      description/type and JSON-LD through react-helmet-async; the build prerenders those into
-      every page's HTML (scripts/prerender.ts). Don't add page-specific tags here: they would
+      Tags that are the same on every page only. The ones that depend on the language
+      (og:image, og:locale, author, the web app manifest) are in src/components/SiteHead.tsx, and
+      each page sets its own title, description, canonical, og:url/title/description/type and
+      JSON-LD through react-helmet-async; the build prerenders those into every page's HTML
+      (scripts/prerender.ts). Don't add page-specific tags here: they would
       duplicate the prerendered ones.
     -->
     <!-- Google Search Console ownership. Keep it: removing it un-verifies the site. -->

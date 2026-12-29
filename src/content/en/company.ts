@@ -19,7 +19,8 @@ export const company: CompanyText = {
   homeTitle: 'Custom Printed Bag Factory in Egypt | El Baraka Plast',
   // Keep under ~155 characters, or search results cut it off.
   homeDescription: `Bag factory in Qalyub, Egypt, since ${FOUNDED_YEAR}. Plastic, soft, non-woven, cellophane and ziplock bags with your logo. Free sample, delivery across Egypt.`,
-  shareImage: '/og-image.jpg?v=2',
-  shareImageAlt: `El Baraka Plast: wholesale plastic bags printed with your logo, made in Qalyub, Egypt, since ${FOUNDED_YEAR}`,
+  shareImage: '/og-image-en.jpg?v=1',
+  shareImageAlt: `El Baraka Plast: wholesale printed bags with your logo, from a bag factory in Qalyub, Egypt, since ${FOUNDED_YEAR}`,
+  webManifest: '/site-en.webmanifest',
   ogLocale: 'en_US',
 };
