@@ -28,14 +28,19 @@ import type { Product } from '@/types/product';
 const ContentPage = () => {
   const locale = useLocale();
   const { t } = locale;
-  const { pathname } = useLocation();
+  const { pathname, hash, key, state } = useLocation();
   const path = basePath(pathname);
   const page = locale.pages.find((p) => p.path === path);
   const [quoteOpen, setQuoteOpen] = useState(false);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [path]);
+    // Changing the language keeps the reader where they are.
+    if ((state as { languageSwitch?: boolean } | null)?.languageSwitch) return;
+    // A link to a section (the header's calculator link) opens there, below the sticky header.
+    const section = hash && document.getElementById(hash.slice(1));
+    if (section) section.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo(0, 0);
+  }, [path, hash, key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!page) {
     return (

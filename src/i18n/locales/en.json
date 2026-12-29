@@ -14,6 +14,7 @@
   "nav": {
     "home": "Home",
     "products": "Products",
+    "calculator": "Bag calculator",
     "factory": "Our factory",
     "howToOrder": "How to order",
     "faq": "FAQ",
@@ -66,6 +67,8 @@
     "customEyebrow": "Custom order",
     "customTitle": "Need a special size or have your own idea?",
     "customText": "We make bags in the size, thickness and colour you choose, and we help you prepare the design. Send us your idea and we will reply with a quote.",
+    "calculatorTitle": "How many bags are in a kilo?",
+    "calculatorText": "Enter the size, thickness and side gusset of a plastic bag to see how many you get per kg before you order.",
     "byBusiness": "Choose by business type"
   },
   "factory": {

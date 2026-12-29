@@ -49,6 +49,11 @@ export const SITE_PAGES = [
 
 export type PagePath = (typeof SITE_PAGES)[number]['path'];
 
+/** The page with the bags-per-kilo calculator, linked from the header and the home page. */
+export const CALCULATOR_PATH = '/guides/bags-per-kilo' satisfies PagePath;
+/** The id of the calculator's section: links from elsewhere open the page there, past the intro. */
+export const CALCULATOR_ID = 'calculator';
+
 /** What a page says about itself in one language. */
 export interface PageText {
   /** Link text in the footer, the home page and related links. */

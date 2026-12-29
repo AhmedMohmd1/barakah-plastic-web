@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, MessageCircle, Phone } from 'lucide-react';
 import { COMPANY_PHONE_TEL, WHATSAPP_URL } from '@/constants/company';
+import { CALCULATOR_ID, CALCULATOR_PATH } from '@/constants/pages';
 import { cn } from '@/lib/utils';
 import RequestQuoteModal from './LazyRequestQuoteModal';
 import LanguageSwitch from './LanguageSwitch';
@@ -8,8 +10,10 @@ import { useLocale } from '@/i18n/useLocale';
 import { useThrottle } from '@/hooks/useDebounce';
 import { useSectionNav } from '@/hooks/useSectionNav';
 
+/** Home page sections, and the calculator, which is a page of its own. */
 const NAV_ITEMS = [
   { label: 'nav.products', id: 'products' },
+  { label: 'nav.calculator', page: CALCULATOR_PATH, id: CALCULATOR_ID },
   { label: 'nav.factory', id: 'factory' },
   { label: 'nav.howToOrder', id: 'how-it-works' },
   { label: 'nav.faq', id: 'faq' },
@@ -25,6 +29,23 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [showQuoteModal, setShowQuoteModal] = useState(false);
   const { goToSection, sectionHref } = useSectionNav();
+  const { pathname } = useLocation();
+
+  const navLink = (item: (typeof NAV_ITEMS)[number], className: string, children: React.ReactNode) => {
+    if ('page' in item) {
+      const to = path(item.page);
+      return (
+        <Link key={item.id} to={`${to}#${item.id}`} onClick={closeMenu} aria-current={pathname === to ? 'page' : undefined} className={className}>
+          {children}
+        </Link>
+      );
+    }
+    return (
+      <a key={item.id} href={sectionHref(item.id)} onClick={onNavClick(item.id)} className={className}>
+        {children}
+      </a>
+    );
+  };
 
   // Plain anchors work on the home page; elsewhere route home first, then scroll.
   const onNavClick = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -84,27 +105,24 @@ const Navbar = () => {
     )}>
       <div className="container-custom">
         <div className="flex h-[4.5rem] md:h-20 items-center justify-between">
-          <div className="flex items-center gap-6 md:gap-12">
+          <div className="flex items-center gap-6 md:gap-12 lg:gap-8 xl:gap-12">
             <a href={path('/')} onClick={onNavClick('top')} className={cn("flex min-h-11 items-center rounded-lg shrink-0", focusRing)}>
               {/* 320px copy of logo.png (keep logo.png for structured data and icons). */}
               <img src="/logo-320.webp" alt={t('common.homeLogoAlt')} width={320} height={138} className="h-10 w-auto md:h-12" />
             </a>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-8">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.id}
-                  href={sectionHref(item.id)}
-                  onClick={onNavClick(item.id)}
-                  className={cn("group inline-flex min-h-11 items-center font-bold text-[0.95rem] text-primary hover:text-secondary-ink transition-colors rounded", focusRing)}
-                >
-                  {/* Underline grows from the reading start (right in Arabic, left in English) on hover/focus. */}
+            <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
+              {/* Underline grows from the reading start (right in Arabic, left in English) on hover/focus. */}
+              {NAV_ITEMS.map((item) =>
+                navLink(
+                  item,
+                  cn("group inline-flex min-h-11 items-center whitespace-nowrap font-bold text-[0.95rem] text-primary hover:text-secondary-ink transition-colors rounded", focusRing),
                   <span className="relative py-1 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-secondary rtl:after:origin-right ltr:after:origin-left after:scale-x-0 after:transition-transform after:duration-300 after:ease-out group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:after:transition-none">
                     {t(item.label)}
-                  </span>
-                </a>
-              ))}
+                  </span>,
+                ),
+              )}
             </nav>
           </div>
 
@@ -153,16 +171,13 @@ const Navbar = () => {
         )}
       >
         <div className="container-custom py-4 flex flex-col space-y-1">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.id}
-              href={sectionHref(item.id)}
-              className={cn("-mx-3 px-3 py-3 text-lg font-bold text-primary rounded-xl hover:bg-primary/5 transition-colors", focusRing)}
-              onClick={onNavClick(item.id)}
-            >
-              {t(item.label)}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) =>
+            navLink(
+              item,
+              cn("-mx-3 px-3 py-3 text-lg font-bold text-primary rounded-xl hover:bg-primary/5 transition-colors", focusRing),
+              t(item.label),
+            ),
+          )}
           <LanguageSwitch
             onSwitch={closeMenu}
             className={cn("-mx-3 px-3 py-3 text-lg font-bold text-primary rounded-xl hover:bg-primary/5 transition-colors", focusRing)}

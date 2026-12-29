@@ -3,6 +3,7 @@ import FaqItem from '@/components/FaqItem';
 import PageLinks from '@/components/PageLinks';
 import { useLocale } from '@/i18n/useLocale';
 import type { Content, ContentTable } from '@/content/types';
+import { CALCULATOR_ID } from '@/constants/pages';
 import BagsPerKiloCalculator from './BagsPerKiloCalculator';
 
 const Table = ({ table }: { table: ContentTable }) => (
@@ -59,7 +60,7 @@ const ContentSections = ({ content }: { content: Content }) => {
     <div className="max-w-3xl space-y-14">
       {/* Keyed by position, so a language switch keeps what is typed in the calculator. */}
       {content.sections.map((section, i) => (
-        <section key={i}>
+        <section key={i} id={section.calculator ? CALCULATOR_ID : undefined}>
           <h2 className="heading-3 mb-5 font-bold text-balance text-foreground">{section.title}</h2>
           <div className="space-y-5">
             {section.paragraphs?.map((text) => (
