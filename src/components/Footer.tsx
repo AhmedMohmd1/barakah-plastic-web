@@ -1,11 +1,12 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowUp, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUp, Clock, Facebook, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { productPath } from "@/utils/productUtils";
 import {
   BUILD_YEAR,
   FOUNDED_YEAR,
   COMPANY_EMAIL,
+  COMPANY_FACEBOOK_URL,
   COMPANY_MAPS_URL,
   COMPANY_PHONE_TEL,
   WHATSAPP_URL,
@@ -63,6 +64,9 @@ const Footer = () => {
               </a>
               <a href={`mailto:${COMPANY_EMAIL}`} className={iconButton} aria-label={t("footer.emailUs")}>
                 <Mail className="h-5 w-5" aria-hidden="true" />
+              </a>
+              <a href={COMPANY_FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className={iconButton} aria-label={t("footer.facebook")}>
+                <Facebook className="h-5 w-5" aria-hidden="true" />
               </a>
             </div>
           </div>
