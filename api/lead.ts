@@ -54,11 +54,17 @@ const json = (status: number, body: Record<string, unknown>) =>
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
   });
 
-const clean = (value: unknown, max: number): string => {
-  if (typeof value !== 'string') return '';
-  const v = value.replace(/\s+/g, ' ').trim();
-  return v.length > max ? `${v.slice(0, max)}…` : v;
-};
+/** A cut value ends with "…" and still fits the limit: order-hub refuses a lead with a longer one. */
+const cut = (v: string, max: number): string => (v.length > max ? `${v.slice(0, max - 1).trimEnd()}…` : v);
+
+const clean = (value: unknown, max: number): string =>
+  typeof value === 'string' ? cut(value.replace(/\s+/g, ' ').trim(), max) : '';
+
+/** The details keep their lines: "- " starts a bullet point and **…** is bold (src/utils/richText.ts). */
+const cleanMultiline = (value: unknown, max: number): string =>
+  typeof value === 'string'
+    ? cut(value.replace(/\r\n?/g, '\n').replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim(), max)
+    : '';
 
 const sendToOrderHub = async (lead: Lead): Promise<boolean> => {
   const endpoint = process.env.ORDER_HUB_ENDPOINT;
@@ -121,7 +127,9 @@ export async function POST(request: Request): Promise<Response> {
     pagePath: cleanPagePath(body.pagePath),
     submittedAt: new Date().toISOString(),
   } as Lead;
-  for (const field of Object.keys(LIMITS) as Field[]) lead[field] = clean(body[field], LIMITS[field]);
+  for (const field of Object.keys(LIMITS) as Field[]) {
+    lead[field] = (field === 'message' ? cleanMultiline : clean)(body[field], LIMITS[field]);
+  }
 
   if (!lead.name || !lead.phone) return json(400, { ok: false, error: 'missing_fields' });
 

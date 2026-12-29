@@ -57,7 +57,13 @@ Content-Type: application/json; charset=utf-8
 ```
 
 Every key is always present. Text is UTF-8 (mostly Arabic), trimmed, with runs
-of whitespace collapsed to one space; a value cut at its limit ends with `…`.
+of whitespace collapsed to one space (`message` keeps its line breaks); a value cut
+at its limit ends with `…`, which counts towards the limit.
+
+`message` can carry formatting, as plain text and never HTML: `**bold**`, lines that
+start with `- ` for bullet points, and `\n`. The site writes it in
+[src/utils/richText.ts](../src/utils/richText.ts) and order-hub reads it in its own
+`src/lib/rich-text.ts`. Treat it as untrusted text and escape it wherever it is shown.
 
 The site is in Arabic and English. Both languages send the same fields; there is no
 separate language field, because `pagePath` shows it.
@@ -66,14 +72,14 @@ separate language field, because `pagePath` shows it.
 |---|---|---|
 | `leadId` | lowercase UUID v4 | Made by the browser per lead and **reused when the visitor retries the same lead** after a failure. Use it to deduplicate. |
 | `source` | `"contact"` \| `"quote"` | `contact` = contact form at the bottom of the home page; `quote` = quote modal. Same values from both languages |
-| `name` | string, 1–80 (+…) | Never empty |
+| `name` | string, 1–80 | Never empty |
 | `phone` | string, 1–30 | Never empty. Usually Egyptian `01xxxxxxxxx`; may be international `+…` |
 | `company` | string ≤ 80, may be `""` | |
 | `email` | string ≤ 100, may be `""` | |
 | `product` | string ≤ 80, may be `""` | Arabic catalog product name, or `أخرى / أكثر من منتج` ("other or several", `PRODUCT_OTHER_OPTION` in `src/constants/products.ts`). Always filled for `quote`. **Always the Arabic name**, also from the English site (`PRODUCT_LEAD_NAMES`), so there is one name per product |
 | `quantity` | string ≤ 40, may be `""` | Free text, e.g. `200 كجم`, `1000 قطعة`; may be in English (`200 kg`) |
 | `size` | string ≤ 60, may be `""` | Size or thickness, free text |
-| `message` | string ≤ 600, may be `""` | Optional in both forms (since 2026-12-20, the contact form no longer requires it) |
+| `message` | string ≤ 600 with its marks, may be `""` | Formatted text, see above. Optional in both forms (since 2026-12-20, the contact form no longer requires it) |
 | `pagePath` | string ≤ 200, may be `""` | Page the form was sent from: `/`, `/products/<slug>`, `/uses/<slug>` or `/guides/<slug>` (leads sent before 2026-12-21 have `/products/<id>`). **It tells the visitor's language**: a path that is `/en` or starts with `/en/` (e.g. `/en/products/cloth-bags`) was sent from the English site, anything else from the Arabic one |
 | `submittedAt` | ISO-8601 UTC | When the website's server received the lead |
 
