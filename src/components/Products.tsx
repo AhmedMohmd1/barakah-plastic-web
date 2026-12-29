@@ -1,16 +1,19 @@
 import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { Calculator } from "lucide-react";
 import RequestQuoteModal from "./LazyRequestQuoteModal";
 import ErrorBoundary from "./ErrorBoundary";
 import SectionHeader from "./SectionHeader";
 import ProductCardLink from "./products/ProductCardLink";
 import PageLinks from "./PageLinks";
+import { CALCULATOR_ID, CALCULATOR_PATH } from "@/constants/pages";
 import { useProductQuote } from "@/hooks/useProductQuote";
 import { useLocale } from "@/i18n/useLocale";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { QUOTE_EVENT, requestQuote } from "@/utils/quote";
 
 const Products = () => {
-  const { t, products, pages } = useLocale();
+  const { t, products, pages, path } = useLocale();
   const ref = useScrollAnimation();
   const { isModalOpen, selectedProduct, openQuoteModal, closeQuoteModal } = useProductQuote();
 
@@ -55,6 +58,20 @@ const Products = () => {
               </div>
             </li>
           </ul>
+
+          {/* The only pointer to the calculator that phones show without opening the menu. */}
+          <div className="scroll-animate mt-12 flex flex-col gap-5 rounded-2xl bg-background p-6 md:flex-row md:items-center md:justify-between md:gap-8 md:p-8">
+            <div className="flex items-start gap-4">
+              <Calculator className="mt-0.5 h-7 w-7 shrink-0 text-secondary" aria-hidden="true" />
+              <div>
+                <h3 className="font-cairo text-xl font-bold text-foreground">{t("products.calculatorTitle")}</h3>
+                <p className="mt-1 leading-relaxed text-muted-foreground">{t("products.calculatorText")}</p>
+              </div>
+            </div>
+            <Link to={`${path(CALCULATOR_PATH)}#${CALCULATOR_ID}`} className="btn-outline shrink-0">
+              {t("nav.calculator")}
+            </Link>
+          </div>
 
           <div className="scroll-animate mt-16">
             <h3 className="font-cairo text-xl font-bold text-foreground">{t("products.byBusiness")}</h3>

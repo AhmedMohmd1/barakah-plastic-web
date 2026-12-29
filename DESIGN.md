@@ -260,6 +260,9 @@ The hero's visual is an auto-advancing slider of the five products (`HeroProduct
 ### Custom-Request Tile
 A Navy Ink tile with 16px corners and 32px padding that fills the sixth grid slot. It has a white-toned eyebrow, a title, a short line of copy and an orange CTA. It is the only navy card on a light band.
 
+### Calculator Row
+Under the product grid, a white 16px-corner panel on the Mist band with a Press Blue calculator icon, a Cairo title, one line of Slate Text and an outline button to the bags-per-kilo calculator. It stacks on phones, where the header links are behind the menu button.
+
 ### Fact Strip
 FactoryProof's facts are set as a definition list: a big Cairo numeral, a bold label under it and a small 70% white note, separated by white hairlines. Real facts only.
 
@@ -275,7 +278,7 @@ On product pages, a Mist panel with 16px corners (20px padding, 24px from sm) un
 - **Layout:** the contact form sits in a Mist panel with 16px corners (24px padding, 40px at md), in two columns from md. The quote dialog is a white 16px-corner dialog, at most 32rem wide, with an eyebrow and a Cairo title; its submit row is sticky at the bottom with a hairline above it, so the action stays in reach on phones. Dialog overlays are Navy Ink at 70%, not black.
 
 ### Navigation
-- **Desktop:** a white sticky bar with the logo at the start, five links (Tajawal 700, about 15px, Navy Ink, hover to Blue Ink), and at the end the language switch and an orange quote CTA. A hairline and `shadow-sm` appear after scroll.
+- **Desktop:** a white sticky bar with the logo at the start, six links (Tajawal 700, about 15px, Navy Ink, hover to Blue Ink; five go to home page sections and «احسب عدد الشنط» ("Bag calculator") opens the calculator page), and at the end the language switch and an orange quote CTA. A hairline and `shadow-sm` appear after scroll.
 - **Mobile:** a menu button opens a white panel under the bar with a 40% navy backdrop, large tappable links (Tajawal 700, 18px, Navy Ink, aligned to the page gutter) with 12px corners, the language switch after them in the same style, a full-width orange CTA, and a row of two outline buttons for WhatsApp and a phone call. Esc closes it, and focus moves into it and returns afterwards.
 - **Language switch (`LanguageSwitch`):** a plain text link in the header's own link style, naming the other language in that language ("English" on Arabic pages, "العربية" on English ones). It is a real link to the same page and keeps what the visitor typed. No flags, no icon-only version.
 - **Bottom dock (mobile):** white at 95% with a backdrop blur, four items (navy at 80%) around a raised 56px orange circle with a white 4px ring. That circle is the quote action.
@@ -285,7 +288,7 @@ On product pages, a Mist panel with 16px corners (20px padding, 24px from sm) un
 Links to use-case pages and guides (`PageLinks`): hairline-divided rows with a Cairo title, one line of Slate Text and a Blue Ink `ForwardArrow` that slides 4px on hover. Three columns from lg under the product grid; one column elsewhere. No cards and no icons.
 
 ### Content Sections
-The long text on product pages, use-case pages and guides (`ContentSections`), at most 48rem wide and aligned to the start side. Section titles are Heading 3 in Cairo 700, and titled points use the orange triangle. Tables have 16px corners, a Hairline border and a Mist caption bar, with bold row headings and Slate Text values; they drop to 14px type on phones so they fit without scrolling. The bags-per-kilo calculator is a Mist panel with standard inputs and a big Cairo numeral as its result.
+The long text on product pages, use-case pages and guides (`ContentSections`), at most 48rem wide and aligned to the start side. Section titles are Heading 3 in Cairo 700, and titled points use the orange triangle. Tables have 16px corners, a Hairline border and a Mist caption bar, with bold row headings and Slate Text values; they drop to 14px type on phones so they fit without scrolling. The bags-per-kilo calculator is a Mist panel that opens with a bold line saying it is for plastic bags only. It has standard inputs in two columns, a line drawing of a gusseted bag at the end side from md (above the inputs on phones, so the inputs stay beside the result), and a big Cairo numeral as its result. The drawing (`GussetBagDiagram`) uses Navy Ink outlines, Press Blue tints and measurement lines, no orange, and is the same way round in both languages.
 
 ### Image Lightbox
 Tapping the zoom button on a product photo opens it full screen on Navy Ink at 90%, with a 44px white close button in the top corner on the end side. Focus moves to the close button and returns to the zoom button; Escape, a tap anywhere or the button closes it, and the page behind does not scroll. Gallery photos carry descriptive alt text from `imageAlts` in `src/content/<lang>/products.ts` (describe the bag, not the client); card images are decorative (`alt=""`) because the card's heading names them.

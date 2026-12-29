@@ -14,6 +14,7 @@
   "nav": {
     "home": "Home",
     "products": "Products",
+    "calculator": "Bag calculator",
     "factory": "Our factory",
     "howToOrder": "How to order",
     "faq": "FAQ",
@@ -66,6 +67,8 @@
     "customEyebrow": "Custom order",
     "customTitle": "Need a special size or have your own idea?",
     "customText": "We make bags in the size, thickness and colour you choose, and we help you prepare the design. Send us your idea and we will reply with a quote.",
+    "calculatorTitle": "How many bags are in a kilo?",
+    "calculatorText": "Enter the size, thickness and side gusset of a plastic bag to see how many you get per kg before you order.",
     "byBusiness": "Choose by business type"
   },
   "factory": {
@@ -241,11 +244,23 @@
   "calculator": {
     "width": "Width (cm)",
     "height": "Length (cm)",
+    "gusset": "Gusset on each side (cm)",
     "microns": "Thickness of one side (microns)",
+    "plasticOnly": "This calculator is for plastic bags only, including soft bags.",
+    "plasticOnlyNote": "Non-woven fabric bags are ordered by the piece.",
+    "names": {
+      "width": "Width",
+      "height": "Length",
+      "gusset": "Gusset"
+    },
+    "cm": "{{value}} cm",
+    "diagramAlt": "Drawing of an open plastic bag showing its side gusset, marked where to measure the width, length and gusset.",
+    "diagramNote": "The gusset is the depth of the fold on one side. If you measured it opened out, divide by 2.",
     "result_one": "bag per kg, approximately",
     "result_other": "bags per kg, approximately",
-    "weight": "Each bag weighs about {{grams}} g, with no side gussets and no attached handle.",
-    "hint": "Enter the size in centimetres and the thickness in microns to see the number of bags per kg."
+    "weight": "Each bag weighs about {{grams}} g, with no attached handle.",
+    "hint": "Enter the size and gusset in centimetres and the thickness in microns to see the number of bags per kg. If the bag has no gusset, enter 0.",
+    "tooDeep": "The gusset on each side can’t be more than half the bag’s width. Check both numbers to see the result."
   },
   "notFound": {
     "eyebrow": "Error 404",

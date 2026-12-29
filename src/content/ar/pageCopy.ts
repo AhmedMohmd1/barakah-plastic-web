@@ -7,7 +7,13 @@
  */
 import type { PagePath } from '@/constants/pages';
 import type { PageContent } from '@/content/types';
+import { bagsPerKilo, bagWeight } from '@/utils/bagWeight';
 import { bagTypesTable, bagsPerKiloTable, cheapestClothBag, clothPriceMonth, clothPriceTable } from './tables';
+
+// The example used in the bags-per-kilo guide: a 30×40 cm bag at 50 microns, with 5 cm side gussets and without.
+const examplePerKilo = bagsPerKilo(30, 40, 50, 5);
+const exampleGrams = Math.round(bagWeight(30, 40, 50, 5));
+const flatPerKilo = bagsPerKilo(30, 40, 50);
 
 export const pageCopy: Record<PagePath, PageContent> = {
   '/uses/pharmacy-bags': {
@@ -261,22 +267,22 @@ export const pageCopy: Record<PagePath, PageContent> = {
   '/guides/bags-per-kilo': {
     title: 'الكيلو كام شنطة؟',
     intro:
-      'عدد الشنط البلاستيك في الكيلو يحدده شيئان: المقاس والسماكة. احسبه هنا قبل أن تطلب، لتعرف كم كيلو يحتاج محلك وكم تكلفك الشنطة الواحدة.',
+      'عدد الشنط البلاستيك في الكيلو تحدده ثلاثة أشياء: المقاس والسماكة والدخلة الجانبية. احسبه هنا قبل أن تطلب، لتعرف كم كيلو يحتاج محلك وكم تكلفك الشنطة الواحدة.',
     productIds: [1, 2],
     sections: [
-      { title: 'احسب عدد الشنط في الكيلو', calculator: true },
-      { title: 'جدول سريع لمقاسات مختلفة', table: bagsPerKiloTable },
+      { title: 'احسب عدد الشنط البلاستيك في الكيلو', calculator: true },
+      { title: 'جدول سريع لشنط بدون دخلة جانبية', table: bagsPerKiloTable },
       {
         title: 'طريقة الحساب',
         paragraphs: [
-          'وزن الشنطة بالجرام = العرض × الطول × 2 (وجهان) × السماكة بالميكرون × 0.92 ÷ 10000. الرقم 0.92 هو كثافة البلاستيك المستخدم في الشنط تقريبًا. بعدها اقسم 1000 على وزن الشنطة لتحصل على العدد في الكيلو.',
-          `مثال: شنطة 30\u200E×\u200E40 سم بسماكة 50 ميكرون تزن نحو 11 جرامًا، أي نحو 91 شنطة في الكيلو.`,
+          'وزن الشنطة بالجرام = (العرض + 2 × الدخلة من كل جانب) × الطول × 2 (وجهان) × السماكة بالميكرون × 0.92 ÷ 10000. الرقم 0.92 هو كثافة البلاستيك المستخدم في الشنط تقريبًا. بعدها اقسم 1000 على وزن الشنطة لتحصل على العدد في الكيلو.',
+          `مثال: شنطة 30\u200E×\u200E40 سم بسماكة 50 ميكرون ودخلة 5 سم من كل جانب تزن نحو ${exampleGrams} جرامًا، أي نحو ${examplePerKilo} شنطة في الكيلو. نفس الشنطة بدون دخلة: نحو ${flatPerKilo} شنطة.`,
         ],
       },
       {
         title: 'لماذا يختلف العدد الفعلي؟',
         points: [
-          { title: 'الدخلة الجانبية', text: 'الشنطة التي تتسع من الجانبين تستهلك خامة أكثر، فيقل العدد.' },
+          { title: 'طريقة قياس الدخلة', text: 'الحاسبة تطلب عمق الطيّة من جانب واحد. لو كتبت عرض الدخلة وهي مفتوحة، يظهر العدد أقل من الحقيقي.' },
           { title: 'اليد', text: 'اليد المركّبة تزيد الوزن، واليد المقصوصة تقلله قليلًا.' },
           { title: 'طريقة ذكر السماكة', text: 'اسأل المورّد: هل السماكة للوجه الواحد أم للوجهين معًا؟ الفرق يضاعف العدد أو ينصّفه.' },
         ],
@@ -291,7 +297,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
     faqs: [
       {
         question: 'كم شنطة في 50 كيلو؟',
-        answer: 'اضرب عدد الشنط في الكيلو في 50. شنطة 30×40 سم بسماكة 50 ميكرون: نحو 91 شنطة في الكيلو، أي نحو 4500 شنطة في 50 كيلو.',
+        answer: 'اضرب عدد الشنط في الكيلو في 50. شنطة 30×40 سم بسماكة 50 ميكرون وبدون دخلة جانبية: نحو 91 شنطة في الكيلو، أي نحو 4500 شنطة في 50 كيلو.',
       },
       {
         question: 'هل الشنطة الأسمك أفضل دائمًا؟',
