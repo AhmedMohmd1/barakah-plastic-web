@@ -2,7 +2,7 @@
 
 > مصنع في قليوب، مصر، منذ 2011، يصنع ويطبع الشنط والأكياس بالجملة بشعار العميل: شنط بلاستيك مطبوعة، شنط سوفت لمحلات الملابس، شنط قماش، أكياس سلوفان بشريط لاصق، وأكياس زيبلوك. البيع بالجملة فقط عبر طلب عرض سعر، مع توصيل لكل محافظات مصر.
 >
-> El Baraka Plast (also written Al Baraka Plast) is a bag factory in Qalyub, Egypt (since 2011) that makes and prints custom-logo bags for wholesale: printed plastic bags, soft bags for clothing stores, non-woven fabric bags, cellophane bags with adhesive tape, and ziplock bags. Orders are by quote request only, with delivery to every governorate in Egypt.
+> El Baraka Plast (also written Al Baraka Plast) is a bag factory in Qalyub, Egypt (since 2011) that makes bags and prints them with the customer's logo: printed plastic bags, soft bags for clothing stores, non-woven fabric bags, cellophane bags with adhesive tape, and ziplock bags. Wholesale only, by quote request, with delivery to every governorate in Egypt.
 
 ## الشروط (Terms)
 
@@ -35,7 +35,7 @@
 
 ## English
 
-The whole site is also in English, under /en with the same addresses.
+The whole site is also in English. Add /en before the page path, for example /en/products/soft-bags.
 
 - [Custom printed bag factory in Qalyub, Egypt](https://elbarakaplast.com/en): the English home page, with all products, how to order and common questions.
 
@@ -43,9 +43,9 @@ The whole site is also in English, under /en with the same addresses.
 
 - [Printed plastic bags](https://elbarakaplast.com/en/products/printed-plastic-bags): strong plastic bags with your logo on one or both sides.
 - [Soft bags for clothing stores](https://elbarakaplast.com/en/products/soft-bags): smooth bags with an elegant look for clothing stores.
-- [Non-woven fabric bags](https://elbarakaplast.com/en/products/cloth-bags): die-cut handle, washable and reusable, carry 10 to 15 kg, 15 sizes from 16×23 to 50×60 cm, with the full price list.
+- [Non-woven fabric bags](https://elbarakaplast.com/en/products/cloth-bags): die-cut handle, washable and reusable, load capacity 10 to 15 kg, 15 sizes from 16×23 to 50×60 cm, with the full price list.
 - [Cellophane bags with adhesive tape](https://elbarakaplast.com/en/products/cellophane-bags): clear bags for packing clothes, gifts and small products.
-- [Ziplock bags](https://elbarakaplast.com/en/products/ziplock-bags): bags with a zip for food, clothes and products.
+- [Ziplock bags](https://elbarakaplast.com/en/products/ziplock-bags): bags with a zip for food, clothes and other products.
 
 ### English pages by business type
 
@@ -63,8 +63,10 @@ The whole site is also in English, under /en with the same addresses.
 
 - Minimum order: 50 kg for plastic bags (soft bags included), 100 pieces for non-woven fabric bags, 100 kg for cellophane bags, 100 pieces for ziplock bags.
 - Lead time: 7 to 10 days for most products, after design approval and the deposit.
-- Printing: one or more colours, one or both sides, included in the quote. Free sample before production.
-- Payment: 50% deposit, balance on delivery (cash, InstaPay or Vodafone Cash). Delivery to every governorate in Egypt, paid by the customer.
+- Printing: one or more colours, on one or both sides, included in the quote. We adjust the customer's design or make one from scratch.
+- Samples: a free sample before production.
+- Payment: 50% deposit, the rest on delivery (cash, InstaPay or Vodafone Cash).
+- Delivery: to every governorate in Egypt. The customer pays, and the cost depends on the governorate.
 - Non-woven bag prices: EGP 7.85 (16×23 cm) to EGP 16.50 (50×60 cm) per piece, one colour on one side, December 2026.
 
 ### Contact in English
