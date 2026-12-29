@@ -3,7 +3,8 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import SiteHead from "@/components/SiteHead";
 import LocaleProvider from "@/i18n/LocaleProvider";
-import { hasEnglish, langFromPath } from "@/i18n/config";
+import { loadCopy } from "@/content/copy";
+import { langFromPath } from "@/i18n/config";
 import Index from "./pages/Index";
 import { lazy, Suspense, useEffect } from "react";
 import { toast } from "sonner";
@@ -11,8 +12,13 @@ import { preloadCriticalResources } from "@/utils/preloader";
 import { trackWhatsAppClicks } from "@/utils/analytics";
 
 // Index is the landing page and stays in the main bundle; the other routes load on demand.
-const ProductDetails = lazy(() => import("./pages/ProductDetails"));
-const ContentPage = lazy(() => import("./pages/ContentPage"));
+// Product, use-case and guide pages fetch their long copy at the same time as their code.
+const withCopy = <T,>(load: () => Promise<T>) => () => {
+  if (typeof window !== "undefined") loadCopy(window.location.pathname).catch(() => undefined); // the page reports it
+  return load();
+};
+const ProductDetails = lazy(withCopy(() => import("./pages/ProductDetails")));
+const ContentPage = lazy(withCopy(() => import("./pages/ContentPage")));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const pageFallback = <div className="min-h-screen bg-background" />;
@@ -28,7 +34,7 @@ const routesUnder = (prefix: "" | "/en") => [
   <Route key={`${prefix}/uses`} path={`${prefix}/uses/:slug`} element={<Suspense fallback={pageFallback}><ContentPage /></Suspense>} />,
   <Route key={`${prefix}/guides`} path={`${prefix}/guides/:slug`} element={<Suspense fallback={pageFallback}><ContentPage /></Suspense>} />,
   <Route key={`${prefix}/*`} path={`${prefix}/*`} element={<Suspense fallback={pageFallback}><NotFound /></Suspense>} />,
-].filter((route) => !prefix || hasEnglish(route.props.path.slice(prefix.length)));
+];
 
 const App = () => {
   const lang = langFromPath(useLocation().pathname);

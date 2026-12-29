@@ -1,19 +1,15 @@
 /**
  * Body copy of the use-case pages and guides, keyed by path (see src/constants/pages.ts).
+ * Only the page itself loads it (src/content/copy.ts). src/content/en/pageCopy.ts says the same
+ * in English: change them together.
  * Order terms (minimums, lead time, deposit, free sample) restate ORDER_TERMS and the FAQ:
  * change them together. Never add a price, size or claim the owner hasn't confirmed.
  */
-import { bagTypesTable, bagsPerKiloTable, clothPriceTable } from './tables';
-import type { Content } from './types';
+import type { PagePath } from '@/constants/pages';
+import type { PageContent } from '@/content/types';
+import { bagTypesTable, bagsPerKiloTable, cheapestClothBag, clothPriceMonth, clothPriceTable } from './tables';
 
-export interface PageContent extends Content {
-  title: string;
-  intro: string;
-  /** Products shown as cards, most relevant first. */
-  productIds: number[];
-}
-
-export const PAGE_CONTENT: Record<string, PageContent> = {
+export const pageCopy: Record<PagePath, PageContent> = {
   '/uses/pharmacy-bags': {
     title: 'شنط صيدليات مطبوعة باسم صيدليتك',
     intro:
@@ -352,7 +348,7 @@ export const PAGE_CONTENT: Record<string, PageContent> = {
       },
       {
         question: 'أي نوع أرخص؟',
-        answer: 'البلاستيك والسوفت يُحسبان بالكيلو، والقماش بالقطعة ويبدأ من 7.85 جنيه للمقاس 16×23 سم حسب قائمة ديسمبر 2026. أرسل المقاس والكمية ونحسب لك تكلفة كل نوع.',
+        answer: `البلاستيك والسوفت يُحسبان بالكيلو، والقماش بالقطعة ويبدأ من ${cheapestClothBag} حسب قائمة ${clothPriceMonth}. أرسل المقاس والكمية ونحسب لك تكلفة كل نوع.`,
       },
     ],
     related: ['/uses/clothing-store-bags', '/guides/printed-bags-prices'],

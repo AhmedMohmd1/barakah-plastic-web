@@ -8,7 +8,7 @@ import { writeFileSync } from "fs";
 import { resolve } from "path";
 import { SITE_PAGES } from "../src/constants/pages";
 import { PRODUCTS } from "../src/constants/products";
-import { LANGS, hasEnglish, localizePath } from "../src/i18n/config";
+import { LANGS, localizePath } from "../src/i18n/config";
 
 const BASE_URL = "https://elbarakaplast.com";
 
@@ -38,11 +38,9 @@ const arabicPages: { path: string; images: string[] }[] = [
   })),
   ...SITE_PAGES.map((p) => ({ path: p.path, images: "image" in p ? [p.image] : [] })),
 ];
-// Each page in every language it has.
+// Each page in every language.
 const pages = LANGS.flatMap((lang) =>
-  arabicPages
-    .filter((page) => lang === "ar" || hasEnglish(page.path))
-    .map((page) => ({ ...page, path: localizePath(page.path, lang) })),
+  arabicPages.map((page) => ({ ...page, path: localizePath(page.path, lang) })),
 );
 
 const lastmod = lastModified();

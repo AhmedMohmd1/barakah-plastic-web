@@ -6,7 +6,10 @@
     "skipToContent": "Skip to content",
     "homeLogoAlt": "El Baraka Plast home page",
     "imageUnavailable": "Image not available",
-    "notifications": "Notifications"
+    "notifications": "Notifications",
+    "breadcrumb": "Breadcrumb",
+    "askOnWhatsapp": "Ask on WhatsApp",
+    "sizeCm": "{{width}}×{{height}} cm"
   },
   "nav": {
     "home": "Home",
@@ -67,7 +70,7 @@
   "factory": {
     "eyebrow": "Our factory",
     "title": "Deal with the factory directly, not a middleman",
-    "intro": "You don't need a different supplier for each type of bag. We make and print all five types in our own factory, so you get the same quality in every order, wholesale prices from the source, and one contact person who follows your order until it is delivered.",
+    "intro": "You don’t need a different supplier for each type of bag. We make and print all five types in our own factory, so you get the same quality in every order, wholesale prices from the source, and one contact person who follows your order until it is delivered.",
     "sinceLabel": "In business since",
     "sinceNote_one": "{{count}} year of making and printing bags in Qalyub",
     "sinceNote_other": "{{count}} years of making and printing bags in Qalyub",
@@ -122,7 +125,7 @@
   "faq": {
     "eyebrow": "Before you order",
     "title": "Common questions about bag printing and wholesale orders",
-    "intro": "Can't find your answer? Ask us on WhatsApp.",
+    "intro": "Can’t find your answer? Ask us on WhatsApp.",
     "askOnWhatsapp": "Ask us on WhatsApp",
     "guidesTitle": "Guides to read before you order"
   },
@@ -192,6 +195,56 @@
     "quantity": "Quantity",
     "size": "Size/thickness",
     "details": "Details"
+  },
+  "product": {
+    "eyebrow": "From El Baraka Plast",
+    "specs": "Specifications",
+    "quoteThis": "Get a quote for this product",
+    "whatsappText": "Hello, I would like a quote for: {{name}}",
+    "trust": [
+      "Your logo printed in our factory",
+      "Size and thickness made to order",
+      "Delivery to every governorate"
+    ],
+    "relatedEyebrow": "Other products",
+    "relatedTitle": "From the same factory",
+    "notFoundTitle": "Product not found",
+    "notFoundText": "The link to this product may have changed. Browse our products, or message us on WhatsApp and we will send you the details.",
+    "facts": {
+      "title": "Order information",
+      "minimum": "Minimum order",
+      "leadTime": "Lead time",
+      "payment": "Payment",
+      "delivery": "Delivery",
+      "design": "Design"
+    }
+  },
+  "gallery": {
+    "photo": "{{name}}: photo {{number}}",
+    "enlarged": "{{name}}: enlarged photo",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "zoom": "Enlarge photo",
+    "show": "Show photo {{number}}",
+    "close": "Close photo"
+  },
+  "page": {
+    "useEyebrow": "By business type",
+    "guideEyebrow": "Buying guide",
+    "whatsappText": "Hello, I have a question about: {{page}}",
+    "productsEyebrow": "Products",
+    "productsTitle": "Choose a type and get a quote",
+    "faqTitle": "Common questions",
+    "relatedTitle": "Read next"
+  },
+  "calculator": {
+    "width": "Width (cm)",
+    "height": "Length (cm)",
+    "microns": "Thickness of one side (microns)",
+    "result_one": "bag per kg, approximately",
+    "result_other": "bags per kg, approximately",
+    "weight": "Each bag weighs about {{grams}} g, with no side gussets and no attached handle.",
+    "hint": "Enter the size in centimetres and the thickness in microns to see the number."
   },
   "notFound": {
     "eyebrow": "Error 404",

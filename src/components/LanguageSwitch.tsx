@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { basePath, hasEnglish, localizePath, rememberLang, type Lang } from '@/i18n/config';
+import { basePath, localizePath, rememberLang, type Lang } from '@/i18n/config';
+import { loadCopy } from '@/content/copy';
 import { holdPlace } from '@/i18n/keepPlace';
 import { loadLocale } from '@/i18n/locale';
 import { useLocale } from '@/i18n/useLocale';
@@ -23,8 +24,7 @@ const LanguageSwitch = ({ className, onSwitch }: { className?: string; onSwitch?
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  const base = basePath(pathname);
-  const page = localizePath(target === 'en' && !hasEnglish(base) ? '/' : base, target);
+  const page = localizePath(basePath(pathname), target);
   const href = mounted ? `${page}${search}${hash}` : page;
 
   const onClick = async (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -32,7 +32,7 @@ const LanguageSwitch = ({ className, onSwitch }: { className?: string; onSwitch?
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     try {
-      await loadLocale(target);
+      await Promise.all([loadLocale(target), loadCopy(page)]);
     } catch {
       window.location.assign(href); // offline or a stale page after a deploy: let the browser load it
       return;

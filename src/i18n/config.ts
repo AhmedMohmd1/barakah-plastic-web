@@ -17,18 +17,11 @@ export const basePath = (pathname: string): string =>
   pathname.replace(/^\/en(?=\/|$)/, '').replace(/\/+$/, '') || '/';
 
 /**
- * Pages that have English copy so far. Phase 1 covers the home page; the product pages follow
- * in phase 2 and the /uses and /guides pages in phase 3. Until then English links to them open
- * the Arabic page. Delete this and its two uses below once every page is translated.
- */
-export const hasEnglish = (path: string): boolean => !/^\/(products|uses|guides)\//.test(path);
-
-/**
  * The address of a page in a language. `path` is the Arabic (unprefixed) path and may carry a
  * ?query or #section: localizePath('/#products', 'en') -> '/en#products'.
  */
 export const localizePath = (path: string, lang: Lang): string => {
-  if (lang === DEFAULT_LANG || !hasEnglish(path)) return path;
+  if (lang === DEFAULT_LANG) return path;
   return `/${lang}${path.replace(/^\/(?=$|[?#])/, '')}`;
 };
 
