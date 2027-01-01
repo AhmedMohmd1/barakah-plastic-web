@@ -2,7 +2,7 @@
  * The long section under the specs on each product page, keyed by product slug.
  * Only the product pages load it (src/content/copy.ts). src/content/en/productCopy.ts says the
  * same in English: change them together. Same rule as pageCopy.ts:
- * only facts the owner has confirmed, and order terms that match ORDER_TERMS and the FAQ.
+ * only facts the owner has confirmed, and order terms that match the order terms and FAQ edited in Order Hub.
  */
 import { minimumsIn } from '@/content/minimums';
 import type { WrittenProductSlug } from '@/constants/products';

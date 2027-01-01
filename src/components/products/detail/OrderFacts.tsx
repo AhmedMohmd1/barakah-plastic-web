@@ -8,7 +8,7 @@ interface OrderFactsProps {
 
 /**
  * What a buyer asks before ordering, answered on every product page.
- * Values come from the owner's FAQ answers (ORDER_TERMS); never add numbers here.
+ * Values come from the owner's FAQ answers (orderTerms, edited in Order Hub); never add numbers here.
  */
 const OrderFacts: React.FC<OrderFactsProps> = ({ minOrder }) => {
   const { t, company } = useLocale();

@@ -15,7 +15,7 @@ export const getProductById = (products: Product[], id: number): Product | undef
 };
 
 /**
- * The 160px gallery thumbnail of a product photo (written by scripts/pull-content.ts for uploaded photos, by scripts/make-thumbs.py for the others):
+ * The 160px gallery thumbnail of a product photo (written by scripts/pull-content.ts when it is missing):
  * /images/foo.webp -> /images/thumbs/foo.webp
  */
 export const thumbPath = (src: string) =>

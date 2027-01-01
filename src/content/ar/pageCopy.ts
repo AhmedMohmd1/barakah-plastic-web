@@ -2,7 +2,7 @@
  * Body copy of the use-case pages and guides, keyed by path (see src/constants/pages.ts).
  * Only the page itself loads it (src/content/copy.ts). src/content/en/pageCopy.ts says the same
  * in English: change them together.
- * Order terms (minimums, lead time, deposit, free sample) restate ORDER_TERMS and the FAQ:
+ * Order terms (minimums, lead time, deposit, free sample) restate the order terms and FAQ edited in Order Hub:
  * change them together. Never add a price, size or claim the owner hasn't confirmed.
  */
 import { minimumsIn } from '@/content/minimums';
