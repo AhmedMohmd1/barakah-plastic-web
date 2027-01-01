@@ -5,7 +5,7 @@ import LazyImage from '@/components/ui/lazy-image';
 import { PRODUCT_IMAGE_FALLBACK } from '@/constants/products';
 import { useLocale } from '@/i18n/useLocale';
 import type { Product } from '@/types/product';
-import { cardSrcSet, productPath } from '@/utils/productUtils';
+import { cardImage, productPath } from '@/utils/productUtils';
 
 interface ProductCardLinkProps {
   product: Product;
@@ -30,8 +30,7 @@ const ProductCardLink = ({ product, surface = 'muted' }: ProductCardLinkProps) =
   >
     <div className={`overflow-hidden rounded-2xl aspect-[4/3] ${surface === 'muted' ? 'bg-white' : 'bg-muted'}`}>
       <LazyImage
-        src={`/images/slides/product-${product.id}-800.webp`}
-        srcSet={cardSrcSet(product.id)}
+        {...cardImage(product)}
         sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
         width={800}
         height={600}

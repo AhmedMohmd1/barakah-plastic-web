@@ -4,8 +4,11 @@
  * don't run JavaScript still see the right tags. Every fact comes from the constants.
  */
 import {
+  COMPANY_CLOSES,
   COMPANY_EMAIL,
   COMPANY_MAPS_URL,
+  COMPANY_OPENS,
+  COMPANY_PHONE_INTL,
   COMPANY_PROFILES,
   FOUNDED_YEAR,
   SITE_URL,
@@ -23,7 +26,7 @@ import { productPath } from '@/utils/productUtils';
 /** What useLocale() returns: the language's data and its interface text. */
 type PageLocale = Locale & { t: TFunction };
 
-const PHONE_INTL = '+20-100-992-3040';
+const PHONE_INTL = COMPANY_PHONE_INTL.replace(/ /g, '-');
 const ORG_ID = `${SITE_URL}/#organization`;
 
 /** Cut to at most `max` characters on a word boundary (search engines truncate around 155–160). */
@@ -76,14 +79,18 @@ const organization = ({ company }: Locale) => ({
   sameAs: COMPANY_PROFILES,
   areaServed: { '@type': 'Country', name: company.country },
   knowsLanguage: ['ar', 'en'],
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-      opens: '08:00',
-      closes: '17:00',
-    },
-  ],
+  ...(COMPANY_OPENS && COMPANY_CLOSES
+    ? {
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+            opens: COMPANY_OPENS,
+            closes: COMPANY_CLOSES,
+          },
+        ],
+      }
+    : {}),
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: PHONE_INTL,
@@ -164,7 +171,7 @@ export const productJsonLd = (locale: PageLocale, product: Product, faqs: Conten
               '@type': 'Product',
               name: product.name,
               description: product.description,
-              image: product.images.map((src) => `${SITE_URL}${src}`),
+              image: product.images.map((src) => new URL(src, SITE_URL).href),
               url,
               brand: { '@type': 'Brand', name: locale.company.name },
               manufacturer: { '@id': ORG_ID },

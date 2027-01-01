@@ -76,7 +76,7 @@ separate language field, because `pagePath` shows it.
 | `phone` | string, 1–30 | Never empty. Usually Egyptian `01xxxxxxxxx`; may be international `+…` |
 | `company` | string ≤ 80, may be `""` | |
 | `email` | string ≤ 100, may be `""` | |
-| `product` | string ≤ 80, may be `""` | Arabic catalog product name, or `أخرى / أكثر من منتج` ("other or several", `PRODUCT_OTHER_OPTION` in `src/constants/products.ts`). Always filled for `quote`. **Always the Arabic name**, also from the English site (`PRODUCT_LEAD_NAMES`), so there is one name per product |
+| `product` | string ≤ 80, may be `""` | Arabic catalog product name, or `أخرى / أكثر من منتج` ("other or several", `PRODUCT_OTHER_OPTION` in `src/constants/products.ts`). Always filled for `quote`. **Always the Arabic name**, also from the English site (`leadName` in `PRODUCTS`), so there is one name per product |
 | `quantity` | string ≤ 40, may be `""` | Free text, e.g. `200 كجم`, `1000 قطعة`; may be in English (`200 kg`) |
 | `size` | string ≤ 60, may be `""` | Size or thickness, free text |
 | `message` | string ≤ 600 with its marks, may be `""` | Formatted text, see above. Optional in both forms (since 2026-12-20, the contact form no longer requires it) |

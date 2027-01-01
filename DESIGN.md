@@ -267,7 +267,7 @@ Under the product grid, a white 16px-corner panel on the Mist band with a Press 
 FactoryProof's facts are set as a definition list: a big Cairo numeral, a bold label under it and a small 70% white note, separated by white hairlines. Real facts only.
 
 ### Order Facts
-On product pages, a Mist panel with 16px corners (20px padding, 24px from sm) under an `h2` "معلومات الطلب" with the orange triangle. It is a definition list of five rows (أقل كمية, مدة التنفيذ, الدفع, التوصيل, التصميم) separated by 10% navy hairlines: the label in Slate Text at regular weight, the value in bold Navy Ink. The spec list under it uses the same label/value emphasis. Values come only from `ORDER_TERMS` and each product's `minOrder` (every product has one now; "حسب المنتج، اسألنا" is the fallback for a new product without one).
+On product pages, a Mist panel with 16px corners (20px padding, 24px from sm) under an `h2` "معلومات الطلب" with the orange triangle. It is a definition list of five rows (أقل كمية, مدة التنفيذ, الدفع, التوصيل, التصميم) separated by 10% navy hairlines: the label in Slate Text at regular weight, the value in bold Navy Ink. The spec list under it uses the same label/value emphasis. Values come only from the order terms edited in Order Hub and each product's `minOrder` (every product has one now; "حسب المنتج، اسألنا" is the fallback for a new product without one).
 
 ### Inputs / Fields
 - **Style:** white fill, 1px Field Stroke, 14px corners, 44px tall, with 14px Tajawal text. Labels sit above the field in Label style; required fields end with `*`.

@@ -1,12 +1,7 @@
 import { createInstance, type i18n as I18n } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { SITE_PAGES, type PagePath, type PageText, type SitePage } from '@/constants/pages';
-import {
-  PRODUCTS,
-  PRODUCT_LEAD_NAMES,
-  type ProductImage,
-  type ProductSlug,
-} from '@/constants/products';
+import { PRODUCTS } from '@/constants/products';
 import type { CompanyText, FaqEntry } from '@/content/types';
 import type { Product, ProductText } from '@/types/product';
 import { dirOf, localizePath, type Lang } from './config';
@@ -29,8 +24,8 @@ export interface LocaleData {
   company: CompanyText;
   faqs: FaqEntry[];
   pages: Record<PagePath, PageText>;
-  products: Record<ProductSlug, ProductText>;
-  imageAlts: Record<ProductImage, string>;
+  products: Record<string, ProductText>;
+  imageAlts: Record<string, string>;
 }
 
 /** One loaded language, ready for components (through useLocale) and for src/utils/seo.ts. */
@@ -70,7 +65,7 @@ const build = (lang: Lang, data: LocaleData): LoadedLocale => {
       dir: dirOf(lang),
       company: data.company,
       faqs: data.faqs,
-      products: PRODUCTS.map((p) => ({ ...p, ...data.products[p.slug], leadName: PRODUCT_LEAD_NAMES[p.slug] })),
+      products: PRODUCTS.map((p) => ({ ...p, ...data.products[p.slug] })),
       pages: SITE_PAGES.map((p) => ({ ...p, ...data.pages[p.path] })),
       imageAlts: data.imageAlts,
       path: (path) => localizePath(path, lang),

@@ -20,8 +20,8 @@ import { getProductById, getProductImages, getProductSpecs } from '@/utils/produ
 
 interface ProductDetailContentProps {
   productId: number;
-  /** The long section under the specs. */
-  content: Content;
+  /** The long section under the specs; a product added in Order Hub has none. */
+  content?: Content;
 }
 
 const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId, content }) => {
@@ -108,9 +108,11 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId, 
         </div>
       </div>
 
-      <div className="mt-20 border-t border-border pt-16">
-        <ContentSections content={content} />
-      </div>
+      {content && (
+        <div className="mt-20 border-t border-border pt-16">
+          <ContentSections content={content} />
+        </div>
+      )}
 
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="mt-24 border-t border-border pt-16">

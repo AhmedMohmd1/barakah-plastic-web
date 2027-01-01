@@ -3,10 +3,13 @@
  * what src/content/ar/pageCopy.ts says: change them together. Never add a price, size or claim
  * the owner hasn't confirmed.
  */
+import { minimumsIn } from '@/content/minimums';
 import type { PagePath } from '@/constants/pages';
 import type { PageContent } from '@/content/types';
 import { bagsPerKilo, bagWeight } from '@/utils/bagWeight';
 import { bagTypesTable, bagsPerKiloTable, cheapestClothBag, clothPriceMonth, clothPriceTable } from './tables';
+
+const { min, minOfBoth, fewestPieces } = minimumsIn('en');
 
 // The example used in the bags-per-kilo guide: a 30×40 cm bag at 50 microns, with 5 cm side gussets and without.
 const examplePerKilo = bagsPerKilo(30, 40, 50, 5);
@@ -17,7 +20,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
   '/uses/pharmacy-bags': {
     title: 'Pharmacy bags printed with your pharmacy name',
     intro:
-      'We make pharmacy bags in our factory in Qalyub and print your pharmacy name, logo and delivery phone number on them. Orders start from 50 kg, and we make you a free sample before we produce the order.',
+      `We make pharmacy bags in our factory in Qalyub and print your pharmacy name, logo and delivery phone number on them. Orders start from ${min('printed-plastic-bags')}, and we make you a free sample before we produce the order.`,
     productIds: [1, 3, 5],
     sections: [
       {
@@ -37,15 +40,15 @@ export const pageCopy: Record<PagePath, PageContent> = {
         points: [
           {
             title: 'Plastic bag with a die-cut handle',
-            text: 'The practical choice for everyday sales and delivery. Available in virgin or blended material, with a minimum order of 50 kg.',
+            text: `The practical choice for everyday sales and delivery. Available in virgin or blended material, with a minimum order of ${min('printed-plastic-bags')}.`,
           },
           {
             title: 'Non-woven fabric bag',
-            text: 'Suits cosmetics and gifts, because customers use it more than once. From 100 pieces.',
+            text: `Suits cosmetics and gifts, because customers use it more than once. From ${min('cloth-bags')}.`,
           },
           {
             title: 'Ziplock bags',
-            text: 'Open and close many times, and suit small products and accessories. From 100 pieces.',
+            text: `Open and close many times, and suit small products and accessories. From ${min('ziplock-bags')}.`,
           },
         ],
       },
@@ -66,7 +69,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
     faqs: [
       {
         question: 'What is the minimum order for printed pharmacy bags?',
-        answer: '50 kg for plastic bags. The number of bags per kg depends on the size and thickness. You can work it out on our page “How many bags are in a kilo?”.',
+        answer: `${min('printed-plastic-bags')} for plastic bags. The number of bags per kg depends on the size and thickness. You can work it out on our page “How many bags are in a kilo?”.`,
       },
       {
         question: 'I have more than one branch. Can you print the phone numbers of all my branches?',
@@ -95,19 +98,19 @@ export const pageCopy: Record<PagePath, PageContent> = {
         points: [
           {
             title: 'Soft bags for everyday sales',
-            text: 'Smooth and elegant, with an attached handle or one made of the same material. The first choice for clothing and shoe shops, from 50 kg.',
+            text: `Smooth and elegant, with an attached handle or one made of the same material. The first choice for clothing and shoe shops, from ${min('soft-bags')}.`,
           },
           {
             title: 'Cellophane bags with adhesive tape for folded items',
-            text: 'Fully clear, so customers see the colour of the shirt without opening the bag, and the adhesive tape closes it firmly. From 100 kg.',
+            text: `Fully clear, so customers see the colour of the shirt without opening the bag, and the adhesive tape closes it firmly. From ${min('cellophane-bags')}.`,
           },
           {
             title: 'Ziplock bags that open and close again',
-            text: 'For items that customers look at and then put back on the shelf. The zip closes every time, with no adhesive tape. From 100 pieces.',
+            text: `For items that customers look at and then put back on the shelf. The zip closes every time, with no adhesive tape. From ${min('ziplock-bags')}.`,
           },
           {
             title: 'Non-woven bags for higher-value purchases',
-            text: 'Customers use them after the purchase, so your shop name stays with them. 15 sizes up to 50×60 cm, from 100 pieces.',
+            text: `Customers use them after the purchase, so your shop name stays with them. 15 sizes up to 50×60 cm, from ${min('cloth-bags')}.`,
           },
         ],
       },
@@ -151,7 +154,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
   '/uses/online-store-packaging': {
     title: 'Packaging bags for online stores, with your logo',
     intro:
-      'Online customers never see your shop. They see the bag that arrives. We print your logo on ziplock, cellophane and carrier bags, and some types start from only 100 pieces.',
+      `Online customers never see your shop. They see the bag that arrives. We print your logo on ziplock, cellophane and carrier bags, and some types start from only ${fewestPieces()}.`,
     productIds: [5, 4, 3, 2],
     sections: [
       {
@@ -166,7 +169,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
       {
         title: 'Start with a quantity that matches your sales',
         paragraphs: [
-          'If you are just starting, ziplock and non-woven bags are the easiest: the minimum order is 100 pieces for each. As your orders grow, bags priced by weight become a good option: soft bags from 50 kg and cellophane bags from 100 kg.',
+          `If you are just starting, ziplock and non-woven bags are the easiest: the minimum order is ${minOfBoth('cloth-bags', 'ziplock-bags')} for each. As your orders grow, bags priced by weight become a good option: soft bags from ${min('soft-bags')} and cellophane bags from ${min('cellophane-bags')}.`,
           'Work out what you need for two or three months, and add the lead time: 7 to 10 days for most products after you approve the design and pay the deposit. That way you don’t run out of packaging while orders are waiting.',
         ],
       },
@@ -188,7 +191,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
     faqs: [
       {
         question: 'Can I order only 100 bags?',
-        answer: 'Yes, for ziplock and non-woven bags: the minimum order is 100 pieces. Soft bags start from 50 kg, and cellophane bags from 100 kg.',
+        answer: `Yes, for ziplock and non-woven bags: the minimum order is ${minOfBoth('cloth-bags', 'ziplock-bags')}. Soft bags start from ${min('soft-bags')}, and cellophane bags from ${min('cellophane-bags')}.`,
       },
       {
         question: 'Which is better for clothes: cellophane or ziplock?',
@@ -255,7 +258,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
       { question: 'Does the price include printing?', answer: 'Yes. Our quote covers the bags and the printing of your logo.' },
       {
         question: 'What is the smallest quantity you can print?',
-        answer: '50 kg for plastic and soft bags, 100 pieces for non-woven and ziplock bags, and 100 kg for cellophane bags.',
+        answer: `${minOfBoth('printed-plastic-bags', 'soft-bags')} for plastic and soft bags, ${minOfBoth('cloth-bags', 'ziplock-bags')} for non-woven and ziplock bags, and ${min('cellophane-bags')} for cellophane bags.`,
       },
       { question: 'How do I pay?', answer: 'A 50% deposit when you confirm the order, and the rest on delivery. We accept cash, InstaPay and Vodafone Cash.' },
     ],
@@ -288,7 +291,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
       {
         title: 'How many kilos does your shop need?',
         paragraphs: [
-          `Multiply your average number of customers per day by your working days per month, then divide by the number of bags per kg. A shop with 100 customers a day needs about 3,000 bags a month. At ${flatPerKilo} bags per kg, that is about 33 kg a month, so our minimum order of 50 kg lasts about a month and a half.`,
+          `Multiply your average number of customers per day by your working days per month, then divide by the number of bags per kg. A shop with 100 customers a day needs about 3,000 bags a month. At ${flatPerKilo} bags per kg, that is about 33 kg a month${min('printed-plastic-bags') === '50 kg' ? ', so our minimum order of 50 kg lasts about a month and a half' : ''}.`,
         ],
       },
     ],
@@ -303,7 +306,7 @@ export const pageCopy: Record<PagePath, PageContent> = {
       },
       {
         question: 'Are non-woven bags sold by the kg?',
-        answer: 'No. Non-woven fabric bags and ziplock bags are ordered by the piece, with a minimum order of 100 pieces.',
+        answer: `No. Non-woven fabric bags and ziplock bags are ordered by the piece, with a minimum order of ${minOfBoth('cloth-bags', 'ziplock-bags')}.`,
       },
     ],
     related: ['/guides/printed-bags-prices', '/uses/pharmacy-bags'],
@@ -325,13 +328,13 @@ export const pageCopy: Record<PagePath, PageContent> = {
       {
         title: 'When should you choose soft bags?',
         paragraphs: [
-          'When the look of the bag is part of your shop’s image. They are made of low-density plastic (LDPE), so they are softer and smoother in the hand. They are the usual choice for clothing shops, shoe shops and boutiques, and the minimum order is 50 kg, the same as plastic bags.',
+          `When the look of the bag is part of your shop’s image. They are made of low-density plastic (LDPE), so they are softer and smoother in the hand. They are the usual choice for clothing shops, shoe shops and boutiques, and the minimum order is ${min('soft-bags')}${min('soft-bags') === min('printed-plastic-bags') ? ', the same as plastic bags' : ''}.`,
         ],
       },
       {
         title: 'When should you choose non-woven bags?',
         paragraphs: [
-          'When you want the customer to keep the bag. Non-woven fabric is reusable, so your logo is still seen after the day of the purchase. Each piece costs more than a plastic bag, so it suits gifts, events and higher-value purchases. The advantage for small businesses is that orders start from 100 pieces.',
+          `When you want the customer to keep the bag. Non-woven fabric is reusable, so your logo is still seen after the day of the purchase. Each piece costs more than a plastic bag, so it suits gifts, events and higher-value purchases. The advantage for small businesses is that orders start from ${min('cloth-bags')}.`,
         ],
       },
       {

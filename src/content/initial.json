@@ -1,0 +1,724 @@
+{
+  "version": 0,
+  "publishedAt": null,
+  "products": [
+    {
+      "id": 1,
+      "slug": "printed-plastic-bags",
+      "hidden": false,
+      "name": {
+        "ar": "شنط بلاستيك مطبوعة بشعارك",
+        "en": "Printed plastic bags"
+      },
+      "description": {
+        "ar": "شنط بلاستيك متينة بطباعة شعارك على وجه أو وجهين. كل عميل يخرج من محلك يحمل اسمك معه.",
+        "en": "Strong plastic bags with your logo on one or both sides. Every customer who leaves your shop carries your name."
+      },
+      "seoTitle": {
+        "ar": "شنط بلاستيك مطبوعة بشعارك بالجملة | البركة بلاست",
+        "en": "Custom Printed Plastic Bags Wholesale | El Baraka Plast"
+      },
+      "seoDescription": {
+        "ar": "شنط بلاستيك مطبوعة باسم محلك وشعارك، خامة بيور أو مخلوطة، طباعة ديجيتال أو فلكسو على وجه أو وجهين. من 50 كيلو، وتجهيز خلال 7 إلى 10 أيام.",
+        "en": "Plastic bags printed with your shop name and logo, in virgin or blended material, on one or both sides. From 50 kg, ready in 7 to 10 days, made in Egypt."
+      },
+      "min": {
+        "qty": 50,
+        "unit": "kg"
+      },
+      "specs": [
+        {
+          "name": {
+            "ar": "المادة",
+            "en": "Material"
+          },
+          "value": {
+            "ar": "بلاستيك عالي الجودة: خامة بيور (بِكر) أو مخلوطة حسب الطلب",
+            "en": "High-quality plastic: virgin or blended material, as you prefer"
+          }
+        },
+        {
+          "name": {
+            "ar": "المقاسات",
+            "en": "Sizes"
+          },
+          "value": {
+            "ar": "أحجام متعددة حسب الطلب",
+            "en": "Many sizes, made to order"
+          }
+        },
+        {
+          "name": {
+            "ar": "السماكة",
+            "en": "Thickness"
+          },
+          "value": {
+            "ar": "نعمل بالسماكة المناسبة لكل عميل حسب البراند، ومتوفر بسماكات مختلفة حسب الطلب",
+            "en": "Made to suit your brand. Different thicknesses are available on request"
+          }
+        },
+        {
+          "name": {
+            "ar": "الطباعة",
+            "en": "Printing"
+          },
+          "value": {
+            "ar": "طباعة ديجيتال أو فلكسو بدقة عالية (وجه واحد أو وجهين)",
+            "en": "High-precision digital or flexo printing (one or both sides)"
+          }
+        },
+        {
+          "name": {
+            "ar": "الاستخدام المقترح",
+            "en": "Suggested use"
+          },
+          "value": {
+            "ar": "متاجر وعلامات تجارية تريد طباعة شعارها الخاص",
+            "en": "Shops and brands that want their own logo on their bags"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "src": "/images/01_شنط_مطبوعة_بشعارك_1x1.webp",
+          "alt": {
+            "ar": "شنطة بلاستيك بيضاء بيد مقصوصة، مطبوع عليها شعار صيدلية بالأخضر",
+            "en": "White plastic bag with a die-cut handle, printed with a pharmacy logo in green"
+          },
+          "whole": false
+        },
+        {
+          "src": "/images/plasticbag2.webp",
+          "alt": {
+            "ar": "شنطة بلاستيك بيضاء بيد مقصوصة، مطبوع عليها شعار محل بالبنفسجي",
+            "en": "White plastic bag with a die-cut handle, printed with a shop logo in purple"
+          },
+          "whole": false
+        },
+        {
+          "src": "/images/صيدليات_الصيرفي_النسخة_النهائية.webp",
+          "alt": {
+            "ar": "شنطة بلاستيك بيضاء مطبوع عليها شعار صيدلية بالأخضر والأزرق",
+            "en": "White plastic bag printed with a pharmacy logo in green and blue"
+          },
+          "whole": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "soft-bags",
+      "hidden": false,
+      "name": {
+        "ar": "شنط سوفت لمحلات الملابس",
+        "en": "Soft bags for clothing stores"
+      },
+      "description": {
+        "ar": "شنط ناعمة بمظهر راقٍ لمحلات الملابس، تعطي محلك صورة أفضل من أول نظرة.",
+        "en": "Smooth bags with an elegant look for clothing stores. They give customers a better first impression of your shop."
+      },
+      "seoTitle": {
+        "ar": "شنط سوفت مطبوعة لمحلات الملابس بالجملة | البركة بلاست",
+        "en": "Soft Plastic Bags for Clothing Stores | El Baraka Plast"
+      },
+      "seoDescription": {
+        "ar": "شنط سوفت ناعمة لمحلات الملابس والأحذية مطبوع عليها شعارك، بمقاسات صغير ومتوسط وكبير. من 50 كيلو، مع توصيل لكل المحافظات.",
+        "en": "Smooth soft bags for clothing and shoe shops, printed with your logo, in small, medium and large. From 50 kg, delivered to every governorate in Egypt."
+      },
+      "min": {
+        "qty": 50,
+        "unit": "kg"
+      },
+      "specs": [
+        {
+          "name": {
+            "ar": "المادة",
+            "en": "Material"
+          },
+          "value": {
+            "ar": "خامة بلاستيك منخفضة الكثافة (LDPE)",
+            "en": "Low-density plastic (LDPE)"
+          }
+        },
+        {
+          "name": {
+            "ar": "المقاسات",
+            "en": "Sizes"
+          },
+          "value": {
+            "ar": "صغير، متوسط، كبير",
+            "en": "Small, medium, large"
+          }
+        },
+        {
+          "name": {
+            "ar": "الطباعة",
+            "en": "Printing"
+          },
+          "value": {
+            "ar": "طباعة شعارك بلون واحد أو عدة ألوان، على وجه أو وجهين",
+            "en": "Your logo in one or more colours, on one or both sides"
+          }
+        },
+        {
+          "name": {
+            "ar": "الاستخدام المقترح",
+            "en": "Suggested use"
+          },
+          "value": {
+            "ar": "محلات الملابس والأزياء",
+            "en": "Clothing and fashion stores"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "src": "/images/softbagsCover.webp",
+          "alt": {
+            "ar": "شنطة سوفت صفراء بيد سوداء، مطبوع عليها شعار محل",
+            "en": "Yellow soft bag with a black handle, printed with a shop logo"
+          },
+          "whole": false
+        },
+        {
+          "src": "/images/softbag2.webp",
+          "alt": {
+            "ar": "شنطة سوفت شفافة بيد سوداء، مطبوع عليها شعار محل أحذية بالأسود",
+            "en": "Clear soft bag with a black handle, printed with a shoe shop logo in black"
+          },
+          "whole": false
+        },
+        {
+          "src": "/images/ROJADA_النسخة_النهائية.webp",
+          "alt": {
+            "ar": "شنطة سوفت بيضاء بيد مدمجة، مطبوع عليها شعار محل ملابس",
+            "en": "White soft bag with a loop handle, printed with a clothing store logo"
+          },
+          "whole": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "cloth-bags",
+      "hidden": false,
+      "name": {
+        "ar": "شنط قماش غير منسوج مطبوعة",
+        "en": "Non-woven fabric bags"
+      },
+      "description": {
+        "ar": "شنط قماش غير منسوج بمقبض مفرغ، قابلة للغسيل وإعادة الاستخدام، يحتفظ بها عميلك فيبقى شعارك أمامه لفترة طويلة.",
+        "en": "Non-woven fabric bags with a die-cut handle, washable and reusable. Customers keep them, so your logo stays in front of them for a long time."
+      },
+      "seoTitle": {
+        "ar": "شنط قماش غير منسوج مطبوعة بالجملة | البركة بلاست",
+        "en": "Printed Non-Woven Bags Wholesale | El Baraka Plast"
+      },
+      "seoDescription": {
+        "ar": "شنط قماش غير منسوج بمقبض مفرغ مطبوع عليها شعارك، تتحمل من 10 إلى 15 كيلو وتُغسل، من 16‎×‎23 إلى 50‎×‎60 سم. اطلب من 100 قطعة، مع توصيل لكل محافظات مصر.",
+        "en": "Non-woven bags with a die-cut handle and your logo. Washable, carry 10 to 15 kg, 16×23 to 50×60 cm. From 100 pieces, delivered across Egypt."
+      },
+      "min": {
+        "qty": 100,
+        "unit": "pc"
+      },
+      "specs": [
+        {
+          "name": {
+            "ar": "المادة",
+            "en": "Material"
+          },
+          "value": {
+            "ar": "قماش غير منسوج",
+            "en": "Non-woven fabric"
+          }
+        },
+        {
+          "name": {
+            "ar": "المقبض",
+            "en": "Handle"
+          },
+          "value": {
+            "ar": "مقبض مفرغ",
+            "en": "Die-cut handle"
+          }
+        },
+        {
+          "name": {
+            "ar": "المقاسات",
+            "en": "Sizes"
+          },
+          "value": {
+            "ar": "15 مقاسًا، من 16‎×‎23 إلى 50‎×‎60 سم",
+            "en": "15 sizes, from 16×23 to 50×60 cm"
+          }
+        },
+        {
+          "name": {
+            "ar": "السعة",
+            "en": "Load capacity"
+          },
+          "value": {
+            "ar": "من 10 إلى 15 كيلو",
+            "en": "10 to 15 kg"
+          }
+        },
+        {
+          "name": {
+            "ar": "الطباعة",
+            "en": "Printing"
+          },
+          "value": {
+            "ar": "طباعة شعارك بلون واحد أو عدة ألوان، على وجه أو وجهين. أسعار القائمة للون واحد على وجه واحد",
+            "en": "Your logo in one or more colours, on one or both sides. The list prices are for one colour on one side"
+          }
+        },
+        {
+          "name": {
+            "ar": "إعادة الاستخدام",
+            "en": "Reuse"
+          },
+          "value": {
+            "ar": "قابلة للغسيل وإعادة الاستخدام",
+            "en": "Washable and reusable"
+          }
+        },
+        {
+          "name": {
+            "ar": "الاستخدام المقترح",
+            "en": "Suggested use"
+          },
+          "value": {
+            "ar": "التسوق اليومي وحمل المشتريات",
+            "en": "Daily shopping and carrying purchases"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "src": "/images/canvas.webp",
+          "alt": {
+            "ar": "شنطة قماش بيضاء بيد مقصوصة، مطبوع عليها شعار شركة",
+            "en": "White non-woven fabric bag with a die-cut handle, printed with a company logo"
+          },
+          "whole": false
+        },
+        {
+          "src": "/images/canvas2.webp",
+          "alt": {
+            "ar": "شنطة قماش بيضاء من الأمام، مطبوع عليها شعار شركة وبيانات التواصل",
+            "en": "Front of a white non-woven fabric bag, printed with a company logo and contact details"
+          },
+          "whole": false
+        },
+        {
+          "src": "/images/cloth-bags-price-list-2026-12.webp",
+          "alt": {
+            "ar": "قائمة مقاسات وأسعار شنط القماش غير المنسوج بمقبض مفرغ، مطبوعة لون واحد على وجه واحد: من 7.85 للقطعة مقاس 16×23 إلى 16.50 للقطعة مقاس 50×60",
+            "en": "Arabic price list for non-woven fabric bags with a die-cut handle, printed in one colour on one side: from EGP 7.85 per piece for 16×23 cm to EGP 16.50 per piece for 50×60 cm"
+          },
+          "whole": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "cellophane-bags",
+      "hidden": false,
+      "name": {
+        "ar": "أكياس سلوفان بشريط لاصق",
+        "en": "Cellophane bags with adhesive tape"
+      },
+      "description": {
+        "ar": "أكياس سلوفان شفافة بشريط لاصق، تعرض منتجك بوضوح وتغلقه بإحكام. مناسبة لتغليف الملابس والقمصان والهدايا والمنتجات الصغيرة.",
+        "en": "Clear cellophane bags with adhesive tape that show your product and seal it firmly. Good for packing clothes, shirts, gifts and small products."
+      },
+      "seoTitle": {
+        "ar": "أكياس سلوفان بلاصق مطبوعة بالجملة | البركة بلاست",
+        "en": "Self-Adhesive Cellophane Bags Wholesale | El Baraka Plast"
+      },
+      "seoDescription": {
+        "ar": "أكياس سلوفان شفافة بشريط لاصق لتغليف الملابس والهدايا والمنتجات الصغيرة، مع طباعة شعارك. من 100 كيلو، وتجهيز خلال 7 إلى 10 أيام.",
+        "en": "Clear cellophane bags with adhesive tape for clothes, gifts and small products, printed with your logo. From 100 kg, ready in 7 to 10 days, made in Egypt."
+      },
+      "min": {
+        "qty": 100,
+        "unit": "kg"
+      },
+      "specs": [
+        {
+          "name": {
+            "ar": "المادة",
+            "en": "Material"
+          },
+          "value": {
+            "ar": "سلوفان شفاف عالي الوضوح",
+            "en": "High-clarity transparent cellophane"
+          }
+        },
+        {
+          "name": {
+            "ar": "الطباعة",
+            "en": "Printing"
+          },
+          "value": {
+            "ar": "طباعة شعارك بلون واحد أو عدة ألوان، على وجه أو وجهين",
+            "en": "Your logo in one or more colours, on one or both sides"
+          }
+        },
+        {
+          "name": {
+            "ar": "الإغلاق",
+            "en": "Closure"
+          },
+          "value": {
+            "ar": "شريط لاصق قوي",
+            "en": "Strong adhesive tape"
+          }
+        },
+        {
+          "name": {
+            "ar": "الاستخدام المقترح",
+            "en": "Suggested use"
+          },
+          "value": {
+            "ar": "تغليف الملابس والقمصان والهدايا والمنتجات الصغيرة",
+            "en": "Packing clothes, shirts, gifts and small products"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "src": "/images/solfan1.webp",
+          "alt": {
+            "ar": "أكياس سلوفان شفافة بشريط لاصق، أحدها يغلّف قميصًا",
+            "en": "Clear cellophane bags with adhesive tape, one of them holding a shirt"
+          },
+          "whole": false
+        },
+        {
+          "src": "/images/solfan2.webp",
+          "alt": {
+            "ar": "رصة أكياس سلوفان شفافة وقميص مغلّف في كيس منها",
+            "en": "Stack of clear cellophane bags beside a shirt packed in one of them"
+          },
+          "whole": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "ziplock-bags",
+      "hidden": false,
+      "name": {
+        "ar": "أكياس زيبلوك بسحاب",
+        "en": "Ziplock bags"
+      },
+      "description": {
+        "ar": "أكياس بسحاب تُفتح وتُغلق أكثر من مرة، لحفظ الطعام والملابس والمنتجات بشكل مرتب، بأحجام مختلفة.",
+        "en": "Resealable bags with a zip that opens and closes many times. They keep food, clothes and other products tidy, and come in different sizes."
+      },
+      "seoTitle": {
+        "ar": "أكياس زيبلوك بسحاب مطبوعة بالجملة | البركة بلاست",
+        "en": "Printed Ziplock Bags Wholesale | El Baraka Plast"
+      },
+      "seoDescription": {
+        "ar": "أكياس زيبلوك بسحاب تُفتح وتُغلق أكثر من مرة، لحفظ الطعام والملابس والمنتجات، بمقاسات صغير ومتوسط وكبير وطباعة شعارك. اطلب من 100 قطعة.",
+        "en": "Ziplock bags that open and close many times, for food, clothes and other products. Small, medium and large, printed with your logo. Order from 100 pieces."
+      },
+      "min": {
+        "qty": 100,
+        "unit": "pc"
+      },
+      "specs": [
+        {
+          "name": {
+            "ar": "المقاسات",
+            "en": "Sizes"
+          },
+          "value": {
+            "ar": "صغير، متوسط، كبير",
+            "en": "Small, medium, large"
+          }
+        },
+        {
+          "name": {
+            "ar": "الطباعة",
+            "en": "Printing"
+          },
+          "value": {
+            "ar": "طباعة شعارك بلون واحد أو عدة ألوان، على وجه أو وجهين",
+            "en": "Your logo in one or more colours, on one or both sides"
+          }
+        },
+        {
+          "name": {
+            "ar": "الإغلاق",
+            "en": "Closure"
+          },
+          "value": {
+            "ar": "سحاب يُفتح ويُغلق أكثر من مرة",
+            "en": "A zip that opens and closes many times"
+          }
+        },
+        {
+          "name": {
+            "ar": "الاستخدام المقترح",
+            "en": "Suggested use"
+          },
+          "value": {
+            "ar": "حفظ الطعام والملابس والمنتجات في المنزل أو المتجر",
+            "en": "Storing food, clothes and other products at home or in the shop"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "src": "/images/ziplock-bag-2.webp",
+          "alt": {
+            "ar": "كيس زيبلوك أبيض بسحاب",
+            "en": "White ziplock bag"
+          },
+          "whole": false
+        },
+        {
+          "src": "/images/ziplockBag.webp",
+          "alt": {
+            "ar": "ملابس مطوية داخل أكياس زيبلوك شفافة بسحاب",
+            "en": "Folded clothes inside clear ziplock bags"
+          },
+          "whole": false
+        },
+        {
+          "src": "/images/ziplockBag1.webp",
+          "alt": {
+            "ar": "أكياس زيبلوك شفافة بسحاب",
+            "en": "Clear ziplock bags"
+          },
+          "whole": false
+        }
+      ]
+    }
+  ],
+  "clothPrices": {
+    "month": "2026-12",
+    "items": [
+      {
+        "width": 16,
+        "height": 23,
+        "price": 7.85
+      },
+      {
+        "width": 20,
+        "height": 25,
+        "price": 8.35
+      },
+      {
+        "width": 25,
+        "height": 30,
+        "price": 9.9
+      },
+      {
+        "width": 30,
+        "height": 30,
+        "price": 10.2
+      },
+      {
+        "width": 30,
+        "height": 35,
+        "price": 10.5
+      },
+      {
+        "width": 30,
+        "height": 40,
+        "price": 10.75
+      },
+      {
+        "width": 35,
+        "height": 40,
+        "price": 11.15
+      },
+      {
+        "width": 40,
+        "height": 35,
+        "price": 11.6
+      },
+      {
+        "width": 40,
+        "height": 40,
+        "price": 12
+      },
+      {
+        "width": 40,
+        "height": 45,
+        "price": 12.4
+      },
+      {
+        "width": 40,
+        "height": 50,
+        "price": 12.5
+      },
+      {
+        "width": 45,
+        "height": 50,
+        "price": 13.5
+      },
+      {
+        "width": 50,
+        "height": 40,
+        "price": 14.25
+      },
+      {
+        "width": 50,
+        "height": 50,
+        "price": 15.5
+      },
+      {
+        "width": 50,
+        "height": 60,
+        "price": 16.5
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "id": 1,
+      "kind": "minimums",
+      "hidden": false,
+      "question": {
+        "ar": "ما أقل كمية يمكنني طلبها؟",
+        "en": "What is the minimum order?"
+      },
+      "answer": {
+        "ar": "",
+        "en": ""
+      }
+    },
+    {
+      "id": 2,
+      "hidden": false,
+      "question": {
+        "ar": "كم يستغرق تجهيز طلبي؟",
+        "en": "How long does an order take?"
+      },
+      "answer": {
+        "ar": "من 7 إلى 10 أيام لأغلب المنتجات، وتبدأ المدة بعد اعتماد التصميم ودفع العربون.",
+        "en": "7 to 10 days for most products. The time starts after you approve the design and pay the deposit."
+      }
+    },
+    {
+      "id": 3,
+      "hidden": false,
+      "question": {
+        "ar": "هل توصّلون لمحافظتي؟ ومن يدفع التوصيل؟",
+        "en": "Do you deliver to my governorate, and who pays for delivery?"
+      },
+      "answer": {
+        "ar": "نوصّل لكل محافظات مصر. تكلفة التوصيل على العميل وتختلف حسب المحافظة، ونذكرها لك مع عرض السعر.",
+        "en": "We deliver to every governorate in Egypt. You pay for delivery. The cost depends on the governorate, and we tell you the amount with your quote."
+      }
+    },
+    {
+      "id": 4,
+      "hidden": false,
+      "question": {
+        "ar": "كيف أدفع؟",
+        "en": "How do I pay?"
+      },
+      "answer": {
+        "ar": "يُدفع 50% من قيمة الطلب كعربون عند التأكيد، والباقي عند الاستلام. نقبل الدفع نقدًا وعبر إنستاباي وفودافون كاش.",
+        "en": "You pay 50% of the order value as a deposit when you confirm, and the rest on delivery. We accept cash, InstaPay and Vodafone Cash."
+      }
+    },
+    {
+      "id": 5,
+      "hidden": false,
+      "question": {
+        "ar": "هل تطبعون شعاري على الشنط والأكياس؟",
+        "en": "Do you print my logo on the bags?"
+      },
+      "answer": {
+        "ar": "نعم، نطبع شعارك أو اسم علامتك على كل منتجاتنا، بلون واحد أو عدة ألوان، على وجه أو وجهين.",
+        "en": "Yes. We print your logo or brand name on all our products, in one or more colours, on one or both sides."
+      }
+    },
+    {
+      "id": 6,
+      "hidden": false,
+      "question": {
+        "ar": "هل السعر شامل الطباعة؟",
+        "en": "Does the price include printing?"
+      },
+      "answer": {
+        "ar": "نعم، عرض السعر شامل الشنطة والطباعة بشعارك.",
+        "en": "Yes. Your quote covers both the bag and printing your logo on it."
+      }
+    },
+    {
+      "id": 7,
+      "hidden": false,
+      "question": {
+        "ar": "هل يمكنني الحصول على عينة قبل الطلب؟",
+        "en": "Can I get a sample before I order?"
+      },
+      "answer": {
+        "ar": "نعم، نجهّز لك عينة مجانًا قبل تنفيذ الطلب.",
+        "en": "Yes. We make you a free sample before we produce your order."
+      }
+    },
+    {
+      "id": 8,
+      "hidden": false,
+      "question": {
+        "ar": "ليس عندي تصميم جاهز، هل تساعدونني؟",
+        "en": "I don’t have a design ready. Can you help?"
+      },
+      "answer": {
+        "ar": "نعم. يمكنك إرسال تصميمك جاهزًا ويفضّل بصيغة PDF، ونقدم تعديل التصميمات أو تصميمها من البداية حسب احتياجك، ونصمم الشعار أيضًا إن لم يكن عندك شعار.",
+        "en": "Yes. We can adjust your design or make one from scratch, and we design your logo too if you don’t have one. If you already have a file, PDF is best."
+      }
+    },
+    {
+      "id": 9,
+      "kind": "contact",
+      "hidden": false,
+      "question": {
+        "ar": "كيف أطلب؟",
+        "en": "How do I order?"
+      },
+      "answer": {
+        "ar": "",
+        "en": ""
+      }
+    }
+  ],
+  "facts": {
+    "phone": "01009923040",
+    "email": "info@elbarakaplast.com",
+    "facebook": "https://www.facebook.com/elbarakaplasteg",
+    "address": {
+      "ar": "قليوب - طريق مصر الإسكندرية الزراعي، المنطقة الصناعية الأولى",
+      "en": "First Industrial Zone, Cairo-Alexandria Agricultural Road, Qalyub, Qalyubia, Egypt"
+    },
+    "hours": {
+      "ar": "8:00 ص - 5:00 م",
+      "en": "8:00 AM to 5:00 PM"
+    },
+    "leadTime": {
+      "ar": "7 إلى 10 أيام لأغلب المنتجات، بعد اعتماد التصميم ودفع العربون",
+      "en": "7 to 10 days for most products, after you approve the design and pay the deposit"
+    },
+    "payment": {
+      "ar": "عربون 50% والباقي عند الاستلام (نقدًا، إنستاباي، فودافون كاش)",
+      "en": "50% deposit, the rest on delivery (cash, InstaPay or Vodafone Cash)"
+    },
+    "delivery": {
+      "ar": "لكل المحافظات، وتكلفته على العميل حسب المحافظة",
+      "en": "To every governorate. You pay for delivery, and the cost depends on the governorate"
+    },
+    "design": {
+      "ar": "نصمم لك أو نعدّل تصميمك",
+      "en": "We design it for you or adjust your design"
+    }
+  }
+}

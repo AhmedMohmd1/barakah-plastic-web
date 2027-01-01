@@ -1,4 +1,7 @@
+import { minimumsIn } from '@/content/minimums';
 import type { PagePath, PageText } from '@/constants/pages';
+
+const { min, fewestPieces } = minimumsIn('ar');
 
 export const pages: Record<PagePath, PageText> = {
   '/uses/pharmacy-bags': {
@@ -6,7 +9,7 @@ export const pages: Record<PagePath, PageText> = {
     summary: 'اسم الصيدلية ورقم التوصيل على كل شنطة',
     seoTitle: 'شنط صيدليات مطبوعة باسم الصيدلية | البركة بلاست',
     seoDescription:
-      'شنط بلاستيك مطبوعة باسم صيدليتك وشعارها، بلون أو عدة ألوان على وجه أو وجهين. من 50 كيلو، عينة مجانية قبل التنفيذ، وتوصيل لكل محافظات مصر.',
+      `شنط بلاستيك مطبوعة باسم صيدليتك وشعارها، بلون أو عدة ألوان على وجه أو وجهين. من ${min('printed-plastic-bags')}، عينة مجانية قبل التنفيذ، وتوصيل لكل محافظات مصر.`,
   },
   '/uses/clothing-store-bags': {
     label: 'شنط محلات الملابس',
@@ -17,10 +20,10 @@ export const pages: Record<PagePath, PageText> = {
   },
   '/uses/online-store-packaging': {
     label: 'تغليف المتاجر الأونلاين',
-    summary: 'أكياس بشعارك تبدأ من 100 قطعة',
+    summary: `أكياس بشعارك تبدأ من ${fewestPieces()}`,
     seoTitle: 'أكياس تغليف للمتاجر الأونلاين بشعارك | البركة بلاست',
     seoDescription:
-      'غلّف طلبات متجرك الأونلاين بأكياس زيبلوك أو سلوفان بلاصق أو شنط مطبوع عليها شعارك. كميات تبدأ من 100 قطعة، وتوصيل لكل المحافظات.',
+      `غلّف طلبات متجرك الأونلاين بأكياس زيبلوك أو سلوفان بلاصق أو شنط مطبوع عليها شعارك. كميات تبدأ من ${fewestPieces()}، وتوصيل لكل المحافظات.`,
   },
   '/guides/printed-bags-prices': {
     label: 'أسعار الشنط المطبوعة',

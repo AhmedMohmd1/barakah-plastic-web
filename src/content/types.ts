@@ -1,5 +1,4 @@
 import type { PagePath } from '@/constants/pages';
-import type { ProductImage } from '@/constants/products';
 
 export interface ContentTable {
   /** Says what the table shows; read out by screen readers and shown above it. */
@@ -17,7 +16,7 @@ export interface ContentSection {
   points?: { title: string; text: string }[];
   table?: ContentTable;
   /** Photo beside the table, with a line under it. Must have an entry in imageAlts. */
-  image?: { src: ProductImage; caption: string };
+  image?: { src: string; caption: string };
   /** Shows the bags-per-kilo calculator in this section. */
   calculator?: boolean;
 }
