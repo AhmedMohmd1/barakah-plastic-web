@@ -3,12 +3,13 @@
  * Each file loads only when a page needs it, so the home page never downloads it.
  */
 import type { PagePath } from '@/constants/pages';
-import type { ProductSlug } from '@/constants/products';
+import type { WrittenProductSlug } from '@/constants/products';
 import type { Content, PageContent } from '@/content/types';
 import { basePath, langFromPath, type Lang } from '@/i18n/config';
 
 interface Copies {
-  products: Record<ProductSlug, Content>;
+  /** Only the products that came with the site have long copy; one added in Order Hub has none. */
+  products: Partial<Record<string, Content>> & Record<WrittenProductSlug, Content>;
   pages: Record<PagePath, PageContent>;
 }
 type Kind = keyof Copies;

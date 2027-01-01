@@ -15,18 +15,18 @@ export const getProductById = (products: Product[], id: number): Product | undef
 };
 
 /**
- * The 160px gallery thumbnail of a product photo (written by scripts/make-thumbs.py):
+ * The 160px gallery thumbnail of a product photo (written by scripts/pull-content.ts for uploaded photos, by scripts/make-thumbs.py for the others):
  * /images/foo.webp -> /images/thumbs/foo.webp
  */
 export const thumbPath = (src: string) =>
   src.replace(/^\/images\/(?:.*\/)?([^/]+)\.[a-z0-9]+$/i, '/images/thumbs/$1.webp');
 
 /**
- * The 4:3 card crops of a product's main image, shared with the hero slider
- * (public/images/slides/product-<id>-{480,800}.webp).
+ * The card photo of a product: 4:3 crops of its main photo, shared with the hero slider
+ * (cut by scripts/pull-content.ts). Falls back to the photo itself when there are no crops.
  */
-export const cardSrcSet = (id: number) =>
-  `/images/slides/product-${id}-480.webp 480w, /images/slides/product-${id}-800.webp 800w`;
+export const cardImage = ({ card, image }: Pick<Product, 'card' | 'image'>): { src: string; srcSet?: string } =>
+  card ? { src: `${card}-800.webp`, srcSet: `${card}-480.webp 480w, ${card}-800.webp 800w` } : { src: image };
 
 /** Site-relative path of a product page. */
 export const productPath = (product: Pick<Product, 'slug'>) => `/products/${product.slug}`;

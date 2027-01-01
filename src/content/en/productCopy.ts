@@ -3,12 +3,15 @@
  * src/content/ar/productCopy.ts says: change them together. Never add a price, size or claim
  * the owner hasn't confirmed.
  */
-import type { ProductSlug } from '@/constants/products';
+import { minimumsIn } from '@/content/minimums';
+import type { WrittenProductSlug } from '@/constants/products';
 import type { Content } from '@/content/types';
 import { bagsPerKilo } from '@/utils/bagWeight';
 import { cheapestClothBag, clothPriceMonth, clothPriceTable, dearestClothBag } from './tables';
 
-export const productCopy: Record<ProductSlug, Content> = {
+const { min } = minimumsIn('en');
+
+export const productCopy: Record<WrittenProductSlug, Content> = {
   'printed-plastic-bags': {
     sections: [
       {
@@ -75,7 +78,7 @@ export const productCopy: Record<ProductSlug, Content> = {
     faqs: [
       {
         question: 'What is the minimum order for printed soft bags?',
-        answer: '50 kg. We make you a free sample before we produce the order.',
+        answer: `${min('soft-bags')}. We make you a free sample before we produce the order.`,
       },
       {
         question: 'Can you print on a clear bag?',
@@ -93,7 +96,7 @@ export const productCopy: Record<ProductSlug, Content> = {
     sections: [
       {
         title: 'Sizes and prices of printed non-woven bags',
-        paragraphs: ['15 sizes, from 100 pieces. The price is for one piece and includes printing.'],
+        paragraphs: [`15 sizes, from ${min('cloth-bags')}. The price is for one piece and includes printing.`],
         table: clothPriceTable,
         image: { src: '/images/cloth-bags-price-list-2026-12.webp', caption: 'Our printed price list (in Arabic), with the same sizes and prices.' },
       },
@@ -108,7 +111,7 @@ export const productCopy: Record<ProductSlug, Content> = {
         points: [
           { title: 'Shops and boutiques', text: 'For higher-value purchases, so the bag stays with the customer after the sale.' },
           { title: 'Companies and exhibitions', text: 'For handing out brochures and gifts with the company name and contact details.' },
-          { title: 'Small businesses', text: 'You order by the piece, not by the kg, starting from 100 pieces.' },
+          { title: 'Small businesses', text: `You order by the piece, not by the kg, starting from ${min('cloth-bags')}.` },
         ],
       },
     ],
@@ -152,7 +155,7 @@ export const productCopy: Record<ProductSlug, Content> = {
     faqs: [
       {
         question: 'What is the minimum order for cellophane bags?',
-        answer: '100 kg. The bags are light, so each kg holds a large number of them. If you need fewer, ziplock bags start from 100 pieces.',
+        answer: `${min('cellophane-bags')}. The bags are light, so each kg holds a large number of them. If you need fewer, ziplock bags start from ${min('ziplock-bags')}.`,
       },
       {
         question: 'Can you print a logo on a clear bag?',
@@ -193,7 +196,7 @@ export const productCopy: Record<ProductSlug, Content> = {
     faqs: [
       {
         question: 'What is the minimum order for printed ziplock bags?',
-        answer: '100 pieces. It is one of our smallest minimum orders, so it suits new businesses.',
+        answer: `${min('ziplock-bags')}. It is one of our smallest minimum orders, so it suits new businesses.`,
       },
       {
         question: 'What sizes are available?',

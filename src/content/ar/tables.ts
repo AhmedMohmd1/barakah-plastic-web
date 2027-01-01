@@ -1,9 +1,13 @@
 import { CLOTH_BAG_MIN_PIECES, CLOTH_BAG_PRICES, formatPrice } from '@/constants/clothBagPrices';
+import { minimumsIn } from '@/content/minimums';
 import type { ContentTable } from '@/content/types';
 import { bagsPerKilo, sizeText, TABLE_MICRONS, TABLE_SIZES } from '@/utils/bagWeight';
+import { local } from './local';
 
-/** The month on the price-list photo. */
-export const clothPriceMonth = 'ديسمبر 2026';
+/** The month the prices last changed. */
+export const { clothPriceMonth } = local;
+
+const { min } = minimumsIn('ar');
 
 const priceOf = (p: (typeof CLOTH_BAG_PRICES)[number]) => `${formatPrice(p.price)} جنيه للمقاس ${p.width}×${p.height} سم`;
 export const cheapestClothBag = priceOf(CLOTH_BAG_PRICES[0]);
@@ -31,7 +35,7 @@ export const bagTypesTable: ContentTable = {
     ['المظهر والملمس', 'عملية وخفيفة', 'ناعمة وأكثر أناقة', 'ملمس قماش، غير لامعة'],
     ['إعادة الاستخدام', 'محدودة', 'ممكنة', 'الأفضل، تُستخدم أكثر من مرة'],
     ['التسعير', 'بالكيلو', 'بالكيلو', 'بالقطعة'],
-    ['أقل كمية', '50 كيلو', '50 كيلو', '100 قطعة'],
+    ['أقل كمية', min('printed-plastic-bags'), min('soft-bags'), min('cloth-bags')],
     ['الأنسب لـ', 'الصيدليات والبيع اليومي', 'الملابس والأحذية', 'الهدايا والمشتريات الأعلى قيمة'],
   ],
 };

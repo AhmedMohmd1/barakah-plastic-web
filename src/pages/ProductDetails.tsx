@@ -62,7 +62,7 @@ const ProductDetails = () => {
         <meta property="og:type" content="product" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
-        <script type="application/ld+json">{JSON.stringify(productJsonLd(locale, product, content.faqs))}</script>
+        <script type="application/ld+json">{JSON.stringify(productJsonLd(locale, product, content?.faqs))}</script>
       </Helmet>
       <div className="mb-6">
         <Breadcrumb>

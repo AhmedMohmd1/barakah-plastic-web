@@ -1,13 +1,14 @@
 import React from "react";
 import { FOUNDED_YEAR } from "@/constants/company";
+import { minimumsIn } from "@/content/minimums";
 import { requestQuote } from "@/utils/quote";
 import ForwardArrow from "@/components/ForwardArrow";
 import HeroProductSlider from "@/components/HeroProductSlider";
 import { useLocale } from "@/i18n/useLocale";
 
 const Hero = () => {
-  const { t } = useLocale();
-  const proof = [t("hero.proofSince", { year: FOUNDED_YEAR }), t("hero.proofMinimum"), t("hero.proofLeadTime")];
+  const { t, lang } = useLocale();
+  const proof = [t("hero.proofSince", { year: FOUNDED_YEAR }), t("hero.proofMinimum", { minimum: minimumsIn(lang).min("printed-plastic-bags") }), t("hero.proofLeadTime")];
   const scrollToProducts = () =>
     document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
 

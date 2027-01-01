@@ -9,6 +9,7 @@ import { writeFileSync } from "fs";
 import { resolve } from "path";
 import { SITE_PAGES } from "../src/constants/pages";
 import { PRODUCTS } from "../src/constants/products";
+import { shared } from "../src/content/data";
 import { company as ar } from "../src/content/ar/company";
 import { company as en } from "../src/content/en/company";
 import { LANGS, localizePath } from "../src/i18n/config";
@@ -16,7 +17,7 @@ import { languageAlternates } from "../src/utils/seo";
 
 const BASE_URL = "https://elbarakaplast.com";
 
-const lastModified = (): string | null => {
+const lastChanged = (): string | null => {
   try {
     const date = execSync("git log -1 --format=%cs -- src public/images index.html", {
       encoding: "utf8",
@@ -33,6 +34,13 @@ const xmlEscape = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Image filenames include Arabic: percent-encode them so the sitemap holds valid URLs.
 const absolute = (path: string) => xmlEscape(`${BASE_URL}${encodeURI(path)}`);
+
+/** The last change to the code or to the content published in Order Hub, whichever is later. */
+const lastModified = (): string | null => {
+  const published = shared.publishedAt?.slice(0, 10) ?? "";
+  const changed = lastChanged();
+  return changed && published > changed ? published : changed;
+};
 
 const arabicPages: { path: string; images: string[] }[] = [
   { path: "/", images: PRODUCTS.map((p) => p.image) },

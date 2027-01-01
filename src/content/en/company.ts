@@ -1,21 +1,21 @@
-import {
-  COMPANY_ADDRESS_EN,
-  COMPANY_HOURS_EN,
-  COMPANY_PHONE_INTL,
-  FOUNDED_YEAR,
-  ORDER_TERMS_EN,
-} from '@/constants/company';
+import { COMPANY_PHONE_INTL, FOUNDED_YEAR } from '@/constants/company';
 import type { CompanyText } from '@/content/types';
+import { local } from './local';
+
+const { address, hours, leadTime, payment, delivery, design } = local.facts;
 
 export const company: CompanyText = {
   name: 'El Baraka Plast',
   phone: COMPANY_PHONE_INTL,
-  address: COMPANY_ADDRESS_EN,
+  address,
   city: 'Qalyub',
   region: 'Qalyubia',
   country: 'Egypt',
-  hours: COMPANY_HOURS_EN,
-  orderTerms: ORDER_TERMS_EN,
+  hours: [
+    { days: 'Saturday to Thursday', time: hours },
+    { days: 'Friday', time: 'Closed' },
+  ],
+  orderTerms: { minOrderFallback: 'Depends on the product, ask us', leadTime, payment, delivery, design },
   homeTitle: 'Custom Printed Bag Factory in Egypt | El Baraka Plast',
   // Keep under ~155 characters, or search results cut it off.
   homeDescription: `Wholesale bag factory in Qalyub, since ${FOUNDED_YEAR}. Plastic, soft, non-woven, cellophane and ziplock bags with your logo. Free sample, delivery across Egypt.`,

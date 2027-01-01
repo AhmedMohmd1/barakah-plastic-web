@@ -10,6 +10,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "fs";
 import { dirname, resolve } from "path";
 import { Writable } from "stream";
 import { pathToFileURL } from "url";
+import { build } from "esbuild";
 import type { ReactElement } from "react";
 import { renderToPipeableStream, renderToString } from "react-dom/server";
 import type { HelmetServerState } from "react-helmet-async";
@@ -66,6 +67,62 @@ const swap = (html: string, from: string, to: string) => {
   return html.replace(from, () => to);
 };
 
+/**
+ * dist/preview.html: Order Hub opens it in a frame and sends it a draft of the content
+ * (postMessage). It is the normal app, started only once the draft is there, at the address
+ * asked for; src/content/data.ts then reads the draft instead of the published content. Nothing
+ * leaves the page: no analytics, and forms don't send.
+ */
+const writePreview = async (template: string) => {
+  const entry = /\s*<script type="module" crossorigin src="(\/assets\/[^"]+)"><\/script>/.exec(template);
+  if (!entry) throw new Error("dist/index.html has no entry script");
+  const { outputFiles } = await build({
+    stdin: {
+      resolveDir: resolve("scripts"),
+      contents: `
+        import { localContent, sharedContent } from "../src/content/model";
+        const allowed = (origin) => {
+          const { protocol, hostname } = new URL(origin);
+          return hostname === "localhost" || (protocol === "https:" && /^(orderhub|orderhubtesting)\\.elbarakaplast\\.com$|^order-hub-[a-z0-9-]+-ahmedmohmd1s-projects\\.vercel\\.app$/.test(hostname));
+        };
+        document.addEventListener("submit", (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, true);
+        addEventListener("message", function start({ origin, data, source }) {
+          if (source !== parent || !allowed(origin) || data?.type !== "site-preview" || window.__SITE_DRAFT__) return;
+          const shared = sharedContent(data.content);
+          // The small copies of a newly chosen photo are made by the build: show the photo itself.
+          for (const p of shared.products) if (p.card && !p.card.startsWith("/images/slides/product-")) p.card = null;
+          window.__SITE_DRAFT__ = { shared, ar: localContent(data.content, "ar"), en: localContent(data.content, "en") };
+          history.replaceState(null, "", /^\\/(?!\\/)/.test(data.path) ? data.path : "/");
+          const script = document.createElement("script");
+          script.type = "module";
+          script.src = ${JSON.stringify(entry[1])};
+          document.body.append(script);
+        });
+        if (parent !== window) parent.postMessage({ type: "site-preview-ready" }, "*");
+      `,
+    },
+    bundle: true,
+    minify: true,
+    write: false,
+    format: "iife",
+    target: "es2020",
+    // The client reference in model.ts is types only.
+    alias: { "@": resolve("src") },
+  });
+  const html = swap(
+    template
+      .replace(entry[0], "")
+      .replace(HERO_PRELOAD, "")
+      // Tag Manager: a draft someone looks at is not a visit.
+      .replace(/\s*<script async src="https:\/\/www\.googletagmanager\.com[^>]*><\/script>/, ""),
+    "</body>",
+    `  <script>${outputFiles[0].text.replaceAll("</", "<\\/")}</script>\n  </body>`,
+  ).replace("</head>", '  <title>Preview</title>\n    <meta name="robots" content="noindex" />\n  </head>');
+  if (html.includes("googletagmanager.com/gtm.js")) throw new Error("preview.html must not load Tag Manager");
+  writeFileSync(resolve(DIST, "preview.html"), html);
+  console.log("wrote dist/preview.html");
+};
+
 const main = async () => {
   const template = readFileSync(resolve(DIST, "index.html"), "utf8");
 
@@ -111,7 +168,7 @@ const main = async () => {
     html = swap(html, "</head>", `    ${languageFiles(lang, url)}\n    ${headTags(helmet)}\n  </head>`);
     html = swap(html, ROOT_EMPTY, `<div id="root" data-prerendered="${url}">${body}</div>`);
     // The first hero slide only appears on the home page.
-    if (!isHome) html = html.replace(HERO_PRELOAD, "");
+    html = isHome ? html.replaceAll("/images/slides/product-1-", `${PRODUCTS[0].card}-`) : html.replace(HERO_PRELOAD, "");
     if (lang === "en") {
       html = swap(html, "/fonts/cairo-arabic-v31.woff2", "/fonts/cairo-latin-v31.woff2");
       html = swap(html, "/fonts/tajawal-arabic-400-v12.woff2", "/fonts/tajawal-latin-400-v12.woff2");
@@ -162,6 +219,7 @@ const main = async () => {
   html = html.replace(HERO_PRELOAD, "");
   if (!html.includes('name="robots" content="noindex"')) throw new Error("404 page must be noindex");
   write("/404", "404.html", html);
+  await writePreview(template);
 };
 
 main().catch((error) => {
