@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, MessageCircle, Phone } from 'lucide-react';
+import { Globe, Menu, X, MessageCircle, Phone } from 'lucide-react';
 import { COMPANY_PHONE_TEL, WHATSAPP_URL } from '@/constants/company';
 import { CALCULATOR_ID, CALCULATOR_PATH } from '@/constants/pages';
 import { cn } from '@/lib/utils';
@@ -129,6 +129,12 @@ const Navbar = () => {
           <div className="flex items-center gap-2">
             <LanguageSwitch
               className={cn("hidden lg:inline-flex min-h-11 items-center px-3 font-bold text-[0.95rem] text-primary hover:text-secondary-ink transition-colors rounded", focusRing)}
+            />
+            {/* Below lg the links are behind the menu button, but the language stays in reach. */}
+            <LanguageSwitch
+              icon={<Globe className="h-5 w-5 shrink-0" aria-hidden="true" />}
+              onSwitch={closeMenu}
+              className={cn("inline-flex lg:hidden min-h-11 items-center gap-1.5 px-2 font-bold text-[0.95rem] text-primary hover:bg-primary/5 transition-colors rounded-lg", focusRing)}
             />
             {/* From md the quote action is always in the header (the mobile dock covers phones). */}
             <button type="button" onClick={openQuoteModal} className="btn-cta btn-sm hidden md:inline-flex lg:min-h-11 lg:px-6 lg:text-base">

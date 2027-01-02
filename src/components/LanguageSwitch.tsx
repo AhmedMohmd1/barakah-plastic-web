@@ -13,7 +13,7 @@ const NAMES: Record<Lang, string> = { ar: 'العربية', en: 'English' };
  * A real link to this page in the other language. A plain click changes the language in place,
  * so anything typed in a form stays: App renders both languages with the same components.
  */
-const LanguageSwitch = ({ className, onSwitch }: { className?: string; onSwitch?: () => void }) => {
+const LanguageSwitch = ({ className, icon, onSwitch }: { className?: string; icon?: React.ReactNode; onSwitch?: () => void }) => {
   const { lang } = useLocale();
   const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();
@@ -44,6 +44,7 @@ const LanguageSwitch = ({ className, onSwitch }: { className?: string; onSwitch?
 
   return (
     <a href={href} hrefLang={target} lang={target} onClick={onClick} className={className}>
+      {icon}
       {NAMES[target]}
     </a>
   );
