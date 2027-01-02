@@ -1,129 +1,64 @@
-# البركة بلاست - Baraka Plast
+# البركة بلاست - El Baraka Plast
 
-## Overview
-A modern React application for a plastic bag manufacturing company, built with TypeScript, Vite, and Tailwind CSS.
+The website of El Baraka Plast, a plastic bag factory in Qalyub, Egypt: https://elbarakaplast.com
 
-## 🚀 Features
-- Responsive design optimized for all devices
-- RTL support for Arabic language
-- Product catalog with detailed views
-- Quote request system
-- Contact forms
-- Testimonials section
-- FAQ section
-- Dark mode support
+It shows the factory's five kinds of bags and takes quote requests, by form or WhatsApp. There is no
+online checkout.
 
-## 🛠 Tech Stack
-- React 18
-- TypeScript
-- Vite
-- Tailwind CSS
-- shadcn/ui
-- React Router DOM
-- React Query
-- Lucide Icons
+## What's in it
 
-## 📁 Project Structure
-```
-src/
-├── components/         # React components
-│   ├── ui/            # UI components from shadcn/ui
-│   └── products/      # Product-related components
-├── constants/         # Application constants
-├── hooks/             # Custom React hooks
-├── lib/              # Utility functions
-├── pages/            # Page components
-├── types/            # TypeScript type definitions
-└── utils/            # Helper functions
-```
+- Arabic (the default, right to left) and English (under `/en`), with the same pages in both
+- Home page, 5 product pages, 3 pages by type of business and 3 buying guides
+- A bags-per-kilo calculator for plastic bags
+- A contact form and a quote request window, which send each request to order-hub, the factory's own
+  order system
+- Every page is built as full HTML, for search engines, AI assistants and link previews
 
-## 🚦 Getting Started
+## Built with
 
-### Prerequisites
-- Node.js 18+
-- npm or yarn
+React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Router and i18next. Hosted on Vercel, with
+one server function (`api/lead.ts`) for the forms. Products and texts are files in this repository;
+there is no database.
 
-### Installation
+## Run it
+
+Needs Node.js and npm.
+
 ```bash
-# Clone the repository
-git clone <repository-url>
-
-# Install dependencies
 npm install
-
-# Start development server
-npm run dev
+npm run dev      # http://localhost:8080
+npm run build    # production build, with every page prerendered
+npm run lint
 ```
 
-### Environment Variables
-```env
-VITE_APP_TITLE=البركة بلاست
+The forms need `/api`, which `npm run dev` doesn't serve: test them on a Vercel preview or with
+`vercel dev`. Their settings (`ORDER_HUB_ENDPOINT`, `ORDER_HUB_TOKEN`, `ORDER_HUB_BYPASS`) are
+explained in [docs/order-hub-integration.md](docs/order-hub-integration.md).
+
+## Where things are
+
+```
+api/lead.ts         receives the forms and sends them to order-hub
+src/pages/          one file per kind of page
+src/components/     page sections and shared pieces
+src/content/ar, en  products, questions, guides and other texts, one folder per language
+src/i18n/locales/   labels of buttons, menus and forms
+src/constants/      product ids and photos, prices, contact details
+scripts/            sitemap, prerendering, search engine notification
+public/             photos, fonts, icons
 ```
 
-## 📱 Key Components
+## Publishing
 
-### Products Module
-- Product listing with grid/list views
-- Detailed product pages
-- Quote request system
-- Image galleries
+Every merge to `main` goes live. Pull requests get a preview address, and the `test` branch is the
+testing site (ptest.elbarakaplast.com, which needs a Vercel login).
 
-### Contact Forms
-- Quote request form
-- Contact form with validation
-- WhatsApp integration
+## Documentation
 
-### UI Components
-- Responsive navigation
-- Floating action buttons
-- Modal dialogs
-- Toast notifications
+- [CLAUDE.md](CLAUDE.md): how everything works, and the rules for changing it
+- [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md): the business and the look
+- [docs/](docs/README.md): everything else, and which of it is still current
 
-## 🔧 Development
+## Contact
 
-### Code Style
-- Follow TypeScript best practices
-- Use functional components
-- Implement proper error handling
-- Follow React hooks best practices
-
-### Component Structure
-```typescript
-// Component template
-import React from 'react';
-import { ComponentProps } from './types';
-
-const Component: React.FC<ComponentProps> = ({ prop1, prop2 }) => {
-  return (
-    // JSX
-  );
-};
-
-export default Component;
-```
-
-### State Management
-- Use React Query for server state
-- Use React Context for theme/language
-- Local state with useState where appropriate
-
-## 🌐 Deployment
-The application can be deployed using:
-- Netlify
-- Vercel
-- GitHub Pages
-
-## 📝 Contributing
-1. Fork the repository
-2. Create a feature branch
-3. Commit changes
-4. Push to the branch
-5. Open a pull request
-
-## 📜 License
-MIT License
-
-## 👥 Contact
-For questions or support, please contact:
-- Email: info@elbarakaplast.com
-- Phone: 01009923040
+info@elbarakaplast.com · 01009923040

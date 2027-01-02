@@ -42,7 +42,7 @@ Own, vertically-integrated factory (not a broker/reseller) operating continuousl
 
 - Name: البركة بلاست, in English **El Baraka Plast**. Founded 2011, one production line initially, now an integrated factory with 5+ lines.
 - Voice: direct, trust/reliability-forward (quality, delivery commitments, long-term partnership), not playful or irreverent. In English: professional, clear and friendly, short sentences, facts first, no hype, "colour" spelling. Say "non-woven fabric bags", never "canvas" or "cloth".
-- Palette/typography/visual system already established (navy/blue "Industrial Precision Grid" system, Cairo/Tajawal fonts) — governed separately if/when DESIGN.md is documented, not by this file.
+- Palette, typography and layout are in [DESIGN.md](DESIGN.md) ("The Print Shop Floor"), not in this file.
 
 ## Evidence on Hand
 

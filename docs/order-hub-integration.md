@@ -27,8 +27,9 @@ needs no CORS. The token never reaches the browser.
 | `ORDER_HUB_TOKEN` | Shared secret, same value as order-hub's `WEBSITE_LEADS_TOKEN`. Generate with `openssl rand -hex 32` |
 | `ORDER_HUB_BYPASS` | Optional. order-hub's Vercel "Protection Bypass for Automation" secret (order-hub → Settings → Deployment Protection). Sent as `x-vercel-protection-bypass`. Needed while order-hub's address sits behind Vercel Authentication, which covers every `*.vercel.app` address; a custom domain on order-hub makes it unnecessary. |
 
-Set both for **Preview** (pointing at a test copy of order-hub if you have one)
-and **Production**, then redeploy. While `ORDER_HUB_ENDPOINT` is unset, nothing
+Set the first two for **Preview** (pointing at order-hub's testing site,
+https://orderhubtesting.elbarakaplast.com) and **Production**
+(https://orderhub.elbarakaplast.com), then redeploy. While `ORDER_HUB_ENDPOINT` is unset, nothing
 is sent to order-hub.
 
 ## The request order-hub receives
@@ -118,7 +119,9 @@ curl -i -X POST "$ORDER_HUB_ENDPOINT" \
 Expect `201`; the same command again → `200` with `"duplicate": true`; a wrong
 token → `401`; without `phone` → `400`.
 
-## Rollout
+## Rollout (done in December 2026)
+
+Both sides are live. The steps, for setting up another environment:
 
 1. Website change deployed (this repo); does nothing until the variables are set.
 2. Build the receiver and the "طلبات الموقع" section in order-hub.

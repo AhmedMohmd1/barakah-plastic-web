@@ -1,21 +1,10 @@
 # Security Policy
 
-## Supported Versions
+Only the version running at https://elbarakaplast.com (the `main` branch) is supported.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+To report a vulnerability, email info@elbarakaplast.com with the page or file, the steps to
+reproduce it and what it lets someone do. Please don't open a public issue.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
-
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+The site has no accounts and no database. Form submissions go through `api/lead.ts` to the owner's
+internal order system; its address and token are server-only environment variables in Vercel and must
+never appear in client code or in this repository.
