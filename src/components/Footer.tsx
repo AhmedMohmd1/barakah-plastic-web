@@ -222,7 +222,8 @@ const Footer = () => {
           </div>
           <div className="flex shrink-0 justify-between gap-8 md:justify-start">
             <LanguageSwitch icon={<Globe className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />} className={utilityClass} />
-            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className={utilityClass}>
+            {/* On a phone the floating BackToTop button sits right here and does the same. */}
+            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className={`${utilityClass} max-md:hidden`}>
               {t("footer.backToTop")}
               <ArrowUp className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />
             </button>
