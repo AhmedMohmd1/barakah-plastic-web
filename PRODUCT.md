@@ -33,8 +33,8 @@ Own, vertically-integrated factory (not a broker/reseller) operating continuousl
 
 ## Capabilities and Constraints
 
-- Static product catalog (5 products, no backend/CMS) — adding a product means editing `src/constants/products.ts` and `src/content/ar/products.ts` and `src/content/en/products.ts` (its words in each language), and adding images to `public/images/`.
-- **Minimum order quantity:** *(Updated 2026-12: this line was stale.)* The owner's minimums: 50 kg for plastic bags (soft bags included), 100 pieces for non-woven fabric bags, 100 kg for cellophane bags and 100 pieces for ziplock bags. They live in each product's `minOrder` and the FAQ, in both languages; change them together.
+- *(Updated 2027-01.)* Products, cloth bag prices, the FAQ, contact details and order terms are edited in Order Hub's "الموقع" section and built into the static site; adding a product needs no code.
+- **Minimum order quantity:** *(Updated 2026-12: this line was stale.)* The owner's minimums: 50 kg for plastic bags (soft bags included), 100 pieces for non-woven fabric bags, 100 kg for cellophane bags and 100 pieces for ziplock bags. They are edited once per product in Order Hub and shown everywhere from there.
 - **Production capacity: no verifiable figure yet.** Hero currently uses a vague qualitative claim ("طاقة إنتاجية كبيرة") in place of a real number/certification — do not fabricate a specific capacity, output volume, or certification.
 - *(Updated 2026-12: stale.)* The duplicate quote modals are gone. `RequestQuoteModal`, loaded through `LazyRequestQuoteModal`, is the only quote modal.
 

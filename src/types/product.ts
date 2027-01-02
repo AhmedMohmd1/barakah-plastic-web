@@ -3,7 +3,7 @@ export interface Specification {
   value: string;
 }
 
-/** A product's words in one language (src/content/<lang>/products.ts). */
+/** A product's words in one language (edited in Order Hub). */
 export interface ProductText {
   name: string;
   /** Search-result title (≤60 characters) and meta description (≤155). */
@@ -22,6 +22,8 @@ export interface Product extends ProductText {
   slug: string;
   image: string;
   images: readonly string[];
+  /** Start of the path of the main photo's 4:3 crops; null in a preview of a new photo. See cardImage(). */
+  card: string | null;
   /** The Arabic name order-hub receives, whatever language the visitor reads. */
   leadName: string;
 }

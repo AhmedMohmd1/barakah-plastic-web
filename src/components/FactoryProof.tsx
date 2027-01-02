@@ -1,6 +1,7 @@
 import React from 'react';
 import SectionHeader from './SectionHeader';
 import { FOUNDED_YEAR, yearsInBusiness } from '@/constants/company';
+import { shared } from '@/content/data';
 import { useLocale } from '@/i18n/useLocale';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
@@ -9,11 +10,11 @@ const FactoryProof = () => {
   const ref = useScrollAnimation();
 
   // Real, verifiable facts only — never invent capacity, certifications or testimonials.
-  // The 50 kg minimum comes from the owner (same figure as the FAQ).
+  // The minimum is the plastic bags' own, edited in Order Hub.
   const facts = [
     { value: String(FOUNDED_YEAR), label: t('factory.sinceLabel'), note: t('factory.sinceNote', { count: yearsInBusiness() }) },
     { value: '5+', label: t('factory.linesLabel'), note: t('factory.linesNote') },
-    { value: '50', label: t('factory.minimumLabel'), note: t('factory.minimumNote') },
+    { value: String(shared.minimums['printed-plastic-bags']?.qty ?? 50), label: t('factory.minimumLabel'), note: t('factory.minimumNote') },
     { value: '27', label: t('factory.governoratesLabel'), note: t('factory.governoratesNote') },
   ];
 

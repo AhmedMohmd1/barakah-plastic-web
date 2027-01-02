@@ -1,9 +1,13 @@
 import { CLOTH_BAG_MIN_PIECES, CLOTH_BAG_PRICES, formatPrice } from '@/constants/clothBagPrices';
+import { minimumsIn } from '@/content/minimums';
 import type { ContentTable } from '@/content/types';
 import { bagsPerKilo, TABLE_MICRONS, TABLE_SIZES } from '@/utils/bagWeight';
+import { local } from './local';
 
-/** The month on the price-list photo. */
-export const clothPriceMonth = 'December 2026';
+/** The month the prices last changed. */
+export const { clothPriceMonth } = local;
+
+const { min } = minimumsIn('en');
 
 // A no-break space, so a narrow table column keeps the size on one line.
 const size = (width: number, height: number) => `${width}×${height}\u00A0cm`;
@@ -33,7 +37,7 @@ export const bagTypesTable: ContentTable = {
     ['Look and feel', 'Practical and light', 'Smooth and more elegant', 'Feels like fabric, not shiny'],
     ['Reuse', 'Limited', 'Possible', 'Best: reusable'],
     ['Priced by', 'Weight (kg)', 'Weight (kg)', 'Piece'],
-    ['Minimum order', '50 kg', '50 kg', '100 pieces'],
+    ['Minimum order', min('printed-plastic-bags'), min('soft-bags'), min('cloth-bags')],
     ['Best for', 'Pharmacies and everyday sales', 'Clothes and shoes', 'Gifts and higher-value purchases'],
   ],
 };

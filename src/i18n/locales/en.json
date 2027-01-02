@@ -49,7 +49,7 @@
     "titleLine2": "advertises your brand",
     "intro": "We make plastic, soft and non-woven bags and print your logo on them, all in our own factory. Your order is ready 7 to 10 days after you approve the design and pay the deposit, and we deliver to every governorate in Egypt.",
     "proofSince": "Factory since {{year}}",
-    "proofMinimum": "Plastic bags from 50 kg",
+    "proofMinimum": "Plastic bags from {{minimum}}",
     "proofLeadTime": "Ready in 7 to 10 days"
   },
   "slider": {

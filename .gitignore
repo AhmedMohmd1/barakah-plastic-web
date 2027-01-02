@@ -26,3 +26,11 @@ dist-ssr
 
 # Playwright MCP debug artifacts
 .playwright-mcp/
+
+# Written by scripts/pull-content.ts before every dev start and build
+src/content/generated/
+public/content-version.json
+public/images/uploads/
+public/images/thumbs/up-*
+public/images/slides/*
+!public/images/slides/product-*

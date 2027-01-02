@@ -2,13 +2,16 @@
  * The long section under the specs on each product page, keyed by product slug.
  * Only the product pages load it (src/content/copy.ts). src/content/en/productCopy.ts says the
  * same in English: change them together. Same rule as pageCopy.ts:
- * only facts the owner has confirmed, and order terms that match ORDER_TERMS and the FAQ.
+ * only facts the owner has confirmed, and order terms that match the order terms and FAQ edited in Order Hub.
  */
-import type { ProductSlug } from '@/constants/products';
+import { minimumsIn } from '@/content/minimums';
+import type { WrittenProductSlug } from '@/constants/products';
 import type { Content } from '@/content/types';
 import { cheapestClothBag, clothPriceMonth, clothPriceTable, dearestClothBag } from './tables';
 
-export const productCopy: Record<ProductSlug, Content> = {
+const { min } = minimumsIn('ar');
+
+export const productCopy: Record<WrittenProductSlug, Content> = {
   'printed-plastic-bags': {
     sections: [
       {
@@ -75,7 +78,7 @@ export const productCopy: Record<ProductSlug, Content> = {
     faqs: [
       {
         question: 'ما أقل كمية للشنط السوفت المطبوعة؟',
-        answer: '50 كيلو، ونجهّز لك عينة مجانًا قبل تنفيذ الطلب.',
+        answer: `${min('soft-bags')}، ونجهّز لك عينة مجانًا قبل تنفيذ الطلب.`,
       },
       {
         question: 'هل يمكن الطباعة على شنطة شفافة؟',
@@ -93,7 +96,7 @@ export const productCopy: Record<ProductSlug, Content> = {
     sections: [
       {
         title: 'مقاسات وأسعار شنط القماش المطبوعة',
-        paragraphs: ['15 مقاسًا جاهزًا للطلب من 100 قطعة. السعر للقطعة الواحدة ويشمل الطباعة.'],
+        paragraphs: [`15 مقاسًا جاهزًا للطلب من ${min('cloth-bags')}. السعر للقطعة الواحدة ويشمل الطباعة.`],
         table: clothPriceTable,
       },
       {
@@ -107,7 +110,7 @@ export const productCopy: Record<ProductSlug, Content> = {
         points: [
           { title: 'المحلات والبوتيكات', text: 'للمشتريات الأعلى قيمة، فتبقى الشنطة مع العميل بعد الشراء.' },
           { title: 'الشركات والمعارض', text: 'لتوزيع المطبوعات والهدايا باسم الشركة وبيانات التواصل.' },
-          { title: 'المشاريع الصغيرة', text: 'لأن الطلب يبدأ من 100 قطعة لا بالكيلو.' },
+          { title: 'المشاريع الصغيرة', text: `لأن الطلب يبدأ من ${min('cloth-bags')} لا بالكيلو.` },
         ],
       },
     ],
@@ -151,7 +154,7 @@ export const productCopy: Record<ProductSlug, Content> = {
     faqs: [
       {
         question: 'ما أقل كمية لأكياس السلوفان؟',
-        answer: '100 كيلو. الأكياس خفيفة، فالكيلو فيه عدد كبير منها. إن كانت كميتك أصغر، فأكياس الزيبلوك تبدأ من 100 قطعة.',
+        answer: `${min('cellophane-bags')}. الأكياس خفيفة، فالكيلو فيه عدد كبير منها. إن كانت كميتك أصغر، فأكياس الزيبلوك تبدأ من ${min('ziplock-bags')}.`,
       },
       {
         question: 'هل يمكن طباعة الشعار على كيس شفاف؟',
@@ -192,7 +195,7 @@ export const productCopy: Record<ProductSlug, Content> = {
     faqs: [
       {
         question: 'ما أقل كمية لأكياس الزيبلوك المطبوعة؟',
-        answer: '100 قطعة، وهي من أقل الكميات عندنا، فتناسب من يبدأ مشروعه.',
+        answer: `${min('ziplock-bags')}، وهي من أقل الكميات عندنا، فتناسب من يبدأ مشروعه.`,
       },
       {
         question: 'ما المقاسات المتاحة؟',

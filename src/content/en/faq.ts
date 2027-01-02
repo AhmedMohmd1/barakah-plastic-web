@@ -1,55 +1,20 @@
 import { COMPANY_EMAIL, COMPANY_PHONE_INTL, COMPANY_PHONE_TEL } from '@/constants/company';
+import { PRODUCTS } from '@/constants/products';
 import type { FaqEntry } from '@/content/types';
+import { local } from './local';
 
-/** The home page FAQ in English. It says what src/content/ar/faq.ts says: change them together. */
-export const faqs: FaqEntry[] = [
-  {
-    question: 'What is the minimum order?',
-    text: 'Plastic bags of any kind, including soft bags: 50 kg. Non-woven fabric bags: 100 pieces. Cellophane bags: 100 kg. Ziplock bags: 100 pieces.',
-    answer: {
-      items: [
-        { before: 'Plastic bags of any kind, including soft bags:', strong: '50 kg' },
-        { before: 'Non-woven fabric bags:', strong: '100 pieces' },
-        { before: 'Cellophane bags:', strong: '100 kg' },
-        { before: 'Ziplock bags:', strong: '100 pieces' },
-      ],
-    },
+/** Each product's minimum, in the catalog's order. */
+const minimums = PRODUCTS.map(({ slug }) => local.products[slug])
+  .filter((p) => p.minOrder)
+  .map((p) => ({ before: `${p.name}:`, strong: p.minOrder! }));
+
+/** The two answers the site writes itself, so they always match the products and the contact details. */
+const written: Record<'minimums' | 'contact', Pick<FaqEntry, 'answer' | 'text'>> = {
+  minimums: {
+    text: `${minimums.map((m) => `${m.before} ${m.strong}`).join('. ')}.`,
+    answer: { items: minimums },
   },
-  {
-    question: 'How long does an order take?',
-    answer:
-      '7 to 10 days for most products. The time starts after you approve the design and pay the deposit.',
-  },
-  {
-    question: 'Do you deliver to my governorate, and who pays for delivery?',
-    answer:
-      'We deliver to every governorate in Egypt. You pay for delivery. The cost depends on the governorate, and we tell you the amount with your quote.',
-  },
-  {
-    question: 'How do I pay?',
-    answer:
-      'You pay 50% of the order value as a deposit when you confirm, and the rest on delivery. We accept cash, InstaPay and Vodafone Cash.',
-  },
-  {
-    question: 'Do you print my logo on the bags?',
-    answer:
-      'Yes. We print your logo or brand name on all our products, in one or more colours, on one or both sides.',
-  },
-  {
-    question: 'Does the price include printing?',
-    answer: 'Yes. Your quote covers both the bag and printing your logo on it.',
-  },
-  {
-    question: 'Can I get a sample before I order?',
-    answer: 'Yes. We make you a free sample before we produce your order.',
-  },
-  {
-    question: "I don’t have a design ready. Can you help?",
-    answer:
-      'Yes. We can adjust your design or make one from scratch, and we design your logo too if you don’t have one. If you already have a file, PDF is best.',
-  },
-  {
-    question: 'How do I order?',
+  contact: {
     text: `Call us or message us on WhatsApp at ${COMPANY_PHONE_INTL}, email ${COMPANY_EMAIL}, or fill in the quote request form on the website.`,
     answer: {
       intro: 'Choose whichever is easiest for you:',
@@ -60,4 +25,12 @@ export const faqs: FaqEntry[] = [
       ],
     },
   },
-];
+};
+
+/**
+ * The home page FAQ, also turned into FAQPage structured data. Questions, answers and their
+ * order are edited in Order Hub.
+ */
+export const faqs: FaqEntry[] = local.faqs.map(({ kind, question, answer }) =>
+  kind ? { question, ...written[kind] } : { question, answer },
+);

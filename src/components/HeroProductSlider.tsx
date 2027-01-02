@@ -3,16 +3,15 @@ import { Link } from "react-router-dom";
 import { Pause, Play } from "lucide-react";
 import ForwardArrow from "@/components/ForwardArrow";
 import { useLocale } from "@/i18n/useLocale";
-import { cardSrcSet, productPath } from "@/utils/productUtils";
+import { cardImage, productPath } from "@/utils/productUtils";
 
 /**
  * Hero slides: one per product, 4:3 crops of each product's card image (bottom of the
- * square poster, so the printed title band is cut, as on the cards). Regenerate
- * public/images/slides/product-<id>-{480,800}.webp when a product's main image changes.
- * Keep the first slide in sync with the hero preload in index.html (same srcset and sizes).
+ * square poster, so the printed title band is cut, as on the cards). The
+ * build cuts them when the main photo changes (scripts/pull-content.ts) and points the hero
+ * preload in index.html at the first product's (scripts/prerender.ts).
  */
 const SLIDE_SIZES = "(min-width: 1024px) 45vw, 100vw";
-const slideSrcSet = cardSrcSet;
 
 const INTERVAL_MS = 4500;
 const SWIPE_PX = 40;
@@ -114,8 +113,7 @@ const HeroProductSlider = () => {
                   className="group relative block h-full w-full shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
                 >
                   <img
-                    src={`/images/slides/product-${slide.id}-800.webp`}
-                    srcSet={slideSrcSet(slide.id)}
+                    {...cardImage(slide)}
                     sizes={SLIDE_SIZES}
                     width={800}
                     height={600}

@@ -1,4 +1,7 @@
+import { minimumsIn } from '@/content/minimums';
 import type { PagePath, PageText } from '@/constants/pages';
+
+const { min, fewestPieces } = minimumsIn('en');
 
 export const pages: Record<PagePath, PageText> = {
   '/uses/pharmacy-bags': {
@@ -6,7 +9,7 @@ export const pages: Record<PagePath, PageText> = {
     summary: 'Your pharmacy name and delivery phone number on every bag',
     seoTitle: 'Printed Pharmacy Bags with Your Name | El Baraka Plast',
     seoDescription:
-      'Plastic bags printed with your pharmacy name and logo, in one or more colours. From 50 kg, with a free sample first and delivery across Egypt.',
+      `Plastic bags printed with your pharmacy name and logo, in one or more colours. From ${min('printed-plastic-bags')}, with a free sample first and delivery across Egypt.`,
   },
   '/uses/clothing-store-bags': {
     label: 'Clothing store bags',
@@ -17,10 +20,10 @@ export const pages: Record<PagePath, PageText> = {
   },
   '/uses/online-store-packaging': {
     label: 'Online store packaging',
-    summary: 'Bags with your logo, from 100 pieces',
+    summary: `Bags with your logo, from ${fewestPieces()}`,
     seoTitle: 'Online Store Packaging Bags in Egypt | El Baraka Plast',
     seoDescription:
-      'Pack your online orders in printed ziplock, non-woven, soft or cellophane bags. Some types start from 100 pieces. Delivery to every governorate in Egypt.',
+      `Pack your online orders in printed ziplock, non-woven, soft or cellophane bags. Some types start from ${fewestPieces()}. Delivery to every governorate in Egypt.`,
   },
   '/guides/printed-bags-prices': {
     label: 'Printed bag prices',
