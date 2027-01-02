@@ -389,7 +389,7 @@
       "name": "Navbar",
       "kind": "nav",
       "refersTo": "navbar",
-      "description": "White sticky bar: logo at the start, five links, then the language switch and the orange quote CTA at the end.",
+      "description": "White sticky bar: logo at the start, five links, then the language switch and the orange quote CTA at the end. Below lg, the language switch with a globe icon stays in the bar beside the menu button.",
       "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">البركة بلاست</span><div class=\"ds-nav-links\"><a href=\"#\">المنتجات</a><a href=\"#\">المصنع</a><a href=\"#\">طريقة الطلب</a><a href=\"#\">الأسئلة</a><a href=\"#\">تواصل معنا</a></div><a class=\"ds-nav-lang\" href=\"#\" lang=\"en\">English</a><button class=\"ds-nav-cta\">أطلب عرض سعر</button></nav>",
       "css": ".ds-nav { direction: rtl; display: flex; align-items: center; gap: 48px; height: 80px; padding: 0 32px; background: #fff; border-bottom: 1px solid hsl(213 20% 88%); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-nav-logo { font: 800 20px Cairo, sans-serif; color: hsl(224 61% 15%); } .ds-nav-links { display: flex; gap: 32px; flex: 1; } .ds-nav-links a { font: 700 15px Tajawal, sans-serif; color: hsl(224 61% 15%); text-decoration: none; transition: color 150ms; } .ds-nav-lang { font: 700 15px Tajawal, sans-serif; color: hsl(224 61% 15%); text-decoration: none; } .ds-nav-links a:hover, .ds-nav-lang:hover { color: hsl(213 52% 25%); } .ds-nav-cta { min-height: 44px; padding: 0 24px; border: none; border-radius: 9999px; background: hsl(30 100% 48%); color: hsl(224 61% 15%); font: 700 16px Tajawal, sans-serif; cursor: pointer; } .ds-nav-cta:hover { background: hsl(29 100% 56%); }"
     },

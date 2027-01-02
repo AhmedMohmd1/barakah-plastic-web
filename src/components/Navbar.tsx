@@ -130,6 +130,12 @@ const Navbar = () => {
             <LanguageSwitch
               className={cn("hidden lg:inline-flex min-h-11 items-center px-3 font-bold text-[0.95rem] text-primary hover:text-secondary-ink transition-colors rounded", focusRing)}
             />
+            {/* Below lg the links are behind the menu button, but the language stays in reach. */}
+            <LanguageSwitch
+              icon
+              onSwitch={closeMenu}
+              className={cn("inline-flex lg:hidden min-h-11 items-center gap-1.5 px-2 font-bold text-[0.95rem] text-primary hover:bg-primary/5 transition-colors rounded-lg", focusRing)}
+            />
             {/* From md the quote action is always in the header (the mobile dock covers phones). */}
             <button type="button" onClick={openQuoteModal} className="btn-cta btn-sm hidden md:inline-flex lg:min-h-11 lg:px-6 lg:text-base">
               {t('common.getQuote')}

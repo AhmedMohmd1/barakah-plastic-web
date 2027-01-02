@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { Globe } from 'lucide-react';
 import { basePath, localizePath, rememberLang, type Lang } from '@/i18n/config';
 import { loadCopy } from '@/content/copy';
 import { holdPlace } from '@/i18n/keepPlace';
@@ -45,6 +46,7 @@ const LanguageSwitch = ({ className, icon, onSwitch }: { className?: string; ico
   return (
     <a href={href} hrefLang={target} lang={target} onClick={onClick} className={className}>
       {icon}
+      {icon && <Globe className="h-5 w-5 shrink-0" aria-hidden="true" />}
       {NAMES[target]}
     </a>
   );
