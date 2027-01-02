@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FloatingButtons from '@/components/FloatingButtons';
+import BackToTop from '@/components/BackToTop';
 import MobileDock from '@/components/MobileDock';
 import { MessageCircle } from 'lucide-react';
 import RequestQuoteModal from '@/components/LazyRequestQuoteModal';
@@ -26,6 +27,7 @@ export const PageShell = ({ children, dock = true }: { children: React.ReactNode
       {children}
     </main>
     <Footer />
+    <BackToTop />
     <FloatingButtons />
     {dock && <MobileDock />}
   </div>
