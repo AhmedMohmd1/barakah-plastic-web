@@ -123,6 +123,19 @@ const writePreview = async (template: string) => {
   console.log("wrote dist/preview.html");
 };
 
+/** The testing site installs under its own name, so it can't be mistaken for the real site's app. */
+const nameTestingApp = () => {
+  if (process.env.VERCEL_ENV !== "preview") return;
+  for (const [file, label] of [["site.webmanifest", "تجريبي"], ["site-en.webmanifest", "Test"]]) {
+    const path = resolve(DIST, file);
+    const app = JSON.parse(readFileSync(path, "utf8")) as { name: string; short_name: string };
+    // The label comes first: phones cut long names at the end.
+    app.name = `${label} - ${app.name}`;
+    app.short_name = `${label} - ${app.short_name}`;
+    writeFileSync(path, JSON.stringify(app, null, 2));
+  }
+};
+
 const main = async () => {
   const template = readFileSync(resolve(DIST, "index.html"), "utf8");
 
@@ -220,6 +233,7 @@ const main = async () => {
   if (!html.includes('name="robots" content="noindex"')) throw new Error("404 page must be noindex");
   write("/404", "404.html", html);
   await writePreview(template);
+  nameTestingApp();
 };
 
 main().catch((error) => {

@@ -22,7 +22,8 @@ const SiteHead = () => {
       <meta property="og:image:alt" content={company.shareImageAlt} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:image" content={image} />
-      <link rel="manifest" href={company.webManifest} />
+      {/* With cookies: the testing site is behind Vercel's sign-in, which would otherwise refuse the file. */}
+      <link rel="manifest" href={company.webManifest} crossOrigin="use-credentials" />
     </Helmet>
   );
 };
