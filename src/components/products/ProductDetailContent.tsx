@@ -60,8 +60,9 @@ const ProductDetailContent: React.FC<ProductDetailContentProps> = ({ productId, 
   return (
     <ErrorBoundary>
       {/* DOM order is the phone order: name, photo, then facts and specs.
-          On lg the gallery moves to the first column (right in Arabic, left in English) and spans both rows. */}
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-10">
+          On lg the gallery moves to the first column (right in Arabic, left in English) and spans both rows.
+          grid-cols-1 keeps the phone column at the screen width; without it a long row of thumbnails widens the page. */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-10">
         <div className="lg:col-start-2 lg:row-start-1">
           <ProductInfo
             title={product.name}
