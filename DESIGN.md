@@ -218,11 +218,11 @@ Both fonts have Arabic and Latin files, so English uses the same pairing. `index
 
 ## Elevation & Depth
 
-The system is flat by default. Depth comes from tonal bands (white, Mist, navy) and hairline rules, not from shadows. Product cards, the contact panel, stats and steps have no shadow. Shadows appear only on things that float above the page: the navbar after scroll (`shadow-sm`), the hero photo caption chip (`shadow-sm`), the open mobile menu, dialogs and the floating WhatsApp button (`shadow-lg`), and the mobile dock (a soft navy shadow cast upward, with an orange centre button lifted 24px above it).
+The system is flat by default. Depth comes from tonal bands (white, Mist, navy) and hairline rules, not from shadows. Product cards, the contact panel, stats and steps have no shadow. Shadows appear only on things that float above the page: the navbar after scroll (`shadow-sm`), the hero photo caption chip (`shadow-sm`), the open mobile menu, dialogs, the back-to-top button and the floating WhatsApp button (`shadow-lg`), and the mobile dock (a soft navy shadow cast upward, with an orange centre button lifted 24px above it).
 
 ### Shadow Vocabulary
 - **Header lift** (`shadow-sm`): the navbar once the page scrolls more than 10px, together with its hairline bottom border.
-- **Float** (`shadow-lg`): the floating WhatsApp button, the mobile menu panel and dialogs.
+- **Float** (`shadow-lg`): the floating WhatsApp button, the back-to-top button, the mobile menu panel and dialogs.
 - **Dock** (`box-shadow: 0 -4px 20px -8px rgba(15, 27, 61, 0.15)`): the mobile bottom dock, casting upward.
 
 ### Named Rules
@@ -284,6 +284,7 @@ On product pages, a Mist panel with 16px corners (20px padding, 24px from sm) un
 - **Language switch (`LanguageSwitch`):** a plain text link in the header's own link style, naming the other language in that language ("English" on Arabic pages, "العربية" on English ones). It is a real link to the same page and keeps what the visitor typed. Below lg it also sits in the bar with a globe icon before the name. No flags, no icon-only version.
 - **Bottom dock (mobile):** white at 95% with a backdrop blur, four items (navy at 80%) around a raised 56px orange circle with a white 4px ring. That circle is the quote action.
 - **Floating WhatsApp (desktop):** a 56px Navy Ink circle with a white ring, in the bottom corner on the end side. It is deliberately navy, not WhatsApp green.
+- **Back to top:** a white circle with a hairline border, `shadow-lg` and a navy up arrow, on the end side: 48px above the WhatsApp button from md, 44px above the dock below it. It appears once the reader is more than one screen down. It stays white so it never competes with the WhatsApp or quote actions.
 
 ### Page Links
 Links to use-case pages and guides (`PageLinks`): hairline-divided rows with a Cairo title, one line of Slate Text and a Blue Ink `ForwardArrow` that slides 4px on hover. Three columns from lg under the product grid; one column elsewhere. No cards and no icons.
