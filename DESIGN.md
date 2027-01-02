@@ -304,7 +304,7 @@ The 1200×630 link preview, one per language: `public/og-image.jpg` and `public/
 Native `<details>` rows divided by navy hairlines at 15%. The question is a Cairo title and the chevron rotates 180° when open. The answer is Slate Text with end padding.
 
 ### Footer
-A Night Navy ground. The logo sits on a white 12px-corner plate so it stays legible. Column headings are Cairo 700 with the orange triangle, links are white at 70% (white on hover), and the phone number is large white text. A white 10% hairline separates the copyright row. Social and contact icons are 44px outline pills.
+A Night Navy ground. The logo sits on a white 12px-corner plate so it stays legible. Column headings are Cairo 700 with the orange triangle, links are white at 70% (white on hover), and the phone number is large white text. A white 10% hairline separates the copyright row. Social and contact icons are 44px outline pills under a "تواصل معنا" ("Contact us") heading, with a map link ("الموقع" / "Location") below them.
 
 ## Do's and Don'ts
 

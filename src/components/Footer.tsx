@@ -55,7 +55,8 @@ const Footer = () => {
             <p className="mt-6 max-w-sm leading-relaxed text-white/70">
               {t("footer.about", { year: FOUNDED_YEAR })}
             </p>
-            <div className="mt-6 flex gap-3">
+            <h2 className={`${headingClass} mt-8`}>{t("nav.contact")}</h2>
+            <div className="flex gap-3">
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={iconButton} aria-label={t("common.whatsappUs")}>
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
               </a>
@@ -69,6 +70,10 @@ const Footer = () => {
                 <Facebook className="h-5 w-5" aria-hidden="true" />
               </a>
             </div>
+            <a href={COMPANY_MAPS_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-white underline underline-offset-4 decoration-white/30 hover:decoration-white rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
+              {t("footer.location")}
+            </a>
           </div>
 
           {/* Site sections */}
