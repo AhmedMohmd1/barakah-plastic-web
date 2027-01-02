@@ -439,7 +439,7 @@
     "rules": [
       {
         "name": "The One Orange Rule",
-        "body": "Logo Orange marks two things only: the quote-request action and the small print marks (triangle, crop marks, ink line). Never use it for backgrounds, section bands, icons, body text or secondary buttons. If an orange element is not a quote request and not a mark, it is wrong. The one existing exception is the footer phone number, which turns orange on hover against Night Navy.",
+        "body": "Logo Orange marks two things only: the quote-request action and the small print marks (triangle, crop marks, ink line). Never use it for backgrounds, section bands, icons, body text or secondary buttons. If an orange element is not a quote request and not a mark, it is wrong.",
         "section": "colors"
       },
       {

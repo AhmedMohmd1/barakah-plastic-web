@@ -177,7 +177,7 @@ A navy-and-white industrial palette, kept calm by restraint, with one hot orange
 - **Status:** `destructive` (#ba1e1e: 6.5:1 on white, 5.9:1 on Mist, so it is safe for small error text) for form errors and `success` for success toasts. `--accent*` is a legacy alias of Press Blue; don't use it in new code. The `sidebar-*` tokens are shadcn leftovers and nothing uses them.
 
 ### Named Rules
-**The One Orange Rule.** Logo Orange marks two things only: the quote-request action and the small print marks (triangle, crop marks, ink line). Never use it for backgrounds, section bands, icons, body text or secondary buttons. If an orange element is not a quote request and not a mark, it is wrong. The one existing exception is the footer phone number, which turns orange on hover against Night Navy.
+**The One Orange Rule.** Logo Orange marks two things only: the quote-request action and the small print marks (triangle, crop marks, ink line). Never use it for backgrounds, section bands, icons, body text or secondary buttons. If an orange element is not a quote request and not a mark, it is wrong.
 
 **The Navy Text Rule.** Text on orange is always Navy Ink. Text on navy is white, with white at 70–75% opacity for secondary copy.
 
@@ -210,7 +210,7 @@ Both fonts have Arabic and Latin files, so English uses the same pairing. `index
 
 - **Container:** `.container-custom` centres content at a maximum of 1280px, with 16px side padding on mobile and 32px from md.
 - **Section rhythm:** `.section-padding` gives 96px top and bottom on mobile and 128px from md. It is vertical only: the side gutter comes from `.container-custom`, so sections line up with the navbar, hero and footer. Section headers sit 48px (64px at md) above their content.
-- **Band order on the home page:** Hero (white), Products (Mist), FactoryProof (Navy Ink), HowItWorks (white), FAQ (Mist), Contact (white), Footer (Night Navy). White and Mist alternate, and the single navy band sits in the middle as the proof moment. Keep it to one navy band per page.
+- **Band order on the home page:** Hero (white), Products (Mist), FactoryProof (Navy Ink), HowItWorks (white), FAQ (Mist), Contact (white), Footer (Navy Ink, then Night Navy). White and Mist alternate, and the single navy band sits in the middle as the proof moment. Keep it to one navy band per page above the footer.
 - **Grids:** Hero is two columns from lg (text at the start, slightly wider at 1.1fr, and the product slider at the end). Products are 1, 2, then 3 columns with 24px column gaps and 48px row gaps, and a sixth navy tile completes the grid. FactoryProof stats are 2 columns, then 4 from lg, separated by hairlines. HowItWorks steps are 1, 2, then 5 columns. FAQ is a 1/3 header column beside a 2/3 list. Contact is a 2/5 info column beside a 3/5 form panel.
 - **Breakpoints:** Tailwind defaults (sm 640px, md 768px, lg 1024px, xl 1280px). The desktop nav appears at lg; the header quote CTA appears from md (compact `.btn-sm` until lg), so tablets, which have no dock, always have one. The mobile dock shows below md and the floating WhatsApp button from md.
 - **Mobile chrome:** the sticky navbar is 72px tall (80px at md), and anchors scroll with 88px padding so headings clear it. The fixed bottom dock adds 64px plus the safe-area inset. The footer owns that clearance (96px plus the safe area below md), so the navy runs to the bottom and nothing is covered; pages don't pad for the dock themselves. From md the copyright row keeps 80px clear at its end for the floating WhatsApp button.
@@ -232,7 +232,7 @@ The system is flat by default. Depth comes from tonal bands (white, Mist, navy) 
 
 The shapes are soft and friendly, with one round shape for actions and one gentle curve for surfaces.
 
-- **Pills** (`rounded-full`): every button, the floating WhatsApp button, footer icon buttons, the hero caption chip and the ink underline.
+- **Pills** (`rounded-full`): every button, the floating WhatsApp button, the hero caption chip and the ink underline.
 - **Soft corners** (16px): product photos, cards, the custom-request tile, the contact panel, the quote dialog and the hero photo.
 - **Small corners** (12–14px): inputs (14px as rendered), the contact icon chips, mobile menu links and gallery thumbnails.
 - **Hairlines:** 1px rules in `border` (or `primary` at 15% on light grounds and white at 15% on navy) divide stats, FAQ items and spec rows. HowItWorks uses a dashed navy line at 25% after each step number.
@@ -305,7 +305,9 @@ The 1200×630 link preview, one per language: `public/og-image.jpg` and `public/
 Native `<details>` rows divided by navy hairlines at 15%. The question is a Cairo title and the chevron rotates 180° when open. The answer is Slate Text with end padding.
 
 ### Footer
-A Night Navy ground. The logo sits on a white 12px-corner plate so it stays legible. Column headings are Cairo 700 with the orange triangle, links are white at 70% (white on hover), and the phone number is large white text. A white 10% hairline separates the copyright row. Social and contact icons are 44px outline pills under a "تواصل معنا" ("Contact us") heading, with a map link ("الموقع" / "Location") below them.
+Two bands. The upper one (Navy Ink) offers two choices and nothing else: a quote request at the start (Headline, one line of copy, the `.btn-cta`), and the contact card at the end. The card is white with 16px corners and two orange crop marks outside opposite corners, like the hero photo. It holds every contact detail the footer has, in the order people need them: title and logo; a full-width WhatsApp button (navy fill); a full-width call button (2px navy outline) with the phone number inside it in Cairo 800, never repeated elsewhere; the working hours right under it; then, below a hairline, address with its map link, email and Facebook, each with a Press Blue icon and no visible label. Links say what they open ("Our Facebook page"), not an account name. No footer text is smaller than 16px, and text on navy is white at 90%. Don't put contact details anywhere else in the footer. The two bands stack below lg.
+
+The lower band (Night Navy) has three link lists (products, by business type, before you order) with Cairo 700 headings and links at 17px in white at 90% (white and underlined on hover). Below md each list folds behind its heading (60px tall, with a chevron) and products start open; one row from md. A white 15% hairline separates the last row: one sentence about the factory, the copyright line, the language link and "back to top". Links are 44px tall.
 
 ## Do's and Don'ts
 
