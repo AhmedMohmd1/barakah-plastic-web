@@ -258,7 +258,7 @@
       {
         "name": "float",
         "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
-        "purpose": "Floating WhatsApp button, mobile menu panel, dialogs."
+        "purpose": "Floating WhatsApp button, back-to-top button, mobile menu panel, dialogs."
       },
       {
         "name": "dock",

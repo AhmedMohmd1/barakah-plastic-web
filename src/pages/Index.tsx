@@ -10,6 +10,7 @@ import Faq from '@/components/Faq';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import FloatingButtons from '@/components/FloatingButtons';
+import BackToTop from '@/components/BackToTop';
 import MobileDock from '@/components/MobileDock';
 import { useScrollToSectionOnArrival } from '@/hooks/useSectionNav';
 import { useLocale } from '@/i18n/useLocale';
@@ -57,6 +58,7 @@ const Index = () => {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
       <FloatingButtons />
       <MobileDock />
     </div>
