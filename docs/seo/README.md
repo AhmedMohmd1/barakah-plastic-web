@@ -9,7 +9,25 @@ Four audits of the live site ran in parallel. Each has a detailed report in this
 | [listings-and-local.md](listings-and-local.md) | Search Console, Bing, Yandex, Google Business Profile, directories, reviews, backlinks, week-by-week checklist |
 | [performance.md](performance.md) | Lighthouse, Core Web Vitals, page weight, caching, mobile usability |
 
-## Where the site stands
+## Status on 2027-01-01
+
+The audit below is from 2026-12-21. Since then:
+
+| Item | Now |
+|---|---|
+| Google Search Console | Verified by the meta tag in `index.html` (don't remove it) |
+| Google Business Profile | Exists; linked as `COMPANY_MAPS_URL` and in `sameAs` |
+| Facebook page, Yellow Pages Egypt | Exist; both are in `sameAs` (`COMPANY_PROFILES` in `src/constants/company.ts`) |
+| Pages | 5 products, 3 use-case pages and 3 guides, each in Arabic and English with hreflang links |
+| `Product` structured data | Only on cloth bags, the one product with a public price. The others have none, on purpose |
+| Visitor tracking | Google Tag Manager, with events for WhatsApp clicks and delivered forms |
+| `gptengineer.js`, Google Fonts | Removed; the fonts are our own files |
+| Still missing | `geo` and `priceRange` in the structured data, prices for the other four products, restaurant and supermarket pages |
+
+Not checked for this update: Bing Webmaster Tools, the old Lovable copy, GitHub Pages and the other
+directories. How the site works today is in [CLAUDE.md](../../CLAUDE.md).
+
+## Where the site stood on 2026-12-21
 
 **The technical base is good.** Every page is prerendered, so search engines get the full HTML. Each page has one title and one canonical. Unknown URLs return a real 404. Lighthouse gives 100 for SEO and accessibility and 95–100 for performance.
 
@@ -39,7 +57,7 @@ Details: [listings-and-local.md §6](listings-and-local.md).
 - Card images use the WebP crops, and the gallery photo is fetched first. The JPEGs are WebP, the thumbnails are 160 px, and the logo is 5 KB.
 
 Still open:
-- **`sameAs`, `geo` and `priceRange`** wait on the owner's social links, Google Business Profile and prices.
+- **`geo` and `priceRange`** wait on the owner. `sameAs` was added later (see the status table).
 - **Per-product `og:image` was left out on purpose.** It would replace the banner preview with square product photos.
 
 The original list:
